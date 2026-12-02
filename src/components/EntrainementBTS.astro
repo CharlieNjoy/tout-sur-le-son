@@ -1,8 +1,9 @@
 ---
 import "../styles/applis.css";
-import { questions, MATIERES, annees, libelleAnnee } from "../data/entrainement-bts.js";
+import { questions, MATIERES, OPTIONS, annees, libelleAnnee } from "../data/entrainement-bts.js";
 
 const matieres = Object.entries(MATIERES); // [[id, label], ...]
+const options = Object.entries(OPTIONS); // [[id, label], ...]
 // Les questions "cours" (contrôle de compréhension par leçon) sont réservées
 // aux mini-quiz de la page Cours (voir QuizLecon.astro) : on ne les mélange
 // pas aux vraies annales BTS ici.
@@ -18,7 +19,9 @@ const anneesAnnales = annees.filter((a) => a !== "cours");
     <div>
       <p class="groupe-titre">Option</p>
       <div class="puces" data-groupe="option">
-        <button type="button" class="puce actif" data-valeur="son">Son</button>
+        {options.map(([id, label], i) => (
+          <button type="button" class={`puce ${i === 0 ? "actif" : ""}`} data-valeur={id}>{label}</button>
+        ))}
       </div>
     </div>
 
@@ -153,6 +156,7 @@ const anneesAnnales = annees.filter((a) => a !== "cours");
   const libelleAnnee = (a) => (a === "0" ? "Sujet zéro" : a);
 
   // ----- États des filtres -----
+  let optionChoisie = racine.querySelector('[data-groupe="option"] .puce.actif')?.dataset.valeur || "son";
   let matiereChoisie = "toutes";
   let anneeChoisie = "toutes";
 
@@ -173,6 +177,7 @@ const anneesAnnales = annees.filter((a) => a !== "cours");
 
   function dispo() {
     return toutes.filter((q) =>
+      q.option === optionChoisie &&
       (matiereChoisie === "toutes" || q.matiere === matiereChoisie) &&
       (anneeChoisie === "toutes" || q.annee === anneeChoisie)
     );
@@ -192,9 +197,9 @@ const anneesAnnales = annees.filter((a) => a !== "cours");
     const nom = groupe.dataset.groupe;
     groupe.querySelectorAll(".puce").forEach((bouton) => {
       bouton.addEventListener("click", () => {
-        if (nom === "option") return; // une seule option pour l'instant
         groupe.querySelectorAll(".puce").forEach((b) => b.classList.remove("actif"));
         bouton.classList.add("actif");
+        if (nom === "option") optionChoisie = bouton.dataset.valeur || "son";
         if (nom === "matiere") matiereChoisie = bouton.dataset.valeur || "toutes";
         if (nom === "annee") anneeChoisie = bouton.dataset.valeur || "toutes";
         majCompte();

@@ -1,11 +1,12 @@
 // =====================================================================
 //  CONTENU DES COURS
 //  - id : utilisé dans le code → minuscules, sans accent ni espace
-//  - niveaux : les niveaux de la matière (ordre = ordre des colonnes)
-//  - chapitres : chaque chapitre liste ses cours PAR NIVEAU
-//      niveaux: { debutant: [...], intermediaire: [...] }
-//    Un niveau absent du chapitre = pas de colonne pour ce niveau.
-//    Matière sans chapitre → la page affiche « Bientôt disponible ».
+//  - niveaux : un seul niveau "programme" par matière BTS (acoustique,
+//    technologie, électricité) — la liste et l'ordre des leçons suivent
+//    exactement le plan de cours officiel (tableur "plan de cours").
+//    Une leçon sans fichier .mdx correspondant s'affiche quand même,
+//    en texte simple (pas de lien), en attendant d'être rédigée.
+//  Matière sans chapitre → la page affiche « Bientôt disponible ».
 // =====================================================================
 
 export const matieres = [
@@ -16,70 +17,83 @@ export const matieres = [
     nom: "Acoustique",
     description: "Comprendre le son",
     niveaux: [
-      { id: "debutant", nom: "Débutant", description: "Qu'est-ce que le son ?" },
-      { id: "intermediaire", nom: "Intermédiaire", description: "Mesurer et calculer l'onde sonore" },
-      { id: "confirme", nom: "Confirmé", description: "Prédire et expliquer les phénomènes" },
+      { id: "programme", nom: "", description: "" },
     ],
     chapitres: [
       {
         titre: "Généralités",
         niveaux: {
-          debutant: ["Qu'est-ce que le son ?", "La science du son", "Phénomènes sonores de base"],
+          programme: ["Le son"],
         },
       },
       {
         titre: "Signaux",
         niveaux: {
-          debutant: ["Le signal sonore", "La représentation du son", "Le spectre"],
-          intermediaire: ["Classement et propriétés", "Signaux périodiques", "Signaux non périodiques", "Dynamique et décibel", "Phase et déphasage"],
-          confirme: ["Signal sinusoïdal", "Transformée de Fourier", "Distorsion", "Modulation"],
+          programme: [
+            "Généralités des signaux", "Signaux périodiques", "Signaux non périodiques", "Le décibel",
+            "Dynamique", "La phase", "Le sinus", "La transformée de Fourier",
+            "Distorsion", "Modulation",
+          ],
         },
       },
       {
         titre: "L'onde sonore",
         niveaux: {
-          debutant: ["Propagation"],
-          intermediaire: ["L'onde mécanique", "Vitesse du son", "Longueur d'onde", "Absorption", "Effet Doppler"],
-          confirme: ["Pression et intensité acoustique", "Onde spatiotemporelle", "Interfaces et réflexions", "Ondes stationnaires", "Résonances des tubes", "Résonances des cordes"],
+          programme: [
+            "Onde sonore", "Propagation dans l'air", "Effet Doppler", "Equation des ondes",
+            "OPPH", "Energie de l'onde", "Impédance et interface", "Ondes stationnaires",
+          ],
         },
       },
       {
         titre: "Psychoacoustique",
         niveaux: {
-          debutant: ["Le champ perceptif", "Biais et illusions"],
-          intermediaire: ["L'oreille", "Le dB SPL", "La sommation de signaux", "Perception de l'intensité", "Perception de la hauteur", "Effet de masquage"],
-          confirme: ["Perception de la spatialisation", "Reproduction stéréophonique", "Captation stéréophonique", "Systèmes de spatialisation 3D"],
+          programme: [
+            "L'oreille et l'ouïe", "dB SPL", "Perception de l'intensité", "Pondérations",
+            "Effet de masque", "Perception de la hauteur", "Spatialisation du son",
+          ],
         },
       },
       {
         titre: "Champ libre",
         niveaux: {
-          intermediaire: ["Types de sources", "Puissance et niveau de puissance des sources", "Ondes sphériques", "Directivité des sources"],
-          confirme: ["Ondes cylindriques", "Systèmes directifs", "Calage système"],
+          programme: [
+            "Puissance et niveau de source", "Propagation source ponctuelle", "Directivité",
+            "Source linéique", "Directivité à deux sources", "Placement des enceintes",
+          ],
         },
       },
       {
         titre: "Champ réverbéré",
         niveaux: {
-          debutant: ["La réverbération"],
-          intermediaire: ["Théorie de Sabine", "Niveau réverbéré", "Propriétés des salles", "Modes propres"],
-          confirme: ["Niveau de pression et d'intensité", "Théorie d'Eyring", "Autres méthodes de prédiction du temps de réverbération"],
-        },
-      },
-      {
-        titre: "Couplage",
-        niveaux: {
-          debutant: ["Principe du couplage acoustique", "Isolation phonique"],
-          intermediaire: ["Transmission et affaiblissement", "Couplage en régime stationnaire"],
-          confirme: ["Couplage en régime transitoire"],
+          programme: [
+            "Introduction à la réverbération", "Modèle de Sabine", "Modèle de Eyring",
+            "Autres modèles", "Niveau réverbéré", "Autres propriétés des salles", "Modes",
+          ],
         },
       },
       {
         titre: "Correction acoustique",
         niveaux: {
-          debutant: ["L'absorption du son"],
-          intermediaire: ["Matériaux absorbants", "Matériaux résonnants", "Diffuseurs"],
-          confirme: ["Correction numérique"],
+          programme: [
+            "Intro à la correction", "Absorbeurs", "Bass trap plan", "Helmotz",
+            "Diffusion, dispersion", "Correction numérique",
+          ],
+        },
+      },
+      {
+        titre: "Signal numérique",
+        niveaux: {
+          programme: ["Introduction", "Filtres", "Convolution", "Transformée en Z", "TFD / FFT"],
+        },
+      },
+      {
+        titre: "Couplage",
+        niveaux: {
+          programme: [
+            "Reflexion et transmission", "Paroi et affaiblissement", "Isolation phonique",
+            "Couplage stationnaire", "Couplage transitoire",
+          ],
         },
       },
     ],
@@ -91,77 +105,103 @@ export const matieres = [
     nom: "Technologie",
     description: "Maîtriser les équipements audio",
     niveaux: [
-      { id: "debutant", nom: "Débutant", description: "Brancher des équipements" },
-      { id: "confirme", nom: "Confirmé", description: "Calculs et optimisation" },
+      { id: "programme", nom: "", description: "" },
     ],
     chapitres: [
       {
         titre: "Chaîne du son",
-        niveaux: { debutant: ["Vision d'ensemble", "Niveau électrique", "Dynamique"], confirme: ["Meter"] },
+        niveaux: { programme: ["Vision d'ensemble", "Niveau électrique", "Dynamique", "Meter"] },
       },
       {
         titre: "Microphones",
-        niveaux: { debutant: ["Capteurs, membranes et directivité", "Types de micro"], confirme: ["Sensibilité et spécifications", "Technologies de micro"] },
+        niveaux: {
+          programme: [
+            "Capteurs, membranes et directivité", "Sensibilité et spécifications", "Technologies de micro",
+            "Types de micro",
+          ],
+        },
       },
       {
         titre: "Câbles et connecteurs",
-        niveaux: { debutant: ["La liaison audio analogique", "Les connecteurs"] },
+        niveaux: { programme: ["La liaison audio analogique", "Les connecteurs"] },
       },
       {
         titre: "Préamplis",
-        niveaux: { debutant: ["DI", "Préamplis in-line", "Entrées"], confirme: ["Impédance et perte de charge", "Gain et EIN"] },
+        niveaux: { programme: ["Entrées", "Impédance et perte de charge", "Gain et EIN", "DI", "Cloudlifter"] },
       },
       {
         titre: "Effets",
         niveaux: {
-          debutant: ["L'égaliseur (EQ)", "Compresseur"],
-          confirme: ["Filtres, ordre et phase", "Calculs sur la dynamique", "Reverb et délai", "Chorus, flanger, phaser", "Distorsion", "Bitcrusher"],
+          programme: [
+            "L'égaliseur (EQ)", "Filtres, ordre et phase", "Compresseur", "Calculs sur la dynamique",
+            "Reverb et délai", "Chorus, flanger, phaser", "Distorsion", "Bitcrusher",
+          ],
         },
       },
       {
         titre: "Table de mixage",
-        niveaux: { debutant: ["Fonctionnement et types de table"], confirme: ["Tranche", "Bus, VCA, AUX, matrice", "Carte son"] },
+        niveaux: {
+          programme: ["Fonctionnement et types de table", "Tranche", "Bus, VCA, AUX, matrice", "Carte son"],
+        },
       },
       {
         titre: "Numérique",
         niveaux: {
-          debutant: ["Fichiers audio (conteneurs)"],
-          confirme: ["Échantillonnage et quantification", "La conversion AD", "La conversion DA", "Technologies de CAN", "Technologies de CNA", "Encodage et compression", "Bruit numérique et dither"],
+          programme: [
+            "Échantillonnage et quantification", "La conversion AD", "La conversion DA",
+            "Technologies de CAN", "Technologies de CNA", "Encodage et compression",
+            "Fichiers audio (conteneurs)", "Bruit numérique et dither",
+          ],
+        },
+      },
+      {
+        titre: "Stéréo et surround",
+        niveaux: {
+          programme: ["Introduction", "Stéréo de temps", "Stéréo d'intensité", "Couples mixtes", "Système surround"],
         },
       },
       {
         titre: "Amplification",
-        niveaux: { debutant: ["Fonction et choix"], confirme: ["Spécificités", "Classes d'ampli"] },
+        niveaux: { programme: ["Fonction et choix", "Spécificités", "Classes d'ampli"] },
       },
       {
         titre: "Casques",
-        niveaux: { debutant: ["Choisir son casque"], confirme: ["Ampli casque et impédance"] },
+        niveaux: { programme: ["Choisir son casque", "Ampli casque et impédance"] },
       },
       {
         titre: "Haut-parleurs",
         niveaux: {
-          debutant: ["Technologies et fonctionnement", "Charges", "Caissons populaires"],
-          confirme: ["Propriétés et spécifications", "Thiele et Small", "Charge close", "Bass-reflex", "Pavillon de compression", "Construction enceinte 3 voies", "Line array", "Ligne 100V"],
+          programme: [
+            "Technologies et fonctionnement", "Charges", "Propriétés et spécifications", "Thiele et Small",
+            "Charge close", "Bass-reflex", "Pavillon de compression", "Construction enceinte 3 voies",
+            "Line array", "Ligne 100V", "Caissons populaires",
+          ],
         },
       },
       {
         titre: "Haute fréquence (HF)",
-        niveaux: { confirme: ["Les modulations", "La HF"] },
+        niveaux: { programme: ["Les modulations", "La HF"] },
       },
       {
         titre: "Supports",
-        niveaux: { debutant: ["Bande magnétique", "Vinyle", "CD-ROM", "Streaming"] },
+        niveaux: { programme: ["Bande magnétique", "Vinyle", "CD-ROM", "Streaming"] },
+      },
+      {
+        titre: "Informatique",
+        niveaux: { programme: ["Composition d'un PC"] },
       },
       {
         titre: "Liaisons numériques",
         niveaux: {
-          debutant: ["Câbles numériques", "Protocoles audio", "Protocoles non audio"],
-          confirme: ["Généralités des liaisons numériques", "Synchro", "MIDI", "Théorie de la transmission numérique"],
+          programme: [
+            "Généralités des liaisons numériques", "Protocoles audio", "Protocoles non audio", "Synchro",
+            "MIDI", "Théorie de la transmission numérique", "Câbles numériques",
+          ],
         },
       },
       {
         titre: "Réseau",
-        niveaux: { debutant: ["Généralités"] },
+        niveaux: { programme: ["Généralités"] },
       },
     ],
   },
@@ -172,25 +212,33 @@ export const matieres = [
     nom: "Électricité",
     description: "Principes et utilisation",
     niveaux: [
-      { id: "debutant", nom: "Débutant", description: "Comprendre en sécurité" },
-      { id: "confirme", nom: "Confirmé", description: "Comprendre les phénomènes" },
+      { id: "programme", nom: "", description: "" },
     ],
     chapitres: [
       {
         titre: "L'électricité",
-        niveaux: { debutant: ["Le phénomène électrique"], confirme: ["Loi d'Ohm", "Circuits", "MET/MEN", "Électromagnétisme"] },
+        niveaux: {
+          programme: ["Le phénomène électrique", "Loi d'Ohm", "Circuits", "MET/MEN", "Électromagnétisme"],
+        },
       },
       {
         titre: "Habilitation électrique",
-        niveaux: { debutant: ["Risques électriques"], confirme: ["Installation", "Équipements", "Habilitation"] },
+        niveaux: { programme: ["Risques électriques", "Installation", "Équipements", "Habilitation"] },
       },
       {
         titre: "Électrotechnique",
-        niveaux: { confirme: ["Puissance complexe", "Transformateurs", "Batterie et photovoltaïque", "AC/DC"] },
+        niveaux: {
+          programme: ["Puissance complexe", "Transformateurs", "Batterie et photovoltaïque", "AC/DC", "Triphasé"],
+        },
       },
       {
         titre: "Électronique",
-        niveaux: { confirme: ["Résistance", "Condensateur", "Bobine", "Impédance complexe", "Filtrage analogique passif", "Transistor", "Lampe triode", "AOP", "Filtre actif"] },
+        niveaux: {
+          programme: [
+            "Résistance", "Condensateur", "Bobine", "Impédance complexe", "Filtrage analogique passif",
+            "Transistor", "Lampe triode", "AOP", "Filtre actif",
+          ],
+        },
       },
     ],
   },

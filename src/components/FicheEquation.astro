@@ -4,7 +4,6 @@
 //
 //  Props :
 //    nom       : nom de la formule (ex. "Loi de Sabine")
-//    niveau    : "intermediaire" | "confirme" — étiquette affichée
 //    formule   : HTML de l'expression (set:html — contenu de confiance,
 //                écrit à la main dans data/equations.js). Utiliser le
 //                composant Fraction pour une barre de fraction, et les
@@ -12,13 +11,11 @@
 //    variables : [{ symbole, description, unite? }]
 //    note      : texte optionnel (condition de validité, remarque)
 // =====================================================================
-const { nom, niveau = "intermediaire", formule, variables = [], note } = Astro.props;
-const labelNiveau = niveau === "confirme" ? "Niveau confirmé" : "Niveau intermédiaire";
+const { nom, formule, variables = [], note } = Astro.props;
 ---
-<div class="fiche-equation" data-niveau={niveau}>
+<div class="fiche-equation">
   <div class="entete">
     <p class="nom">{nom}</p>
-    <span class="badge">{labelNiveau}</span>
   </div>
 
   <div class="expression" set:html={formule} />
@@ -50,13 +47,6 @@ const labelNiveau = niveau === "confirme" ? "Niveau confirmé" : "Niveau interm�
 
   .entete { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; }
   .nom { margin: 0; font-size: 1rem; font-weight: 500; }
-
-  .badge {
-    font-size: .68rem; text-transform: uppercase; letter-spacing: .07em;
-    color: var(--muted); border: 1px solid var(--line); border-radius: 999px;
-    padding: .2rem .6rem; white-space: nowrap;
-  }
-  .fiche-equation[data-niveau="confirme"] .badge { color: var(--accent); border-color: var(--accent); }
 
   .expression {
     font-family: "Cambria Math", Cambria, "Times New Roman", serif;

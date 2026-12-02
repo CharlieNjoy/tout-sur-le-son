@@ -2,8 +2,6 @@
 // Encart "Entraînement" en bas d'une leçon : lien direct vers un quiz
 // pré-filtré (matière/chapitre/sous-chapitre) sur /entrainement/classes,
 // qui démarre directement (sans repasser par l'écran de réglages).
-// Le niveau n'est pas à préciser : pour un cours précis, /entrainement/classes
-// le déduit automatiquement du plan de cours (src/data/cours.js).
 // Utilisable dans une leçon .mdx :
 // <EntrainementLecon matiere="acoustique" chapitre="Généralités" sousChapitre="Qu'est-ce que le son ?" n={10} />
 const { matiere, chapitre, sousChapitre, n = 10 } = Astro.props;

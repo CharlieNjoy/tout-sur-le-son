@@ -1,0 +1,239 @@
+---
+titre: "Le son"
+ordre: 1
+pdf: "/cours-pdf/acoustique/1-generalites-sur-le-son.pdf"
+references:
+  - titre: "Onde sonore : qu'est-ce que c'est ?"
+    url: "https://www.futura-sciences.com/sciences/definitions/physique-onde-sonore-15526/"
+    description: "Futura-Sciences — définition de l'onde sonore et de sa propagation"
+  - titre: "Son"
+    url: "https://www.larousse.fr/encyclopedie/divers/son/92612"
+    description: "Larousse — définition citée dans le cours (« sensation auditive provoquée par une onde acoustique »)"
+  - titre: "Limites d'exposition aux infrasons et aux ultrasons"
+    url: "https://inrs.fr/dam/inrs/CataloguePapier/HST/TI-ND-2250.pdf"
+    description: "INRS — étude bibliographique sur la perception et les effets des infrasons/ultrasons"
+  - titre: "La pression atmosphérique"
+    url: "https://www.techniques-ingenieur.fr/base-documentaire/mesures-analyses-th1/caracterisation-des-fluides-42540210/mesures-en-meteorologie-r3050/pression-atmospherique-r3050v4niv10003.html"
+    description: "Techniques de l'Ingénieur — définition et mesure de la pression atmosphérique"
+  - titre: "Branches of acoustics"
+    url: "https://acousticalsociety.org/learn-about-acoustics/"
+    description: "Acoustical Society of America — présentation des domaines de l'acoustique"
+  - titre: "Audition : psycho-acoustique"
+    url: "https://www.universalis.fr/encyclopedie/audition-psycho-acoustique/"
+    description: "Encyclopædia Universalis — article détaillé sur la psychoacoustique"
+  - titre: "Présentation du laboratoire"
+    url: "https://laum.univ-lemans.fr/en/the-lab/presentation.html"
+    description: "LAUM — Laboratoire d'Acoustique de l'Université du Mans (unité CNRS), acoustique audible, vibrations et ultrasons"
+  - titre: "Sound Systems: Design and Optimization"
+    url: "https://shop.elsevier.com/books/sound-systems-design-and-optimization/mccarthy/978-0-240-52020-9"
+    description: "Bob McCarthy — référence professionnelle citée par Charlie en cours"
+  - titre: "Acoustique du bâtiment"
+    url: "https://www.universalis.fr/dictionnaire/acoustique/"
+    description: "Encyclopædia Universalis — réflexion, absorption, diffusion, transmission"
+  - titre: "Ondes (physique) — Diffraction"
+    url: "https://www.universalis.fr/encyclopedie/ondes-physique/7-diffraction/"
+    description: "Encyclopædia Universalis — section dédiée à la diffraction des ondes"
+  - titre: "Principes physiques des mécanismes d'absorption"
+    url: "https://www.techniques-ingenieur.fr/base-documentaire/environnement-securite-th5/acoustique-des-salles-et-de-l-environnement-42422210/traitement-acoustique-et-insonorisation-des-batiments-c3362/principes-physiques-mis-en-jeu-dans-les-mecanismes-d-absorption-c3362niv10001.html"
+    description: "Techniques de l'Ingénieur — comment un matériau absorbe l'énergie acoustique"
+  - titre: "Le résonateur de Helmholtz"
+    url: "https://tpmpathome.univ-lille.fr/resonateur_helmholtz/version_papier/_papier.pdf"
+    description: "Université de Lille — théorie et manipulation (TP) sur la résonance acoustique"
+  - titre: "Outdoor propagation of sound"
+    url: "https://www.engineeringtoolbox.com/outdoor-propagation-sound-d_64.html"
+    description: "Engineering ToolBox — atténuation géométrique du son avec la distance (≈6 dB par doublement)"
+---
+import Definitions from "../../../../components/mdx/Definitions.astro";
+import Encadre from "../../../../components/mdx/Encadre.astro";
+import Echelle from "../../../../components/mdx/Echelle.astro";
+import MoleculesAgitation from "../../../../components/animations/MoleculesAgitation.astro";
+import OndeCompression from "../../../../components/animations/OndeCompression.astro";
+import LiensApplications from "../../../../components/mdx/LiensApplications.astro";
+import EntrainementLecon from "../../../../components/mdx/EntrainementLecon.astro";
+import TexteAvecFigure from "../../../../components/mdx/TexteAvecFigure.astro";
+import EchelleDecibels from "../../../../components/mdx/EchelleDecibels.astro";
+import Arborescence from "../../../../components/mdx/Arborescence.astro";
+import SchemaGlobal from "../../../../components/mdx/SchemaGlobal.astro";
+import BullesPhenomenes from "../../../../components/mdx/BullesPhenomenes.astro";
+
+## Son : Sensation auditive provoquée (le plus souvent) par une onde acoustique.
+
+<Definitions items={[
+  { mot: "Sensation", description: "Le son est quelque chose qui se construit dans notre cerveau à partir de ce que nos sens captent du réel" },
+  { mot: "auditive", description: "Le sens lié à l'audition est l'ouie, elle est principalement dans l'oreille" },
+  { mot: "Onde acoustique", description: "Perturbation de pression qui se propage dans un milieu (air, eau, solide…)." },
+  { mot: "le plus souvent", description: "Il existe des sons qui ne viennent pas du monde qui nous entoure mais de notre cerveau (acouphène, illusion, rèves...)" },
+]} />
+
+## L'air n'est jamais vraiment au repos
+
+L'air est fait de milliards de molécules libres qui s'entrechoquent sans arrêt, même en l'absence de tout son. Leur agitation exerce une force sur toute surface : c'est la **pression atmosphérique**, environ 100 000 Pa au niveau de la mer soit 1 bar.
+
+<MoleculesAgitation legende="Molécules d'air en agitation permanente — pas à l'échelle bien sûr." />
+
+## Le son : une perturbation qui voyage
+
+Quand une source vibre — une corde, une membrane de haut-parleur — elle pousse les molécules voisines. Celles-ci poussent les suivantes, qui poussent les suivantes… La perturbation de pression avance ainsi de proche en proche : c'est l'onde sonore.
+
+<OndeCompression legende="La perturbation se déplace — pas les molécules, qui restent sur place." />
+
+<Encadre>Quand les molécules se rapprochent, la pression augmente, c'est la pression acoustique qui vient appuyer sur notre tympa et nous permet de percevoir l'onde sonore et d'entendre un son</Encadre>
+
+## La fréquence
+
+Notre ouie perçoit les sons en fonction de leur répétition, on note celà la fréquence et on la mesure en Hert (Hz) qui signifie nombre de répétitions par seconde.
+Seulement on ne perçoit pas toutes les fréquences.
+
+<Echelle />
+<Encadre>Plus la fréquence est élevée plus le son nous parrait aigue.</Encadre>
+
+<TexteAvecFigure>
+<EchelleDecibels slot="figure" />
+## Et le décibel alors ?
+
+<br />
+Plus la variation de pression est importante plus le son est fort. Pour la quantifier on préfère utiliser une échelle en décibèl (dB).<br />
+On note alors le niveau sonore en dB SPL pour Sound Pressure Level (Niveau de pression sonore).
+<br />
+<Encadre>Une variation de 1 Pa équivaut à 94 dB SPL <br />
+L'oreille humaine perçoit des variation de 1 à 3dB<br />
+Doubler la pression acoustique revient à gagner 6dB<br />
+Quand on ajoute 10dB à un son, on le perçoit environ 2 fois plus fort.</Encadre><br />
+
+Au-delà d'une certaine intensité, une perturbation très brève et très forte devient une **onde de choc** (une explosion, un bang supersonique)
+</TexteAvecFigure>
+
+## La science du son
+
+L'acoustique n'est pas une seule science : c'est un tronc commun — l'étude des ondes sonores — qui se ramifie dès qu'on l'applique à un domaine particulier. Elle s'appuie aussi sur plusieurs disciplines associées, indispensables dès qu'on travaille concrètement avec le son. Voici comment tout cela s'organise.
+
+<Arborescence
+  racine="Acoustique"
+  branches={[
+    {
+      titre: "Fondamentale",
+      items: [
+        { nom: "Acoustique physique", description: "Étudie la création, la propagation et les propriétés des ondes sonores dans la matière." },
+        { nom: "Psychoacoustique", description: "Étudie comment le cerveau perçoit, interprète et traite les sons." },
+        { nom: "Électroacoustique", description: "Étudie la conversion entre énergie sonore et énergie électrique (micros, haut-parleurs)." },
+      ],
+    },
+    {
+      titre: "Appliquée",
+      items: [
+        { nom: "Acoustique architecturale", description: "Étudie le comportement du son dans les salles et les bâtiments (réverbération, isolation)." },
+        { nom: "Acoustique musicale", description: "Étudie la production, la structure et la perception des sons musicaux et des instruments." },
+        { nom: "Acoustique environnementale", description: "Étudie le bruit dans l'environnement (urbain, industriel) et ses nuisances." },
+        { nom: "Acoustique médicale", description: "Utilise les ultrasons à des fins de diagnostic (échographie) ou de thérapie." },
+      ],
+    },
+    {
+      titre: "Interdisciplinaire",
+      items: [
+        { nom: "Bioacoustique", description: "Étudie les sons produits et perçus par les êtres vivants (communication animale)." },
+        { nom: "Aéroacoustique", description: "Étudie le bruit généré par les écoulements d'air (avions, ventilation)." },
+        { nom: "Hydroacoustique", description: "Étudie la propagation du son dans l'eau (sonar, vie marine)." },
+        { nom: "Phonétique acoustique", description: "Étudie les propriétés acoustiques de la parole et du langage." },
+      ],
+    },
+    {
+      titre: "Disciplines associées",
+      items: [
+        { nom: "Traitement du signal", description: "Analyse et manipule mathématiquement les signaux (filtrage, transformée de Fourier, échantillonnage) — à la base des égaliseurs, compresseurs et effets numériques." },
+        { nom: "Électricité et électronique", description: "Étudie les circuits, tensions et composants — indispensable pour le câblage, l'amplification et l'alimentation des systèmes audio." },
+        { nom: "Numérique et informatique", description: "Conversion analogique-numérique, codage, réseaux audio (Dante, AES67) et traitement numérique du signal (DSP)." },
+        { nom: "Mécanique des fluides", description: "Étudie le comportement de l'air — le milieu même où se propage le son — et intervient aussi dans la conception des évents de haut-parleurs (bass-reflex)." },
+        { nom: "Mathématiques", description: "Trigonométrie, séries de Fourier, équations différentielles : les outils qui décrivent ondes, filtres et systèmes résonants." },
+        { nom: "Métrologie", description: "Mesure physique rigoureuse (calibration, incertitude) — essentielle pour les mesures acoustiques et les études réglementaires (EINS)." },
+      ],
+    },
+  ]}
+/>
+
+Toutes les notions scientifiques et mathématiques nécessaires à l'étude de l'acoustique sont à retrouver dans l'onglet [Sciences](/cours#sciences).
+
+## Les phénomènes sonores de base
+
+Une onde sonore ne se contente pas de voyager en ligne droite jusqu'à ton oreille : elle rencontre des obstacles, change de milieu, se recombine avec d'autres ondes. Le schéma ci-dessous réunit les 9 phénomènes de base autour d'un obstacle générique — chaque numéro est détaillé juste en dessous.
+
+<SchemaGlobal />
+
+<BullesPhenomenes items={[
+  {
+    n: 1,
+    titre: "Atténuation géométrique",
+    texte: "En champ libre, l'énergie d'une onde issue d'une source ponctuelle se répartit sur une sphère de plus en plus grande à mesure qu'elle s'éloigne. Le niveau diminue d'environ 6 dB à chaque doublement de distance, même sans aucun obstacle.",
+    exemples: ["ronds dans l'eau", "voix qui faiblit avec la distance", "enceinte en plein air"],
+  },
+  {
+    n: 2,
+    titre: "Réflexion",
+    texte: "Face à une surface dure et lisse, grande devant la longueur d'onde, le son rebondit comme une balle : l'angle d'incidence est égal à l'angle de réflexion. C'est à l'origine de l'écho et, répétée de nombreuses fois dans une salle, de la réverbération.",
+    exemples: ["écho dans un canyon", "réverbération d'une cathédrale", "chambre anéchoïque (à l'inverse)"],
+  },
+  {
+    n: 3,
+    titre: "Diffusion",
+    texte: "Contrairement à une surface lisse qui réfléchit le son dans une seule direction, une surface irrégulière (ou de taille comparable à la longueur d'onde) le disperse dans de multiples directions. C'est recherché dans les salles de concert pour un son plus enveloppant.",
+    exemples: ["panneaux diffuseurs (QRD)", "étagères chargées de livres", "façade de salle de concert"],
+  },
+  {
+    n: 4,
+    titre: "Réfraction",
+    texte: "Quand une onde passe d'un milieu à un autre (ou d'une couche d'air à une autre, de température différente), sa vitesse change et sa direction de propagation se courbe. C'est ce qui explique qu'on entende parfois mieux un son au loin le soir qu'en pleine journée.",
+    exemples: ["mirage routier (analogie optique)", "son porté le soir au-dessus de l'eau", "sonar en thermocline"],
+  },
+  {
+    n: 5,
+    titre: "Absorption",
+    texte: "Une partie de l'énergie d'une onde qui rencontre un matériau est convertie en chaleur plutôt que renvoyée. Plus un matériau est absorbant, moins il réfléchit de son — c'est le principe des mousses et laines utilisées en correction acoustique.",
+    exemples: ["mousse acoustique de studio", "rideaux épais", "moquette, laine de verre"],
+  },
+  {
+    n: 6,
+    titre: "Transmission",
+    texte: "Quand une onde rencontre une paroi (un mur, une vitre), l'énergie se répartit en trois : une partie est réfléchie, une partie est absorbée par le matériau, et une partie est transmise de l'autre côté. C'est ce dernier phénomène qui explique qu'on entende la basse d'une fête à travers un mur, même isolé.",
+    exemples: ["basse qui traverse un mur", "mur anti-bruit d'autoroute", "vitrage acoustique"],
+  },
+  {
+    n: 7,
+    titre: "Sommation et interférences",
+    texte: "Quand plusieurs ondes se superposent, le résultat dépend de leur phase relative. En phase, les pressions s'additionnent (interférence constructive) ; en opposition de phase, elles s'annulent partiellement ou totalement (interférence destructive).",
+    exemples: ["zone de silence entre deux enceintes", "filtre en peigne", "battements de fréquences proches"],
+  },
+  {
+    n: 8,
+    titre: "Diffraction",
+    texte: "Une onde qui rencontre un obstacle ou une ouverture ne s'arrête pas net : elle se recourbe et continue à se propager derrière, dans une zone qui serait une ombre pour la lumière. Plus la longueur d'onde est grande devant l'obstacle, plus la diffraction est importante — c'est pourquoi les graves contournent facilement un mur, pas les aigus.",
+    exemples: ["grave qui contourne un mur", "voix entendue derrière une porte entrouverte", "son qui passe un coin de rue"],
+  },
+  {
+    n: 9,
+    titre: "Résonance",
+    texte: "Tout système mécanique (une corde, une colonne d'air, une pièce) possède une ou plusieurs fréquences propres auxquelles il vibre naturellement. Excité à l'une de ces fréquences, il entre en résonance : l'amplitude de vibration augmente fortement, même pour une excitation faible.",
+    exemples: ["tuyaux d'orgue", "verre qui chante", "mode propre d'une petite pièce"],
+  },
+]} />
+
+## À retenir
+
+- Le **son** est une sensation ; l'**onde acoustique** est le phénomène physique qui la provoque.
+- Une onde acoustique est une variation de **pression** qui se propage dans un milieu, de proche en proche, **sans déplacer la matière**.
+- Seules les ondes entre environ 20 Hz et 20 kHz sont perçues comme des sons par l'oreille humaine.
+- L'acoustique est un tronc commun qui se ramifie en de nombreux domaines (physique, psychoacoustique, architecturale, musicale, environnementale…) et s'appuie sur des disciplines associées (traitement du signal, électricité, numérique, mathématiques…).
+- Une onde sonore interagit avec son environnement : elle peut être **réfléchie**, **absorbée**, **transmise**, **diffusée** ou **diffractée**, et un système excité à sa fréquence propre entre en **résonance**.
+
+<EntrainementLecon matiere="acoustique" chapitre="Généralités" sousChapitre="Le son" n={10} />
+
+<LiensApplications items={[
+  {
+    titre: "Générateur",
+    href: "/applications/generateur",
+    texte: "écoutez des sons purs sur toute la plage de fréquences, des infrasons aux ultrasons.",
+  },
+  {
+    titre: "Audiométrie relative",
+    href: "/applications/audiometrie",
+    texte: "testez votre propre limite de perception dans l'aigu, de 1 kHz à 20 kHz.",
+  },
+]} />

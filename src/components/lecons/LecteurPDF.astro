@@ -1,0 +1,77 @@
+---
+// Lecteur PDF intégré : affiche le support de cours (PDF) associé à la leçon,
+// avec un bouton de téléchargement. S'affiche uniquement si `url` est fourni.
+const { url, titre = "Support de cours" } = Astro.props;
+---
+{url && (
+  <section class="lecteur-pdf">
+    <div class="entete-pdf">
+      <h2>{titre}</h2>
+      <a href={url} download class="bouton-telecharger">⬇ Télécharger le PDF</a>
+    </div>
+    <div class="cadre-pdf">
+      <iframe src={url} title={titre} loading="lazy"></iframe>
+      <p class="repli">
+        Le PDF ne s'affiche pas ? <a href={url} target="_blank" rel="noopener noreferrer">Ouvrez-le dans un nouvel onglet</a>.
+      </p>
+    </div>
+  </section>
+)}
+
+<style>
+  .lecteur-pdf { margin: 0 0 2rem; }
+
+  .entete-pdf {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: .75rem;
+  }
+  .entete-pdf h2 {
+    margin: 0;
+    font-size: .8rem;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .bouton-telecharger {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .5rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: var(--fg);
+    text-decoration: none;
+    font-size: .85rem;
+    white-space: nowrap;
+    transition: border-color .2s, color .2s, background .2s;
+  }
+  .bouton-telecharger:hover { border-color: var(--accent); color: var(--accent); background: rgba(110, 231, 255, .08); }
+
+  .cadre-pdf {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--bg);
+  }
+  .cadre-pdf iframe {
+    width: 100%;
+    height: 75vh;
+    min-height: 460px;
+    border: 0;
+    display: block;
+  }
+  .repli {
+    margin: 0;
+    padding: .55rem .9rem;
+    font-size: .8rem;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+  }
+  .repli a { color: var(--accent); }
+</style>

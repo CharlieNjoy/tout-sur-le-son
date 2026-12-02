@@ -37,19 +37,18 @@ const entrees = await getCollection("lecons");
           <p class="vide muted">Bientôt disponible.</p>
         ) : (
           m.chapitres.map((ch, i) => {
-            // Uniquement les niveaux qui ont du contenu dans ce chapitre
-            const colonnes = m.niveaux.filter((nv) => ch.niveaux[nv.id]?.length);
+            const niveauxPresents = m.niveaux.filter((n) => ch.niveaux[n.id]?.length);
             return (
               <section class="chapitre">
                 <span class="chapitre-num">Chapitre {i + 1}</span>
                 <h2>{ch.titre}</h2>
 
-                <div class="colonnes">
-                  {colonnes.map((nv) => (
-                    <div class="colonne">
-                      <p class="niveau-label">{nv.nom}</p>
+                <div class="niveaux-grille" style={`--n-cols: ${niveauxPresents.length}`}>
+                  {niveauxPresents.map((niv) => (
+                    <div class="colonne-niveau">
+                      {niveauxPresents.length > 1 && <h3 class="niveau-nom">{niv.nom}</h3>}
                       <ul class="lecons">
-                        {ch.niveaux[nv.id].map((c) => {
+                        {ch.niveaux[niv.id].map((c) => {
                           const info = infosLecon(entrees, m.id, ch.titre, c);
                           return info ? (
                             <li>
@@ -104,21 +103,24 @@ const entrees = await getCollection("lecons");
     .chapitre-num { color: var(--accent); font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; }
     .chapitre h2 { margin: .2rem 0 1.25rem; font-size: 1.5rem; }
 
-    /* ----- Colonnes par niveau ----- */
-    .colonnes {
-      display: grid; gap: 1rem;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    .niveaux-grille {
+      display: grid; gap: 1.5rem 2.5rem;
+      grid-template-columns: repeat(var(--n-cols, 1), minmax(0, 1fr));
     }
-    .colonne { padding: 1.25rem; border: 1px solid var(--line); border-radius: 12px; }
-    .niveau-label {
-      margin: 0 0 .75rem; color: var(--accent);
-      font-size: .75rem; text-transform: uppercase; letter-spacing: .1em;
+    .niveau-nom {
+      margin: 0 0 .5rem; font-size: .85rem; font-weight: 600; color: var(--accent);
+      text-transform: uppercase; letter-spacing: .06em;
     }
+
     .lecons { margin: 0; padding-left: 1.1rem; color: var(--muted); }
     .lecons li { padding: .25rem 0; }
     .lecons a { color: var(--fg); text-decoration: none; transition: color .2s; }
     .lecons a:hover { color: var(--accent); text-decoration: underline; }
     .lecon-num { color: var(--accent); font-size: .85em; }
+
+    @media (max-width: 640px) {
+      .niveaux-grille { grid-template-columns: 1fr; }
+    }
   </style>
 
   <script>

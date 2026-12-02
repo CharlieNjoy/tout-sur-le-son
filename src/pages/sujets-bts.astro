@@ -1,0 +1,159 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { sujets, OPTIONS } from "../data/sujets-bts.js";
+
+const anneesTriees = [...sujets].sort((a, b) => {
+  if (a.annee === "0") return -1;
+  if (b.annee === "0") return 1;
+  return Number(b.annee) - Number(a.annee); // plus récent en premier
+});
+---
+<Layout title="Sujets BTS" description="Sujets et corrigés officiels du BTS Métiers de l'Audiovisuel, option Son, session par session">
+  <h1>Sujets BTS</h1>
+  <p class="muted intro">
+    Sujets d'examen et corrigés officiels du BTS Métiers de l'Audiovisuel, choisis par option et par année.
+    Pour s'entraîner question par question sur ces mêmes sujets, voir la page
+    <a href="/entrainement">Entraînement</a>.
+  </p>
+
+  <!-- ===== SÉLECTEURS ===== -->
+  <div class="selecteurs">
+    <label>
+      Option
+      <select id="select-option">
+        {Object.entries(OPTIONS).map(([val, label]) => <option value={val}>{label}</option>)}
+      </select>
+    </label>
+    <label>
+      Année
+      <select id="select-annee"></select>
+    </label>
+  </div>
+
+  <!-- Liste annee+option+label transmise au script pour reconstruire le
+       sélecteur d'année en fonction de l'option choisie (voir script plus bas) -->
+  <script type="application/json" id="donnees-sujets" set:html={JSON.stringify(
+    sujets.map((s) => ({ annee: s.annee, option: s.option, label: s.label }))
+  )} />
+
+  <!-- ===== FICHE DE LA SESSION CHOISIE ===== -->
+  <div id="fiches">
+    {anneesTriees.map((s) => (
+      <div class="fiche" data-annee={s.annee} data-option={s.option} hidden>
+        <h2>{s.label}</h2>
+        {s.note && <p class="muted note">{s.note}</p>}
+        {s.papiers.length === 0 ? (
+          <p class="muted vide">Sujet et corrigé non encore localisés en ligne pour cette session.</p>
+        ) : (
+          <ul class="papiers">
+            {s.papiers.map((p) => (
+              <li>
+                <span class="titre">{p.titre}</span>
+                {p.url ? (
+                  <a href={p.url} class="lien" target="_blank" rel="noopener noreferrer">
+                    Ouvrir ({p.format?.toUpperCase() || "PDF"})
+                  </a>
+                ) : (
+                  <span class="indispo">Non trouvé en ligne</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    ))}
+  </div>
+
+  <p class="muted avertissement">
+    Les liens pointent vers les sites officiels (Éduscol STI, BNSEEP). Certaines sessions anciennes ou très
+    récentes n'ont pas (encore) de sujet ou de corrigé disponible en ligne : la liste se complète au fil des recherches.
+  </p>
+
+  <style>
+    .intro { margin: 0 0 2rem; max-width: 60ch; }
+
+    .selecteurs {
+      display: flex; flex-wrap: wrap; gap: 1.5rem;
+      padding: 1rem 0 1.5rem; border-bottom: 1px solid var(--line); margin-bottom: 1.5rem;
+    }
+    .selecteurs label {
+      display: flex; flex-direction: column; gap: .35rem;
+      font-size: .85rem; color: var(--muted);
+    }
+    .selecteurs select {
+      font: inherit; font-size: .95rem; color: var(--fg); background: var(--bg);
+      padding: .5rem .75rem; border: 1px solid var(--line); border-radius: 8px; min-width: 14rem;
+    }
+    .selecteurs select:focus { outline: none; border-color: var(--accent); }
+
+    .fiche h2 { margin: 0 0 .5rem; font-weight: 400; }
+    .note { margin: 0 0 1rem; font-size: .88rem; line-height: 1.5; max-width: 60ch; }
+    .vide { font-style: italic; }
+
+    .papiers { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; max-width: 36rem; }
+    .papiers li {
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      padding: .75rem 1rem; border: 1px solid var(--line); border-radius: 10px;
+    }
+    .titre { font-size: .95rem; }
+    .lien {
+      flex-shrink: 0; font-size: .85rem; color: var(--accent); text-decoration: none;
+      padding: .3rem .7rem; border: 1px solid var(--accent); border-radius: 999px; transition: background .2s;
+    }
+    .lien:hover { background: rgba(110, 231, 255, .12); }
+    .indispo { flex-shrink: 0; font-size: .8rem; color: var(--muted); font-style: italic; }
+
+    .avertissement { margin-top: 2.5rem; font-size: .82rem; max-width: 60ch; }
+  </style>
+
+  <script>
+    const sujetsData = JSON.parse(document.getElementById("donnees-sujets").textContent);
+    const selectOption = document.getElementById("select-option");
+    const selectAnnee = document.getElementById("select-annee");
+    const fiches = [...document.querySelectorAll(".fiche")];
+
+    // Reconstruit le sélecteur d'année avec uniquement les sessions existant
+    // pour l'option choisie (sinon on voit 4 fois "Session 2017", une par option).
+    function remplirAnnees(opt) {
+      const anneeAvant = selectAnnee.value;
+      const anneesOpt = sujetsData
+        .filter((s) => s.option === opt)
+        .sort((a, b) => {
+          if (a.annee === "0") return -1;
+          if (b.annee === "0") return 1;
+          return Number(b.annee) - Number(a.annee); // plus récent en premier
+        });
+
+      selectAnnee.innerHTML = "";
+      anneesOpt.forEach((s) => {
+        const option = document.createElement("option");
+        option.value = s.annee;
+        option.textContent = s.label;
+        selectAnnee.appendChild(option);
+      });
+
+      // On garde la même année sélectionnée si elle existe pour la nouvelle
+      // option, sinon on retombe sur la première (la plus récente).
+      if (anneesOpt.some((s) => s.annee === anneeAvant)) {
+        selectAnnee.value = anneeAvant;
+      }
+    }
+
+    function afficher() {
+      const opt = selectOption.value;
+      const annee = selectAnnee.value;
+      fiches.forEach((f) => {
+        f.hidden = !(f.dataset.option === opt && f.dataset.annee === annee);
+      });
+    }
+
+    selectOption.addEventListener("change", () => {
+      remplirAnnees(selectOption.value);
+      afficher();
+    });
+    selectAnnee.addEventListener("change", afficher);
+
+    remplirAnnees(selectOption.value);
+    afficher();
+  </script>
+</Layout>

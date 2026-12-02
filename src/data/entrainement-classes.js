@@ -5,18 +5,11 @@
 //  selon le plan de cours de la page /cours (src/data/cours.js) :
 //  matière → chapitre → sous-chapitre.
 //
-//  Le niveau (debutant/intermediaire/confirme) est une échelle à part :
-//  un même sous-chapitre peut avoir des questions à plusieurs niveaux.
-//  Chaque niveau INCLUT les niveaux inférieurs (confirme = debutant +
-//  intermediaire + confirme ; intermediaire = debutant + intermediaire ;
-//  debutant = debutant seul). C'est le composant qui applique ce cumul,
-//  pas les données ci-dessous.
-//
 //  Champs de chaque question :
 //    id, matiere (id de cours.js), chapitre (titre EXACT d'un chapitre
 //    de cours.js), sousChapitre (libellé EXACT d'un sous-chapitre de ce
 //    chapitre dans cours.js, ou null = question posée sur le chapitre
-//    entier, sans sous-chapitre précis), niveau, question, choix (la
+//    entier, sans sous-chapitre précis), question, choix (la
 //    bonne réponse est toujours en position 0), correct, explication,
 //    source, verifie (true si un corrigé officiel existe, false si
 //    calculée/recoupée sans corrigé disponible)
@@ -25,21 +18,15 @@
 //  PREMIER TEST : matière Acoustique uniquement, 3 chapitres (Signaux,
 //  L'onde sonore, Psychoacoustique), basé sur l'examen BTS1 S1 2025
 //  (avec corrigé). But : valider le mécanisme (matière → chapitre →
-//  sous-chapitre → niveau cumulatif) avant de généraliser.
+//  sous-chapitre) avant de généraliser.
 // =====================================================================
-
-export const NIVEAUX = [
-  { id: "debutant", nom: "Débutant" },
-  { id: "intermediaire", nom: "Intermédiaire" },
-  { id: "confirme", nom: "Confirmé" },
-];
 
 export const questions = [
 
   // ================================================== DÉBUTANT ======
   // Culture générale, sans calcul, basée sur les cours d'introduction.
   {
-    id: "d-1", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Signaux périodiques", niveau: "debutant",
+    id: "d-1", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Signaux périodiques",
     question: "Qu'appelle-t-on la fréquence d'un signal sonore ?",
     choix: [
       "Le nombre de cycles (périodes) par seconde",
@@ -53,7 +40,7 @@ export const questions = [
     verifie: true,
   },
   {
-    id: "d-2", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Dynamique et décibel", niveau: "debutant",
+    id: "d-2", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Le décibel",
     question: "Le décibel (dB) est une unité qui exprime...",
     choix: [
       "Un rapport logarithmique entre deux grandeurs",
@@ -67,7 +54,7 @@ export const questions = [
     verifie: true,
   },
   {
-    id: "d-3", matiere: "acoustique", chapitre: "L'onde sonore", sousChapitre: "Vitesse du son", niveau: "debutant",
+    id: "d-3", matiere: "acoustique", chapitre: "L'onde sonore", sousChapitre: "Onde sonore",
     question: "La vitesse du son dans l'air dépend principalement de...",
     choix: [
       "La température de l'air",
@@ -81,7 +68,7 @@ export const questions = [
     verifie: true,
   },
   {
-    id: "d-4", matiere: "acoustique", chapitre: "Psychoacoustique", sousChapitre: "Le dB SPL", niveau: "debutant",
+    id: "d-4", matiere: "acoustique", chapitre: "Psychoacoustique", sousChapitre: "dB SPL",
     question: "Le niveau sonore en dB SPL est mesuré par rapport à quelle référence ?",
     choix: [
       "Une pression acoustique de référence de 2×10⁻⁵ Pa (seuil d'audition)",
@@ -95,7 +82,7 @@ export const questions = [
     verifie: true,
   },
   {
-    id: "d-sig-1", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Le signal sonore", niveau: "debutant",
+    id: "d-sig-1", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Généralités des signaux",
     question: "Dans un enregistrement, le souffle électronique du préampli ou le bruit de fond ambiant captés en même temps que la voix sont...",
     choix: ["Du bruit", "Le signal", "Une harmonique", "Une résonance"],
     correct: 0,
@@ -104,7 +91,7 @@ export const questions = [
     verifie: true,
   },
   {
-    id: "d-sig-2", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Le signal sonore", niveau: "debutant",
+    id: "d-sig-2", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Généralités des signaux",
     question: "Le rapport signal/bruit (S/B) compare...",
     choix: [
       "Le niveau du signal utile à celui du bruit",
@@ -118,7 +105,7 @@ export const questions = [
     verifie: true,
   },
   {
-    id: "d-sig-3", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Le signal sonore", niveau: "debutant",
+    id: "d-sig-3", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Généralités des signaux",
     question: "Un rapport signal/bruit proche de 0 dB signifie que...",
     choix: [
       "Le signal et le bruit ont une amplitude comparable, le signal est noyé dans le bruit",
@@ -132,7 +119,7 @@ export const questions = [
     verifie: true,
   },
   {
-    id: "d-sig-4", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Le signal sonore", niveau: "debutant",
+    id: "d-sig-4", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Généralités des signaux",
     question: "Ce qu'un micro capte ou qu'un appareil de mesure relève est, en pratique, toujours...",
     choix: [
       "La somme du signal utile et d'un bruit",
@@ -146,7 +133,7 @@ export const questions = [
     verifie: true,
   },
   {
-    id: "d-sig-5", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Le signal sonore", niveau: "debutant",
+    id: "d-sig-5", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Généralités des signaux",
     question: "Pour un bon enregistrement ou une chaîne de mesure de qualité, on recherche un rapport signal/bruit...",
     choix: ["Le plus élevé possible", "Le plus proche de 0 dB possible", "Négatif", "Égal à la fréquence du signal"],
     correct: 0,
@@ -155,7 +142,7 @@ export const questions = [
     verifie: true,
   },
   {
-    id: "d-5", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Phase et déphasage", niveau: "debutant",
+    id: "d-5", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "La phase",
     question: "Deux signaux identiques mais décalés dans le temps l'un par rapport à l'autre sont dits...",
     choix: ["Déphasés", "Amplifiés", "Filtrés", "Modulés"],
     correct: 0,
@@ -167,7 +154,7 @@ export const questions = [
   // ---- Généralités : Qu'est-ce que le son ? (débutant) — support de cours ----
   // Source : « Physique 1-1 : Généralités sur le son » (C. Février).
   {
-    id: "d-qses-1", matiere: "acoustique", chapitre: "Généralités", sousChapitre: "Qu'est-ce que le son ?", niveau: "debutant",
+    id: "d-qses-1", matiere: "acoustique", chapitre: "Généralités", sousChapitre: "Le son",
     question: "D'après la définition du cours (Larousse), le son est :",
     choix: [
       "Une sensation auditive provoquée par une onde acoustique",
@@ -181,7 +168,7 @@ export const questions = [
     verifie: true,
   },
   {
-    id: "d-qses-2", matiere: "acoustique", chapitre: "Généralités", sousChapitre: "Qu'est-ce que le son ?", niveau: "debutant",
+    id: "d-qses-2", matiere: "acoustique", chapitre: "Généralités", sousChapitre: "Le son",
     question: "Comment appelle-t-on une onde acoustique dont la fréquence est trop basse pour être entendue par l'humain ?",
     choix: ["Un infrason", "Un ultrason", "Une onde de choc", "Un silence"],
     correct: 0,
@@ -190,7 +177,7 @@ export const questions = [
     verifie: true,
   },
   {
-    id: "d-qses-3", matiere: "acoustique", chapitre: "Généralités", sousChapitre: "Qu'est-ce que le son ?", niveau: "debutant",
+    id: "d-qses-3", matiere: "acoustique", chapitre: "Généralités", sousChapitre: "Le son",
     question: "Comment appelle-t-on une onde acoustique de fréquence trop haute pour être entendue par l'humain ?",
     choix: ["Un ultrason", "Un infrason", "Une onde de choc", "Un bruit blanc"],
     correct: 0,
@@ -199,7 +186,7 @@ export const questions = [
     verifie: true,
   },
   {
-    id: "d-qses-4", matiere: "acoustique", chapitre: "Généralités", sousChapitre: "Qu'est-ce que le son ?", niveau: "debutant",
+    id: "d-qses-4", matiere: "acoustique", chapitre: "Généralités", sousChapitre: "Le son",
     question: "Que devient une onde sonore si elle est beaucoup trop forte, selon le cours ?",
     choix: ["Une onde de choc", "Un infrason", "Un ultrason", "Elle disparaît"],
     correct: 0,
@@ -208,7 +195,7 @@ export const questions = [
     verifie: true,
   },
   {
-    id: "d-qses-5", matiere: "acoustique", chapitre: "Généralités", sousChapitre: "Qu'est-ce que le son ?", niveau: "debutant",
+    id: "d-qses-5", matiere: "acoustique", chapitre: "Généralités", sousChapitre: "Le son",
     question: "Comment le cours définit-il l'acoustique en tant que discipline ?",
     choix: [
       "La science qui étudie les vibrations des particules d'un milieu, capables d'engendrer, de propager et de faire percevoir des sons",
@@ -222,7 +209,7 @@ export const questions = [
     verifie: true,
   },
   {
-    id: "d-qses-6", matiere: "acoustique", chapitre: "Généralités", sousChapitre: "Qu'est-ce que le son ?", niveau: "debutant",
+    id: "d-qses-6", matiere: "acoustique", chapitre: "Généralités", sousChapitre: "Le son",
     question: "La psychoacoustique, telle que définie en cours, étudie :",
     choix: [
       "Les rapports entre les perceptions auditives de l'humain et les sons qui parviennent à ses oreilles",
@@ -236,7 +223,7 @@ export const questions = [
     verifie: true,
   },
   {
-    id: "d-qses-7", matiere: "acoustique", chapitre: "Généralités", sousChapitre: "Qu'est-ce que le son ?", niveau: "debutant",
+    id: "d-qses-7", matiere: "acoustique", chapitre: "Généralités", sousChapitre: "Le son",
     question: "Dans un gaz comme l'air, pourquoi la position moyenne des molécules reste-t-elle presque statique malgré leur agitation ?",
     choix: [
       "Parce qu'elles s'entrechoquent constamment avec leurs voisines",
@@ -250,7 +237,7 @@ export const questions = [
     verifie: true,
   },
   {
-    id: "d-qses-8", matiere: "acoustique", chapitre: "Généralités", sousChapitre: "Qu'est-ce que le son ?", niveau: "debutant",
+    id: "d-qses-8", matiere: "acoustique", chapitre: "Généralités", sousChapitre: "Le son",
     question: "Quelle est l'unité de la pression, grandeur introduite dans le cours à propos des molécules d'air ?",
     choix: ["Le pascal (Pa)", "Le hertz (Hz)", "Le décibel (dB)", "Le newton (N)"],
     correct: 0,
@@ -259,7 +246,7 @@ export const questions = [
     verifie: true,
   },
   {
-    id: "d-qses-9", matiere: "acoustique", chapitre: "Généralités", sousChapitre: "Qu'est-ce que le son ?", niveau: "debutant",
+    id: "d-qses-9", matiere: "acoustique", chapitre: "Généralités", sousChapitre: "Le son",
     question: "Quel est l'ordre de grandeur de la pression atmosphérique normale donné en cours ?",
     choix: ["Environ 100 000 Pa", "Environ 100 Pa", "Environ 1 Pa", "Environ 10 000 000 Pa"],
     correct: 0,
@@ -268,7 +255,7 @@ export const questions = [
     verifie: true,
   },
   {
-    id: "d-qses-10", matiere: "acoustique", chapitre: "Généralités", sousChapitre: "Qu'est-ce que le son ?", niveau: "debutant",
+    id: "d-qses-10", matiere: "acoustique", chapitre: "Généralités", sousChapitre: "Le son",
     question: "Une onde sonore qui se propage dans l'air transporte-t-elle de la matière, selon le cours ?",
     choix: [
       "Non, seule la déformation (perturbation) se transmet, les molécules reviennent à leur position de départ",
@@ -286,7 +273,7 @@ export const questions = [
   // Application directe d'un sous-chapitre — reprise d'exercices
   // réellement posés dans l'examen BTS1 S1 2025 (avec corrigé officiel).
   {
-    id: "i-1", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Signaux périodiques", niveau: "intermediaire",
+    id: "i-1", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Signaux périodiques",
     question: "Quelle est la période d'un son de fréquence f = 1,3×10⁴ Hz ?",
     choix: ["≈76,9 µs", "≈7,69 µs", "≈769 µs", "≈13 ms"],
     correct: 0,
@@ -295,7 +282,7 @@ export const questions = [
     verifie: true,
   },
   {
-    id: "i-2", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Dynamique et décibel", niveau: "intermediaire",
+    id: "i-2", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Le décibel",
     question: "Quel est le gain d'un amplificateur si j'ai 1 W en entrée et 56 W en sortie ?",
     choix: ["≈17,5 dB", "≈56 dB", "≈7,5 dB", "≈28 dB"],
     correct: 0,
@@ -304,7 +291,7 @@ export const questions = [
     verifie: true,
   },
   {
-    id: "i-3", matiere: "acoustique", chapitre: "L'onde sonore", sousChapitre: "Vitesse du son", niveau: "intermediaire",
+    id: "i-3", matiere: "acoustique", chapitre: "L'onde sonore", sousChapitre: "Onde sonore",
     question: "Il fait −40°C dehors. Quelle est la vitesse du son ?",
     choix: ["≈305 m/s", "≈340 m/s", "≈280 m/s", "≈320 m/s"],
     correct: 0,
@@ -313,7 +300,7 @@ export const questions = [
     verifie: true,
   },
   {
-    id: "i-4", matiere: "acoustique", chapitre: "L'onde sonore", sousChapitre: "Longueur d'onde", niveau: "intermediaire",
+    id: "i-4", matiere: "acoustique", chapitre: "L'onde sonore", sousChapitre: "Onde sonore",
     question: "Quelle est la longueur d'onde d'un signal de 1500 Hz si la vitesse de propagation du son est de 340 m/s ?",
     choix: ["≈22,7 cm", "≈45 cm", "≈11 cm", "≈2,27 m"],
     correct: 0,
@@ -322,7 +309,7 @@ export const questions = [
     verifie: true,
   },
   {
-    id: "i-5", matiere: "acoustique", chapitre: "Psychoacoustique", sousChapitre: "Le dB SPL", niveau: "intermediaire",
+    id: "i-5", matiere: "acoustique", chapitre: "Psychoacoustique", sousChapitre: "dB SPL",
     question: "Quel est le niveau sonore correspondant à une intensité acoustique de 12 W/m² ?",
     choix: ["≈130,8 dB SPL", "≈120 dB SPL", "≈140 dB SPL", "≈110,8 dB SPL"],
     correct: 0,
@@ -331,7 +318,7 @@ export const questions = [
     verifie: true,
   },
   {
-    id: "i-6", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Phase et déphasage", niveau: "intermediaire",
+    id: "i-6", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "La phase",
     question: "Quel est le déphasage, en degrés, entre deux signaux de 150 Hz décalés de 1,5 ms ?",
     choix: ["≈81°", "≈45°", "≈100°", "≈162°"],
     correct: 0,
@@ -344,7 +331,7 @@ export const questions = [
   // Cas pratiques : synthèse de plusieurs sous-chapitres, calculs plus
   // complexes — repris de l'examen BTS1 S1 2025 (avec corrigé officiel).
   {
-    id: "c-1", matiere: "acoustique", chapitre: "L'onde sonore", sousChapitre: "Interfaces et réflexions", niveau: "confirme",
+    id: "c-1", matiere: "acoustique", chapitre: "L'onde sonore", sousChapitre: "Impédance et interface",
     question: "Une enceinte est posée à 50 cm d'un mur. Le son direct et le son réfléchi par le mur se recombinent chez l'auditeur. Quelle est la première fréquence fortement atténuée par filtrage en peigne ?",
     choix: ["≈170 Hz", "≈340 Hz", "≈680 Hz", "≈85 Hz"],
     correct: 0,
@@ -353,7 +340,7 @@ export const questions = [
     verifie: true,
   },
   {
-    id: "c-2", matiere: "acoustique", chapitre: "Psychoacoustique", sousChapitre: "La sommation de signaux", niveau: "confirme",
+    id: "c-2", matiere: "acoustique", chapitre: "Psychoacoustique", sousChapitre: "dB SPL",
     question: "Dans un home cinéma, 4 enceintes L, C, R et SUB renvoient chacune 90 dB SPL. L et R diffusent le même signal (corrélées), C et le SUB diffusent chacun un signal différent, non corrélé aux autres. Quel est le niveau sonore total ?",
     choix: ["≈97,8 dB SPL", "≈90 dB SPL", "≈96 dB SPL", "≈102 dB SPL"],
     correct: 0,
@@ -362,7 +349,7 @@ export const questions = [
     verifie: true,
   },
   {
-    id: "c-3", matiere: "acoustique", chapitre: "Psychoacoustique", sousChapitre: "La sommation de signaux", niveau: "confirme",
+    id: "c-3", matiere: "acoustique", chapitre: "Psychoacoustique", sousChapitre: "dB SPL",
     question: "Deux enceintes diffusent le même signal : la première renvoie 90 dB SPL à 1 m de l'auditeur, la seconde renvoie 85 dB SPL à 2 m. Les signaux arrivent non corrélés (délai dû à la différence de distance). Quel est le niveau total perçu ?",
     choix: ["≈91,2 dB SPL", "≈95 dB SPL", "≈87,5 dB SPL", "≈90 dB SPL"],
     correct: 0,
@@ -382,7 +369,7 @@ export const questions = [
 
   // ---- Généralités (débutant) — QCM 1 ----
   {
-    id: "d-6", matiere: "acoustique", chapitre: "Généralités", sousChapitre: "Qu'est-ce que le son ?", niveau: "debutant",
+    id: "d-6", matiere: "acoustique", chapitre: "Généralités", sousChapitre: "Le son",
     question: "Le son est une variation périodique de quelle grandeur physique ?",
     choix: ["La pression de l'air", "La température de l'air", "La couleur de la lumière", "Le champ magnétique"],
     correct: 0,
@@ -391,7 +378,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d-7", matiere: "acoustique", chapitre: "Généralités", sousChapitre: "Qu'est-ce que le son ?", niveau: "debutant",
+    id: "d-7", matiere: "acoustique", chapitre: "Généralités", sousChapitre: "Le son",
     question: "Plus la variation de pression oscille rapidement, plus la fréquence est...",
     choix: ["haute", "basse", "sans influence sur la fréquence", "nulle"],
     correct: 0,
@@ -400,7 +387,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d-8", matiere: "acoustique", chapitre: "Généralités", sousChapitre: "Qu'est-ce que le son ?", niveau: "debutant",
+    id: "d-8", matiere: "acoustique", chapitre: "Généralités", sousChapitre: "Le son",
     question: "Les fréquences aiguës sont des variations...",
     choix: ["rapides", "lentes", "sans rapport avec la vitesse de variation", "aléatoires"],
     correct: 0,
@@ -409,7 +396,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d-9", matiere: "acoustique", chapitre: "Généralités", sousChapitre: "Qu'est-ce que le son ?", niveau: "debutant",
+    id: "d-9", matiere: "acoustique", chapitre: "Généralités", sousChapitre: "Le son",
     question: "Quand la fréquence est en dessous du spectre audible par l'humain, on appelle ces sons des...",
     choix: ["infrasons", "ultrasons", "harmoniques", "formants"],
     correct: 0,
@@ -418,7 +405,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d-10", matiere: "acoustique", chapitre: "Généralités", sousChapitre: "Qu'est-ce que le son ?", niveau: "debutant",
+    id: "d-10", matiere: "acoustique", chapitre: "Généralités", sousChapitre: "Le son",
     question: "Quelle est environ la fréquence la plus haute que l'humain peut percevoir ?",
     choix: ["≈20 000 Hz", "≈2 000 Hz", "≈200 000 Hz", "≈2 000 000 Hz"],
     correct: 0,
@@ -429,7 +416,7 @@ export const questions = [
 
   // ---- Signaux (intermédiaire) — QCM 2-1, 2-2, 2-3, 2-4, 2-7, 2-8 ----
   {
-    id: "i-7", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Classement et propriétés", niveau: "intermediaire",
+    id: "i-7", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Généralités des signaux",
     question: "Quelle est la fréquence d'un signal de période 2,5 ms ?",
     choix: ["400 Hz", "40 Hz", "4 000 Hz", "250 Hz"],
     correct: 0,
@@ -438,7 +425,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "i-8", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Classement et propriétés", niveau: "intermediaire",
+    id: "i-8", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Généralités des signaux",
     question: "Quelle est la période d'un signal de fréquence 432 Hz ?",
     choix: ["≈2,31 ms", "≈23,1 ms", "≈0,231 ms", "≈432 ms"],
     correct: 0,
@@ -447,7 +434,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "i-9", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Dynamique et décibel", niveau: "intermediaire",
+    id: "i-9", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Le décibel",
     question: "Quel est le gain en dB d'un système qui reçoit 1 W en entrée et renvoie 5 W en sortie ?",
     choix: ["≈7 dB", "5 dB", "≈4 dB", "10 dB"],
     correct: 0,
@@ -456,7 +443,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "i-10", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Dynamique et décibel", niveau: "intermediaire",
+    id: "i-10", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Le décibel",
     question: "Quel est le gain en dB si je double ma puissance électrique ?",
     choix: ["≈3 dB", "6 dB", "2 dB", "10 dB"],
     correct: 0,
@@ -465,7 +452,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "i-11", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Dynamique et décibel", niveau: "intermediaire",
+    id: "i-11", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Le décibel",
     question: "Quelle puissance obtient-on en sortie si on a 1 W en entrée et 13 dB de gain ?",
     choix: ["≈20 W", "13 W", "≈1,3 W", "≈130 W"],
     correct: 0,
@@ -474,7 +461,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "i-12", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Dynamique et décibel", niveau: "intermediaire",
+    id: "i-12", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Dynamique",
     question: "Quelle est la micro-dynamique d'un signal sinusoïdal pur et continu ?",
     choix: ["Nulle (0 dB)", "Toujours 6 dB", "Elle dépend uniquement de l'amplitude", "Infinie"],
     correct: 0,
@@ -483,7 +470,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "i-13", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Signaux périodiques", niveau: "intermediaire",
+    id: "i-13", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Signaux périodiques",
     question: "Quelle est la fréquence d'un signal de période 19 ms ?",
     choix: ["≈52,6 Hz", "≈19 Hz", "≈526 Hz", "≈5,26 Hz"],
     correct: 0,
@@ -492,7 +479,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "i-14", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Signaux périodiques", niveau: "intermediaire",
+    id: "i-14", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Signaux périodiques",
     question: "Quelle est la période d'un signal de fréquence 1,5 kHz ?",
     choix: ["≈0,667 ms", "≈1,5 ms", "≈6,67 ms", "≈0,15 ms"],
     correct: 0,
@@ -501,7 +488,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "i-15", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Dynamique et décibel", niveau: "intermediaire",
+    id: "i-15", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Le décibel",
     question: "Quel est le gain en dB d'un ampli qui reçoit 2,5 W et renvoie 14 W ?",
     choix: ["≈7,5 dB", "≈5,6 dB", "≈11,2 dB", "≈3 dB"],
     correct: 0,
@@ -510,7 +497,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "i-16", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Dynamique et décibel", niveau: "intermediaire",
+    id: "i-16", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Le décibel",
     question: "Un ampli a un gain de 50 dB et sort 1000 W. Quelle puissance reçoit-il en entrée ?",
     choix: ["≈10 mW", "≈100 mW", "≈1 W", "≈1 mW"],
     correct: 0,
@@ -519,7 +506,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "i-17", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Phase et déphasage", niveau: "intermediaire",
+    id: "i-17", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "La phase",
     question: "Quel est le déphasage, en degrés, entre deux signaux de 100 Hz décalés de 0,3 ms ?",
     choix: ["≈10,8°", "≈3°", "≈30°", "≈108°"],
     correct: 0,
@@ -528,7 +515,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "i-18", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Phase et déphasage", niveau: "intermediaire",
+    id: "i-18", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "La phase",
     question: "J'ai un trou dans mon spectre (filtrage en peigne) à 100 Hz à cause d'un déphasage. Quel est le prochain trou que je risque d'apercevoir ?",
     choix: ["300 Hz", "100 Hz", "150 Hz", "200 Hz"],
     correct: 0,
@@ -539,7 +526,7 @@ export const questions = [
 
   // ---- Signaux (confirmé) — QCM 2-5, 2-6 ----
   {
-    id: "c-4", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Transformée de Fourier", niveau: "confirme",
+    id: "c-4", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "La transformée de Fourier",
     question: "Si ma fondamentale est à 55 Hz, quelles sont les fréquences des deux harmoniques suivantes ?",
     choix: ["110 Hz et 165 Hz", "55 Hz et 110 Hz", "27,5 Hz et 82,5 Hz", "220 Hz et 440 Hz"],
     correct: 0,
@@ -548,7 +535,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c-5", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Transformée de Fourier", niveau: "confirme",
+    id: "c-5", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "La transformée de Fourier",
     question: "Un LA4 joué à la guitare et le même LA4 joué au piano ont la même fréquence fondamentale. Qu'est-ce qui change principalement entre les deux sons (leur timbre) ?",
     choix: ["Le niveau relatif des harmoniques", "La fréquence de la fondamentale", "La période du signal", "Rien, ils sont identiques"],
     correct: 0,
@@ -557,7 +544,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c-6", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Signal sinusoïdal", niveau: "confirme",
+    id: "c-6", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Le sinus",
     question: "Quelle est la fréquence de battement entre un signal de 101 Hz et un signal de 105 Hz ?",
     choix: ["4 Hz", "206 Hz", "103 Hz", "1 Hz"],
     correct: 0,
@@ -566,7 +553,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c-7", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Signaux non périodiques", niveau: "confirme",
+    id: "c-7", matiere: "acoustique", chapitre: "Signaux", sousChapitre: "Signaux non périodiques",
     question: "Quelle est la principale différence entre le bruit blanc et le bruit rose ?",
     choix: [
       "Le bruit blanc a une densité spectrale constante par Hz ; le bruit rose a une énergie égale par octave (−3 dB/octave)",
@@ -582,7 +569,7 @@ export const questions = [
 
   // ---- L'onde sonore (intermédiaire) — QCM 3-1, 3-3 ----
   {
-    id: "i-19", matiere: "acoustique", chapitre: "L'onde sonore", sousChapitre: "L'onde mécanique", niveau: "intermediaire",
+    id: "i-19", matiere: "acoustique", chapitre: "L'onde sonore", sousChapitre: "Onde sonore",
     question: "L'onde sonore est-elle une onde transversale ou longitudinale ?",
     choix: ["Longitudinale", "Transversale", "Ni l'une ni l'autre", "Les deux à la fois"],
     correct: 0,
@@ -591,7 +578,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "i-20", matiere: "acoustique", chapitre: "L'onde sonore", sousChapitre: "L'onde mécanique", niveau: "intermediaire",
+    id: "i-20", matiere: "acoustique", chapitre: "L'onde sonore", sousChapitre: "Onde sonore",
     question: "Qu'est-ce qui définit une onde comme « mécanique » ?",
     choix: [
       "Elle a besoin d'un milieu matériel pour se propager",
@@ -605,7 +592,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "i-21", matiere: "acoustique", chapitre: "L'onde sonore", sousChapitre: "Vitesse du son", niveau: "intermediaire",
+    id: "i-21", matiere: "acoustique", chapitre: "L'onde sonore", sousChapitre: "Onde sonore",
     question: "Quelle est la vitesse de propagation du son dans l'air s'il fait 45°C ?",
     choix: ["≈358 m/s", "≈331 m/s", "≈340 m/s", "≈400 m/s"],
     correct: 0,
@@ -614,7 +601,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "i-22", matiere: "acoustique", chapitre: "L'onde sonore", sousChapitre: "Longueur d'onde", niveau: "intermediaire",
+    id: "i-22", matiere: "acoustique", chapitre: "L'onde sonore", sousChapitre: "Onde sonore",
     question: "Quelle est la longueur d'onde d'une fréquence de 500 Hz dans l'air (c = 340 m/s) ?",
     choix: ["0,68 m", "6,8 m", "0,068 m", "1,7 m"],
     correct: 0,
@@ -623,7 +610,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "i-23", matiere: "acoustique", chapitre: "L'onde sonore", sousChapitre: "Longueur d'onde", niveau: "intermediaire",
+    id: "i-23", matiere: "acoustique", chapitre: "L'onde sonore", sousChapitre: "Onde sonore",
     question: "Quelle est la fréquence d'un signal de longueur d'onde 5 m dans l'air (c = 340 m/s) ?",
     choix: ["68 Hz", "6,8 Hz", "680 Hz", "17 Hz"],
     correct: 0,
@@ -632,7 +619,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "i-24", matiere: "acoustique", chapitre: "L'onde sonore", sousChapitre: "Longueur d'onde", niveau: "intermediaire",
+    id: "i-24", matiere: "acoustique", chapitre: "L'onde sonore", sousChapitre: "Onde sonore",
     question: "À fréquence constante, la longueur d'onde dans l'eau est-elle plus petite ou plus grande que dans l'air ?",
     choix: ["Plus grande (le son va plus vite dans l'eau)", "Plus petite", "Identique", "Cela dépend de la fréquence"],
     correct: 0,
@@ -643,7 +630,7 @@ export const questions = [
 
   // ---- Psychoacoustique (intermédiaire) — QCM 4-1, 4-2, 4-3, 4-4, 4-5 ----
   {
-    id: "i-25", matiere: "acoustique", chapitre: "Psychoacoustique", sousChapitre: "L'oreille", niveau: "intermediaire",
+    id: "i-25", matiere: "acoustique", chapitre: "Psychoacoustique", sousChapitre: "L'oreille et l'ouïe",
     question: "Dans quelle partie de l'oreille se trouvent les osselets ?",
     choix: ["L'oreille moyenne", "L'oreille externe", "L'oreille interne", "Le nerf auditif"],
     correct: 0,
@@ -652,7 +639,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "i-26", matiere: "acoustique", chapitre: "Psychoacoustique", sousChapitre: "L'oreille", niveau: "intermediaire",
+    id: "i-26", matiere: "acoustique", chapitre: "Psychoacoustique", sousChapitre: "L'oreille et l'ouïe",
     question: "Quelles sont les cellules de l'oreille qui se dégradent et entraînent une perte d'audition ?",
     choix: ["Les cellules ciliées de la cochlée", "Les osselets", "Le tympan uniquement", "Le nerf optique"],
     correct: 0,
@@ -661,7 +648,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "i-27", matiere: "acoustique", chapitre: "Psychoacoustique", sousChapitre: "Le dB SPL", niveau: "intermediaire",
+    id: "i-27", matiere: "acoustique", chapitre: "Psychoacoustique", sousChapitre: "dB SPL",
     question: "Quel est le niveau sonore pour une intensité acoustique de 1 W/m² ?",
     choix: ["120 dB SPL", "100 dB SPL", "140 dB SPL", "94 dB SPL"],
     correct: 0,
@@ -670,7 +657,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "i-28", matiere: "acoustique", chapitre: "Psychoacoustique", sousChapitre: "Le dB SPL", niveau: "intermediaire",
+    id: "i-28", matiere: "acoustique", chapitre: "Psychoacoustique", sousChapitre: "dB SPL",
     question: "Quel est le niveau sonore pour une pression efficace de 1 Pa ?",
     choix: ["94 dB SPL", "100 dB SPL", "74 dB SPL", "120 dB SPL"],
     correct: 0,
@@ -679,7 +666,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "i-29", matiere: "acoustique", chapitre: "Psychoacoustique", sousChapitre: "Le dB SPL", niveau: "intermediaire",
+    id: "i-29", matiere: "acoustique", chapitre: "Psychoacoustique", sousChapitre: "dB SPL",
     question: "Deux signaux sonores corrélés de 100 dB SPL chacun se combinent. Quel est le niveau total ?",
     choix: ["106 dB SPL", "103 dB SPL", "200 dB SPL", "100 dB SPL"],
     correct: 0,
@@ -688,7 +675,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "i-30", matiere: "acoustique", chapitre: "Psychoacoustique", sousChapitre: "Perception de l'intensité", niveau: "intermediaire",
+    id: "i-30", matiere: "acoustique", chapitre: "Psychoacoustique", sousChapitre: "Perception de l'intensité",
     question: "Par définition de l'échelle des phones, quelle est la sonie (en phones) d'un son de 1 kHz à 70 dB SPL ?",
     choix: ["70 phones", "40 phones", "100 phones", "35 phones"],
     correct: 0,
@@ -697,7 +684,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "i-31", matiere: "acoustique", chapitre: "Psychoacoustique", sousChapitre: "La sommation de signaux", niveau: "intermediaire",
+    id: "i-31", matiere: "acoustique", chapitre: "Psychoacoustique", sousChapitre: "dB SPL",
     question: "D'après les courbes de pondération fréquentielle, un son de 100 Hz aura une valeur plus élevée en dBC ou en dBA ?",
     choix: ["En dBC", "En dBA", "Identique dans les deux", "Cela dépend du niveau"],
     correct: 0,
@@ -708,7 +695,7 @@ export const questions = [
 
   // ---- Psychoacoustique (confirmé) — QCM 4-4, 4-6 ----
   {
-    id: "c-8", matiere: "acoustique", chapitre: "Psychoacoustique", sousChapitre: "Perception de la hauteur", niveau: "confirme",
+    id: "c-8", matiere: "acoustique", chapitre: "Psychoacoustique", sousChapitre: "Perception de la hauteur",
     question: "Pourquoi l'échelle de la tonie (en mels) a-t-elle été inventée ?",
     choix: [
       "Parce que la perception de la hauteur n'est pas linéaire avec la fréquence",
@@ -722,7 +709,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c-9", matiere: "acoustique", chapitre: "Psychoacoustique", sousChapitre: "Perception de la hauteur", niveau: "confirme",
+    id: "c-9", matiere: "acoustique", chapitre: "Psychoacoustique", sousChapitre: "Perception de la hauteur",
     question: "Si une note vaut 500 Hz, quelle est la fréquence de la note un demi-ton supérieure (en tempérament égal) ?",
     choix: ["≈530 Hz", "≈515 Hz", "≈545 Hz", "≈550 Hz"],
     correct: 0,
@@ -731,7 +718,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c-10", matiere: "acoustique", chapitre: "Psychoacoustique", sousChapitre: "Perception de la hauteur", niveau: "confirme",
+    id: "c-10", matiere: "acoustique", chapitre: "Psychoacoustique", sousChapitre: "Perception de la hauteur",
     question: "Une note A de 1100 Hz et une note B de 1250 Hz : quel est l'écart en cents entre les deux ?",
     choix: ["≈221 cents", "≈150 cents", "≈100 cents", "≈300 cents"],
     correct: 0,
@@ -740,7 +727,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c-11", matiere: "acoustique", chapitre: "Psychoacoustique", sousChapitre: "Effet de masquage", niveau: "confirme",
+    id: "c-11", matiere: "acoustique", chapitre: "Psychoacoustique", sousChapitre: "Effet de masque",
     question: "Un sinus pur masque-t-il majoritairement les fréquences supérieures ou inférieures à lui ?",
     choix: ["Les fréquences supérieures", "Les fréquences inférieures", "Les deux de façon égale", "Aucune des deux"],
     correct: 0,
@@ -749,7 +736,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c-12", matiere: "acoustique", chapitre: "Psychoacoustique", sousChapitre: "Effet de masquage", niveau: "confirme",
+    id: "c-12", matiere: "acoustique", chapitre: "Psychoacoustique", sousChapitre: "Effet de masque",
     question: "L'effet de masque peut-il intervenir même avant que le son masquant ne débute ?",
     choix: [
       "Oui (masquage « pré-stimulus », sur une durée très courte)",
@@ -763,7 +750,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c-13", matiere: "acoustique", chapitre: "Psychoacoustique", sousChapitre: "Perception de la spatialisation", niveau: "confirme",
+    id: "c-13", matiere: "acoustique", chapitre: "Psychoacoustique", sousChapitre: "Spatialisation du son",
     question: "L'effet Haas (fusion des sources décalées dans le temps) est présent pour des délais compris entre quelles valeurs environ ?",
     choix: ["≈1 ms et ≈30 ms", "≈100 ms et ≈500 ms", "≈0,01 ms et ≈0,1 ms", "≈1 s et ≈5 s"],
     correct: 0,
@@ -774,7 +761,7 @@ export const questions = [
 
   // ---- Champ libre (intermédiaire) — QCM 5-1, 5-2, 5-3 ----
   {
-    id: "i-32", matiere: "acoustique", chapitre: "Champ libre", sousChapitre: "Ondes sphériques", niveau: "intermediaire",
+    id: "i-32", matiere: "acoustique", chapitre: "Champ libre", sousChapitre: "Propagation source ponctuelle",
     question: "Une source ponctuelle omnidirectionnelle voit son niveau sonore diminuer de combien de dB quand on double la distance à la source (champ libre) ?",
     choix: ["6 dB", "3 dB", "10 dB", "12 dB"],
     correct: 0,
@@ -783,7 +770,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "i-33", matiere: "acoustique", chapitre: "Champ libre", sousChapitre: "Ondes sphériques", niveau: "intermediaire",
+    id: "i-33", matiere: "acoustique", chapitre: "Champ libre", sousChapitre: "Propagation source ponctuelle",
     question: "Quel est le niveau sonore à 3 m d'une source omnidirectionnelle de puissance acoustique 1 W ?",
     choix: ["≈99,5 dB SPL", "≈94 dB SPL", "≈105 dB SPL", "≈90 dB SPL"],
     correct: 0,
@@ -792,7 +779,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "i-34", matiere: "acoustique", chapitre: "Champ libre", sousChapitre: "Ondes sphériques", niveau: "intermediaire",
+    id: "i-34", matiere: "acoustique", chapitre: "Champ libre", sousChapitre: "Propagation source ponctuelle",
     question: "J'ai 100 dB SPL à 1 m d'une source omnidirectionnelle. Quel est le niveau à 4 m ?",
     choix: ["≈88 dB SPL", "≈94 dB SPL", "≈82 dB SPL", "≈100 dB SPL"],
     correct: 0,
@@ -801,7 +788,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "i-35", matiere: "acoustique", chapitre: "Champ libre", sousChapitre: "Ondes sphériques", niveau: "intermediaire",
+    id: "i-35", matiere: "acoustique", chapitre: "Champ libre", sousChapitre: "Propagation source ponctuelle",
     question: "Quelle est la puissance d'une source omnidirectionnelle si on mesure 103 dB SPL à 10 m ?",
     choix: ["≈25 W", "≈2,5 W", "≈250 W", "≈0,25 W"],
     correct: 0,
@@ -810,7 +797,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "i-36", matiere: "acoustique", chapitre: "Champ libre", sousChapitre: "Directivité des sources", niveau: "intermediaire",
+    id: "i-36", matiere: "acoustique", chapitre: "Champ libre", sousChapitre: "Directivité",
     question: "Quel est le facteur de directivité d'une source décrite comme « omnidirectionnelle » ?",
     choix: ["Q = 1 (par définition)", "Q = 2", "Q = 4", "Cela dépend toujours de la distance"],
     correct: 0,
@@ -821,7 +808,7 @@ export const questions = [
 
   // ---- Champ libre (confirmé) — QCM 5-3 ----
   {
-    id: "c-14", matiere: "acoustique", chapitre: "Champ libre", sousChapitre: "Directivité des sources", niveau: "confirme",
+    id: "c-14", matiere: "acoustique", chapitre: "Champ libre", sousChapitre: "Directivité",
     question: "Quel est le niveau dans l'axe à 3 m d'une source de 1 W acoustique avec un facteur de directivité Q = 4 ?",
     choix: ["≈105,5 dB SPL", "≈99,5 dB SPL", "≈111,5 dB SPL", "≈95,5 dB SPL"],
     correct: 0,
@@ -830,7 +817,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c-15", matiere: "acoustique", chapitre: "Champ libre", sousChapitre: "Directivité des sources", niveau: "confirme",
+    id: "c-15", matiere: "acoustique", chapitre: "Champ libre", sousChapitre: "Directivité",
     question: "Une source a un facteur de directivité Q = 2,7. Quel est son niveau MOYEN (tous azimuts) à 4 m, pour une puissance de 1 W ?",
     choix: ["≈97 dB SPL (indépendant de Q)", "≈97 dB + 10·log(2,7)", "≈91 dB SPL", "Impossible à déterminer sans Q"],
     correct: 0,
@@ -839,7 +826,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c-16", matiere: "acoustique", chapitre: "Champ libre", sousChapitre: "Directivité des sources", niveau: "confirme",
+    id: "c-16", matiere: "acoustique", chapitre: "Champ libre", sousChapitre: "Directivité",
     question: "Une source a 102 dB SPL dans l'axe à 1 m et 85 dB SPL en moyenne à 4 m. Quel est son indice de directivité (DI) ?",
     choix: ["≈5 dB", "≈17 dB", "≈12 dB", "≈7 dB"],
     correct: 0,
@@ -850,7 +837,7 @@ export const questions = [
 
   // ---- Champ réverbéré (débutant) — QCM 6-1 ----
   {
-    id: "d-11", matiere: "acoustique", chapitre: "Champ réverbéré", sousChapitre: "La réverbération", niveau: "debutant",
+    id: "d-11", matiere: "acoustique", chapitre: "Champ réverbéré", sousChapitre: "Introduction à la réverbération",
     question: "Le temps de réverbération (TR60) se mesure dans quelle unité ?",
     choix: ["La seconde", "Le décibel", "Le Hertz", "Le m³"],
     correct: 0,
@@ -859,7 +846,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d-12", matiere: "acoustique", chapitre: "Champ réverbéré", sousChapitre: "La réverbération", niveau: "debutant",
+    id: "d-12", matiere: "acoustique", chapitre: "Champ réverbéré", sousChapitre: "Introduction à la réverbération",
     question: "Pour une bonne compréhension de la voix et une écoute agréable, il vaut mieux un TR60...",
     choix: ["Faible", "Élevé", "Infini", "Cela n'a pas d'importance"],
     correct: 0,
@@ -868,7 +855,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d-13", matiere: "acoustique", chapitre: "Champ réverbéré", sousChapitre: "La réverbération", niveau: "debutant",
+    id: "d-13", matiere: "acoustique", chapitre: "Champ réverbéré", sousChapitre: "Introduction à la réverbération",
     question: "Si j'ai un coefficient d'absorption α = 0,2 pour un matériau, cela signifie que...",
     choix: ["20 % de l'énergie incidente est absorbée", "20 % de l'énergie incidente est réfléchie", "0,2 % de l'énergie est absorbée", "Le matériau réfléchit tout le son"],
     correct: 0,
@@ -879,7 +866,7 @@ export const questions = [
 
   // ---- Champ réverbéré (intermédiaire) — QCM 6-1, 6-2, 7-3 ----
   {
-    id: "i-37", matiere: "acoustique", chapitre: "Champ réverbéré", sousChapitre: "Propriétés des salles", niveau: "intermediaire",
+    id: "i-37", matiere: "acoustique", chapitre: "Champ réverbéré", sousChapitre: "Autres propriétés des salles",
     question: "Le TR60 est-il généralement plus important aux basses, moyennes ou hautes fréquences ?",
     choix: ["Aux basses fréquences", "Aux moyennes fréquences", "Aux hautes fréquences", "Il est identique à toutes les fréquences"],
     correct: 0,
@@ -888,7 +875,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "i-38", matiere: "acoustique", chapitre: "Champ réverbéré", sousChapitre: "Théorie de Sabine", niveau: "intermediaire",
+    id: "i-38", matiere: "acoustique", chapitre: "Champ réverbéré", sousChapitre: "Modèle de Sabine",
     question: "Une pièce rectangulaire mesure 5 m de long, 4 m de large et 3,5 m de haut. Quelle est sa surface totale (murs + sol + plafond) ?",
     choix: ["103 m²", "70 m²", "20 m²", "140 m²"],
     correct: 0,
@@ -897,7 +884,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "i-39", matiere: "acoustique", chapitre: "Champ réverbéré", sousChapitre: "Théorie de Sabine", niveau: "intermediaire",
+    id: "i-39", matiere: "acoustique", chapitre: "Champ réverbéré", sousChapitre: "Modèle de Sabine",
     question: "Une salle a un volume V = 100 m³ et une surface d'absorption équivalente A = 20 m². Quel TR60 donne la formule de Sabine ?",
     choix: ["0,8 s", "1,6 s", "0,4 s", "8 s"],
     correct: 0,
@@ -906,7 +893,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "i-40", matiere: "acoustique", chapitre: "Champ réverbéré", sousChapitre: "Théorie de Sabine", niveau: "intermediaire",
+    id: "i-40", matiere: "acoustique", chapitre: "Champ réverbéré", sousChapitre: "Modèle de Sabine",
     question: "Une salle a une surface totale de 120 m² et une surface d'absorption équivalente de 40 m². Quel est son coefficient d'absorption moyen ?",
     choix: ["≈0,33", "≈0,40", "≈3,0", "≈0,80"],
     correct: 0,
@@ -915,7 +902,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "i-41", matiere: "acoustique", chapitre: "Champ réverbéré", sousChapitre: "Modes propres", niveau: "intermediaire",
+    id: "i-41", matiere: "acoustique", chapitre: "Champ réverbéré", sousChapitre: "Modes",
     question: "Quelle est la fréquence de résonance modale fondamentale (mode axial) entre deux murs espacés de 5 m ?",
     choix: ["34 Hz", "68 Hz", "17 Hz", "340 Hz"],
     correct: 0,
@@ -924,7 +911,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "i-42", matiere: "acoustique", chapitre: "Champ réverbéré", sousChapitre: "Modes propres", niveau: "intermediaire",
+    id: "i-42", matiere: "acoustique", chapitre: "Champ réverbéré", sousChapitre: "Modes",
     question: "Les modes les plus énergétiques (les plus forts) dans une pièce sont les modes...",
     choix: ["axiaux", "obliques", "tangentiels", "tous identiques"],
     correct: 0,
@@ -935,7 +922,7 @@ export const questions = [
 
   // ---- Champ réverbéré (confirmé) — QCM 6-3 ----
   {
-    id: "c-17", matiere: "acoustique", chapitre: "Champ réverbéré", sousChapitre: "Niveau de pression et d'intensité", niveau: "confirme",
+    id: "c-17", matiere: "acoustique", chapitre: "Champ réverbéré", sousChapitre: "Niveau réverbéré",
     question: "Pour une bonne qualité d'écoute (son direct dominant), vaut-il mieux être avant, sur, ou après le rayon critique ?",
     choix: ["Avant le rayon critique", "Sur le rayon critique", "Après le rayon critique", "Peu importe"],
     correct: 0,
@@ -944,7 +931,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c-18", matiere: "acoustique", chapitre: "Champ réverbéré", sousChapitre: "Niveau de pression et d'intensité", niveau: "confirme",
+    id: "c-18", matiere: "acoustique", chapitre: "Champ réverbéré", sousChapitre: "Niveau réverbéré",
     question: "Une salle a une surface d'absorption (≈ constante de la salle) de 50 m². Pour une source de facteur de directivité Q = 4, quel est le rayon critique ?",
     choix: ["≈2,0 m", "≈1,0 m", "≈4,0 m", "≈0,5 m"],
     correct: 0,
@@ -953,7 +940,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c-19", matiere: "acoustique", chapitre: "Champ réverbéré", sousChapitre: "Niveau de pression et d'intensité", niveau: "confirme",
+    id: "c-19", matiere: "acoustique", chapitre: "Champ réverbéré", sousChapitre: "Niveau réverbéré",
     question: "Dans le modèle théorique de Sabine, le niveau du champ réverbéré est-il plus fort près de l'enceinte, plus faible, ou le même partout dans la pièce ?",
     choix: ["Le même partout (champ diffus)", "Plus fort près de l'enceinte", "Plus faible près de l'enceinte", "Il double tous les 2 mètres"],
     correct: 0,
@@ -964,7 +951,7 @@ export const questions = [
 
   // ---- Couplage (intermédiaire) — QCM 7-1 ----
   {
-    id: "i-43", matiere: "acoustique", chapitre: "Couplage", sousChapitre: "Transmission et affaiblissement", niveau: "intermediaire",
+    id: "i-43", matiere: "acoustique", chapitre: "Couplage", sousChapitre: "Paroi et affaiblissement",
     question: "Une bonne isolation acoustique est donnée par un indice d'affaiblissement Rw élevé ou faible ?",
     choix: ["Élevé", "Faible", "Proche de zéro", "Négatif"],
     correct: 0,
@@ -973,7 +960,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "i-44", matiere: "acoustique", chapitre: "Couplage", sousChapitre: "Transmission et affaiblissement", niveau: "intermediaire",
+    id: "i-44", matiere: "acoustique", chapitre: "Couplage", sousChapitre: "Paroi et affaiblissement",
     question: "Qu'est-ce qui isole le mieux, à masse totale égale : un mur plein de 10 cm, ou deux murs de 5 cm séparés par une lame d'air ?",
     choix: ["Les deux murs séparés par une lame d'air", "Le mur plein de 10 cm", "Les deux isolent de façon identique", "Cela dépend uniquement de la couleur du mur"],
     correct: 0,
@@ -982,7 +969,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "i-45", matiere: "acoustique", chapitre: "Couplage", sousChapitre: "Transmission et affaiblissement", niveau: "intermediaire",
+    id: "i-45", matiere: "acoustique", chapitre: "Couplage", sousChapitre: "Paroi et affaiblissement",
     question: "Pour une bonne isolation, une cloison doit avoir une grande...",
     choix: ["masse", "transparence", "rigidité uniquement", "couleur claire"],
     correct: 0,
@@ -993,7 +980,7 @@ export const questions = [
 
   // ---- Électricité : L'électricité (confirmé) — QCM 8-1 (loi d'Ohm) ----
   {
-    id: "c-20", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Loi d'Ohm", niveau: "confirme",
+    id: "c-20", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Loi d'Ohm",
     question: "Quel est le courant qui traverse une résistance de 15 Ω si elle a une tension à ses bornes de 150 V ?",
     choix: ["10 A", "15 A", "150 A", "1 A"],
     correct: 0,
@@ -1002,7 +989,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c-21", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Loi d'Ohm", niveau: "confirme",
+    id: "c-21", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Loi d'Ohm",
     question: "Quelle puissance dissipe une résistance de 10 Ω parcourue par un courant de 3 A ?",
     choix: ["90 W", "30 W", "13 W", "3,3 W"],
     correct: 0,
@@ -1011,7 +998,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c-22", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Loi d'Ohm", niveau: "confirme",
+    id: "c-22", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Loi d'Ohm",
     question: "Quelle résistance permet d'obtenir 10 W de puissance pour une tension de 10 V à ses bornes ?",
     choix: ["10 Ω", "1 Ω", "100 Ω", "0,1 Ω"],
     correct: 0,
@@ -1021,7 +1008,7 @@ export const questions = [
   },
 
   {
-    id: "a-1", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Vision d'ensemble", niveau: "debutant",
+    id: "a-1", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Vision d'ensemble",
     question: "Quel est l'ordre correct typique d'une chaîne audio simple ?",
     choix: ["Micro → préampli → traitements → console/table de mixage → amplificateur → enceinte", "Enceinte → ampli → console → micro", "Préampli → micro → console → ampli → enceinte", "Console → micro → ampli → enceinte → préampli"],
     correct: 0,
@@ -1030,7 +1017,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-2", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Vision d'ensemble", niveau: "debutant",
+    id: "a-2", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Vision d'ensemble",
     question: "Pourquoi chaque étage de la chaîne du son doit-il respecter le niveau de l'étage suivant ?",
     choix: ["Pour préserver la dynamique et éviter saturation ou bruit excessif", "Pour réduire la consommation électrique", "Pour simplifier le câblage", "Pour améliorer uniquement l'esthétique du matériel"],
     correct: 0,
@@ -1039,7 +1026,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-3", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Vision d'ensemble", niveau: "debutant",
+    id: "a-3", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Vision d'ensemble",
     question: "Quel est le rôle principal du préampli dans la chaîne du son ?",
     choix: ["Amener le signal faible du micro à un niveau ligne exploitable", "Diffuser le son dans la salle", "Capter les vibrations acoustiques", "Stocker le signal audio"],
     correct: 0,
@@ -1048,7 +1035,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-4", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Vision d'ensemble", niveau: "debutant",
+    id: "a-4", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Vision d'ensemble",
     question: "Que se passe-t-il si le niveau envoyé à un étage de la chaîne est trop élevé ?",
     choix: ["Le signal sature et se déforme (distorsion)", "Le signal devient automatiquement plus propre", "Le niveau se régule tout seul sans effet", "Rien, le matériel s'adapte toujours"],
     correct: 0,
@@ -1057,7 +1044,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-5", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Vision d'ensemble", niveau: "debutant",
+    id: "a-5", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Vision d'ensemble",
     question: "Que se passe-t-il si le niveau envoyé à un étage est trop faible ?",
     choix: ["Le signal se noie dans le bruit de fond et son rapport signal/bruit se dégrade", "Le signal devient plus dynamique", "Le signal sature immédiatement", "Aucune conséquence audible"],
     correct: 0,
@@ -1066,7 +1053,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-6", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Vision d'ensemble", niveau: "debutant",
+    id: "a-6", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Vision d'ensemble",
     question: "Dans une chaîne son live typique, quel élément convertit l'énergie acoustique en signal électrique ?",
     choix: ["Le microphone", "L'amplificateur", "L'enceinte", "La console de mixage"],
     correct: 0,
@@ -1075,7 +1062,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-7", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Vision d'ensemble", niveau: "debutant",
+    id: "a-7", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Vision d'ensemble",
     question: "Quel élément de la chaîne convertit le signal électrique en énergie acoustique ?",
     choix: ["L'enceinte (haut-parleur)", "Le préampli", "La console", "Le microphone"],
     correct: 0,
@@ -1084,7 +1071,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-8", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Vision d'ensemble", niveau: "debutant",
+    id: "a-8", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Vision d'ensemble",
     question: "Qu'appelle-t-on le \"gain staging\" dans une chaîne audio ?",
     choix: ["Le réglage cohérent du niveau à chaque étage pour optimiser la dynamique globale", "Le réglage unique du volume de l'enceinte", "Le choix de la marque du matériel", "La disposition physique des câbles"],
     correct: 0,
@@ -1093,7 +1080,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-9", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Vision d'ensemble", niveau: "debutant",
+    id: "a-9", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Vision d'ensemble",
     question: "Pourquoi la console de mixage occupe-t-elle une place centrale dans la chaîne du son ?",
     choix: ["Elle permet de recevoir, traiter et répartir les différentes sources avant l'amplification", "Elle remplace le microphone", "Elle alimente directement les enceintes en courant fort", "Elle n'a aucun rôle, c'est juste un répartiteur passif"],
     correct: 0,
@@ -1102,7 +1089,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-10", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Vision d'ensemble", niveau: "debutant",
+    id: "a-10", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Vision d'ensemble",
     question: "Quel est le risque principal d'un mauvais gain staging en début de chaîne (au niveau du préampli) ?",
     choix: ["Il se répercute sur toute la chaîne et ne peut plus être totalement corrigé après", "Il n'affecte que l'enceinte finale", "Il se corrige automatiquement à la console", "Il n'a aucun impact sur la qualité finale"],
     correct: 0,
@@ -1111,7 +1098,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-11", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Niveau électrique", niveau: "debutant",
+    id: "a-11", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Niveau électrique",
     question: "Que signifie dBu comme unité de niveau électrique ?",
     choix: ["Un niveau référencé à une tension de 0,775 V", "Un niveau référencé à une tension de 1 V", "Une unité de puissance acoustique", "Une unité de fréquence"],
     correct: 0,
@@ -1120,7 +1107,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-12", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Niveau électrique", niveau: "debutant",
+    id: "a-12", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Niveau électrique",
     question: "Que signifie dBV comme unité de niveau électrique ?",
     choix: ["Un niveau référencé à une tension de 1 V", "Un niveau référencé à une tension de 0,775 V", "Une unité de puissance", "Une unité de distance"],
     correct: 0,
@@ -1129,7 +1116,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-13", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Niveau électrique", niveau: "debutant",
+    id: "a-13", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Niveau électrique",
     question: "Pourquoi existe-t-il deux références (dBu et dBV) pour exprimer un niveau électrique ?",
     choix: ["Parce que différentes normes et équipements utilisent des tensions de référence différentes", "Parce que l'une mesure le courant et l'autre la tension", "Parce que l'une est utilisée uniquement en numérique", "Parce qu'elles mesurent des grandeurs physiques différentes (son et lumière)"],
     correct: 0,
@@ -1138,7 +1125,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-14", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Niveau électrique", niveau: "debutant",
+    id: "a-14", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Niveau électrique",
     question: "Un niveau \"ligne\" standard se situe généralement autour de quelle valeur ?",
     choix: ["Environ 0 dBu (ou +4 dBu en professionnel)", "Environ -60 dBu", "Environ +40 dBV", "Environ -100 dBu"],
     correct: 0,
@@ -1147,7 +1134,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-15", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Niveau électrique", niveau: "debutant",
+    id: "a-15", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Niveau électrique",
     question: "Un niveau \"micro\" typique est-il plus élevé ou plus faible qu'un niveau ligne ?",
     choix: ["Plus faible, de l'ordre de -60 à -40 dBu", "Plus élevé, de l'ordre de +20 dBu", "Identique au niveau ligne", "Plus élevé que le niveau haut-parleur"],
     correct: 0,
@@ -1156,7 +1143,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-16", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Niveau électrique", niveau: "debutant",
+    id: "a-16", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Niveau électrique",
     question: "Quel est l'impact direct du niveau électrique sur le rapport signal/bruit ?",
     choix: ["Plus le niveau utile est élevé par rapport au bruit de fond fixe, meilleur est le rapport signal/bruit", "Le niveau électrique n'a aucun lien avec le rapport signal/bruit", "Un niveau plus faible améliore toujours le rapport signal/bruit", "Le rapport signal/bruit ne dépend que de la fréquence"],
     correct: 0,
@@ -1165,7 +1152,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-17", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Niveau électrique", niveau: "debutant",
+    id: "a-17", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Niveau électrique",
     question: "Pourquoi est-il important de connaître le niveau nominal d'une entrée avant d'y connecter une source ?",
     choix: ["Pour éviter une saturation ou un signal trop faible mal adapté à cette entrée", "Pour choisir la couleur du câble", "Pour régler uniquement la fréquence d'échantillonnage", "Ce n'est pas utile, toutes les entrées acceptent tous les niveaux"],
     correct: 0,
@@ -1174,7 +1161,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-18", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Niveau électrique", niveau: "debutant",
+    id: "a-18", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Niveau électrique",
     question: "Entre dBu et dBV, laquelle des deux références donne une valeur en dB légèrement plus faible pour une même tension ?",
     choix: ["dBV (car sa référence de 1 V est plus élevée que 0,775 V)", "dBu", "Les deux donnent toujours exactement la même valeur", "Cela dépend uniquement de la fréquence du signal"],
     correct: 0,
@@ -1183,7 +1170,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-19", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Niveau électrique", niveau: "debutant",
+    id: "a-19", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Niveau électrique",
     question: "Le niveau électrique d'un signal est-il une mesure absolue ou relative ?",
     choix: ["Relative, car exprimée en dB par rapport à une tension de référence", "Absolue, indépendante de toute référence", "Une mesure de puissance acoustique en Pascal", "Une mesure de temps"],
     correct: 0,
@@ -1192,7 +1179,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-20", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Niveau électrique", niveau: "debutant",
+    id: "a-20", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Niveau électrique",
     question: "Un signal à -20 dBu correspond-il à un niveau micro, ligne ou haut-parleur ?",
     choix: ["Un niveau proche du niveau ligne, plutôt faible", "Un niveau typique de haut-parleur", "Un niveau typique de micro très sensible en direct sans préampli", "Un niveau numérique en dBFS"],
     correct: 0,
@@ -1201,7 +1188,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-21", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Dynamique", niveau: "debutant",
+    id: "a-21", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Dynamique",
     question: "Comment définit-on la dynamique d'un équipement audio ?",
     choix: ["L'écart en dB entre le niveau maximal avant saturation et le bruit de fond résiduel", "La différence entre deux fréquences extrêmes audibles", "Le temps de réponse de l'appareil", "La puissance maximale en watts"],
     correct: 0,
@@ -1210,7 +1197,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-22", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Dynamique", niveau: "debutant",
+    id: "a-22", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Dynamique",
     question: "Que représente le \"bruit de fond résiduel\" d'un équipement ?",
     choix: ["Le niveau de bruit présent même en l'absence de signal utile", "Le niveau maximal supporté avant distorsion", "La fréquence de coupure du filtre", "Le gain appliqué par le préampli"],
     correct: 0,
@@ -1219,7 +1206,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-23", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Dynamique", niveau: "debutant",
+    id: "a-23", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Dynamique",
     question: "Que se passe-t-il si le niveau d'un signal dépasse le niveau maximal avant saturation ?",
     choix: ["Le signal se déforme et produit de la distorsion", "Le signal devient inaudible", "Le bruit de fond diminue", "Rien, l'appareil absorbe l'excès sans conséquence"],
     correct: 0,
@@ -1228,7 +1215,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-24", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Dynamique", niveau: "debutant",
+    id: "a-24", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Dynamique",
     question: "Un équipement avec une grande dynamique est-il globalement plus ou moins performant ?",
     choix: ["Plus performant, car il peut restituer des signaux faibles et forts sans bruit ni saturation", "Moins performant, car plus fragile", "Cela n'a aucune incidence sur la qualité", "Toujours plus cher sans bénéfice sonore"],
     correct: 0,
@@ -1237,7 +1224,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-25", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Dynamique", niveau: "debutant",
+    id: "a-25", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Dynamique",
     question: "La dynamique d'un équipement se mesure dans quelle unité ?",
     choix: ["En décibels (dB)", "En volts", "En hertz", "En watts"],
     correct: 0,
@@ -1246,7 +1233,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-26", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Dynamique", niveau: "debutant",
+    id: "a-26", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Dynamique",
     question: "Quelle est la différence entre la dynamique d'un équipement et la dynamique d'un signal musical ?",
     choix: ["La dynamique de l'équipement est sa plage de fonctionnement possible, celle du signal est l'écart réel entre ses passages forts et faibles", "Ce sont rigoureusement la même chose", "La dynamique d'un signal se mesure en volts et celle de l'équipement en hertz", "Il n'existe pas de dynamique pour un signal musical"],
     correct: 0,
@@ -1255,7 +1242,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-27", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Dynamique", niveau: "debutant",
+    id: "a-27", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Dynamique",
     question: "Pourquoi est-il important que la dynamique d'un équipement soit supérieure à celle du signal à enregistrer ?",
     choix: ["Pour éviter que les passages forts saturent ou que les passages faibles soient noyés dans le bruit", "Pour économiser de l'énergie", "Pour réduire la bande passante nécessaire", "Ce n'est pas nécessaire, la dynamique du signal s'adapte automatiquement"],
     correct: 0,
@@ -1264,7 +1251,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-28", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Dynamique", niveau: "debutant",
+    id: "a-28", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Dynamique",
     question: "Un micro avec un bruit propre élevé aura-t-il une dynamique plus grande ou plus petite, à SPL max égal ?",
     choix: ["Plus petite, car l'écart avec le niveau maximal est réduit", "Plus grande, car il capte plus de détails", "Cela n'a aucun effet sur la dynamique", "Toujours identique quel que soit le bruit propre"],
     correct: 0,
@@ -1273,7 +1260,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-29", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Dynamique", niveau: "debutant",
+    id: "a-29", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Dynamique",
     question: "Quel phénomène limite la dynamique \"vers le haut\" dans la chaîne audio ?",
     choix: ["La saturation (clipping) du signal", "Le bruit de fond", "La fréquence d'échantillonnage", "L'impédance d'entrée"],
     correct: 0,
@@ -1282,7 +1269,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-30", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Dynamique", niveau: "debutant",
+    id: "a-30", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Dynamique",
     question: "Quel phénomène limite la dynamique \"vers le bas\" dans la chaîne audio ?",
     choix: ["Le bruit de fond (bruit propre du matériel)", "La saturation", "La distorsion harmonique", "Le gain du préampli"],
     correct: 0,
@@ -1291,7 +1278,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-31", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Meter", niveau: "confirme",
+    id: "a-31", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Meter",
     question: "Quelle est la principale différence entre un VU-mètre et un peak-mètre ?",
     choix: ["Le VU-mètre affiche une moyenne avec un temps d'intégration lent, le peak-mètre affiche la valeur crête quasi instantanée", "Le VU-mètre affiche la crête et le peak-mètre la moyenne", "Les deux affichent exactement la même valeur", "Le peak-mètre ne fonctionne qu'en numérique"],
     correct: 0,
@@ -1300,7 +1287,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-32", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Meter", niveau: "confirme",
+    id: "a-32", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Meter",
     question: "Pourquoi un VU-mètre peut-il sous-estimer un pic très court du signal ?",
     choix: ["Parce que son temps d'intégration (~300 ms) le rend trop lent pour suivre les transitoires brefs", "Parce qu'il mesure uniquement les basses fréquences", "Parce qu'il est toujours mal calibré", "Parce qu'il n'affiche que le bruit de fond"],
     correct: 0,
@@ -1309,7 +1296,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-33", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Meter", niveau: "confirme",
+    id: "a-33", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Meter",
     question: "Un signal dont le peak-mètre indique -2 dBFS et le VU-mètre indique -8 dBVU : que peut-on en conclure ?",
     choix: ["Le signal a un facteur de crête important (transitoires nettement plus élevés que le niveau moyen)", "Le signal est constant sans transitoires", "Les deux mesures sont incohérentes et forcément fausses", "Le signal sature forcément"],
     correct: 0,
@@ -1318,7 +1305,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-34", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Meter", niveau: "confirme",
+    id: "a-34", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Meter",
     question: "Si un peak-mètre lit -6 dBFS et qu'on augmente le gain de 6 dB, quel sera le nouveau niveau crête affiché ?",
     choix: ["0 dBFS", "-12 dBFS", "-3 dBFS", "+6 dBFS"],
     correct: 0,
@@ -1327,7 +1314,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-35", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Meter", niveau: "confirme",
+    id: "a-35", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Meter",
     question: "Dans un système numérique, que signifie un affichage de 0 dBFS sur un peak-mètre ?",
     choix: ["Le signal atteint la valeur maximale codable, au-delà c'est l'écrêtage (clipping numérique)", "Le signal est totalement silencieux", "Le signal est au niveau nominal confortable", "0 dBFS correspond toujours à 0 dBu"],
     correct: 0,
@@ -1336,7 +1323,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-36", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Meter", niveau: "confirme",
+    id: "a-36", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Meter",
     question: "Pourquoi utilise-t-on encore le VU-mètre alors que le peak-mètre existe ?",
     choix: ["Parce qu'il donne une image plus proche de la perception sonore moyenne, utile pour juger le niveau perçu", "Parce qu'il est plus précis pour éviter tout écrêtage", "Parce qu'il mesure la fréquence du signal", "Parce que le peak-mètre ne fonctionne qu'en analogique"],
     correct: 0,
@@ -1345,7 +1332,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-37", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Meter", niveau: "confirme",
+    id: "a-37", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Meter",
     question: "Un signal passe de -20 dBVU à -14 dBVU sur un VU-mètre après une augmentation de gain de 6 dB. Ce résultat est-il cohérent ?",
     choix: ["Oui, car une augmentation de gain en dB se traduit par une augmentation identique en dB sur l'affichage", "Non, le VU-mètre ne doit jamais varier de plus de 3 dB", "Non, car le VU-mètre ne réagit pas au gain", "Non, car le résultat devrait être -26 dBVU"],
     correct: 0,
@@ -1354,7 +1341,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-38", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Meter", niveau: "confirme",
+    id: "a-38", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Meter",
     question: "Quelle mesure est la plus pertinente pour éviter l'écrêtage numérique en enregistrement ?",
     choix: ["Le peak-mètre (ou crête)", "Le VU-mètre uniquement", "La mesure de fréquence", "L'impédance d'entrée"],
     correct: 0,
@@ -1363,7 +1350,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-39", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Meter", niveau: "confirme",
+    id: "a-39", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Meter",
     question: "Qu'appelle-t-on le \"facteur de crête\" (ou crest factor) d'un signal ?",
     choix: ["L'écart en dB entre le niveau crête et le niveau moyen (RMS) du signal", "Le rapport entre deux fréquences extrêmes", "Le gain appliqué par la console", "Le temps d'intégration du mètre"],
     correct: 0,
@@ -1372,7 +1359,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-40", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Meter", niveau: "confirme",
+    id: "a-40", matiere: "technologie", chapitre: "Chaîne du son", sousChapitre: "Meter",
     question: "Un signal de musique très compressée aura généralement un facteur de crête ___ par rapport à un signal très dynamique.",
     choix: ["plus faible", "plus élevé", "identique", "infini"],
     correct: 0,
@@ -1381,7 +1368,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-41", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Capteurs, membranes et directivité", niveau: "debutant",
+    id: "a-41", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Capteurs, membranes et directivité",
     question: "Quel est le rôle de la membrane dans un microphone ?",
     choix: ["Vibrer sous l'effet de la pression acoustique pour transmettre le mouvement au capteur", "Amplifier directement le signal électrique", "Filtrer les basses fréquences", "Alimenter le micro en courant"],
     correct: 0,
@@ -1390,7 +1377,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-42", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Capteurs, membranes et directivité", niveau: "debutant",
+    id: "a-42", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Capteurs, membranes et directivité",
     question: "Qu'est-ce que la directivité d'un microphone ?",
     choix: ["La zone de l'espace où le micro capte préférentiellement le son selon la direction d'incidence", "La fréquence maximale qu'il peut capter", "Sa sensibilité exprimée en mV/Pa", "Sa capacité à résister aux chocs"],
     correct: 0,
@@ -1399,7 +1386,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-43", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Capteurs, membranes et directivité", niveau: "debutant",
+    id: "a-43", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Capteurs, membranes et directivité",
     question: "Un micro à directivité cardioïde capte-t-il principalement le son venant de l'avant ou de tous les côtés également ?",
     choix: ["Principalement de l'avant, en atténuant l'arrière", "De tous les côtés de façon égale", "Uniquement par l'arrière", "Uniquement sur les côtés"],
     correct: 0,
@@ -1408,7 +1395,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-44", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Capteurs, membranes et directivité", niveau: "debutant",
+    id: "a-44", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Capteurs, membranes et directivité",
     question: "Un micro omnidirectionnel capte-t-il le son de façon égale dans toutes les directions ?",
     choix: ["Oui, en théorie, quelle que soit la direction d'incidence", "Non, uniquement de face", "Non, uniquement par l'arrière", "Non, uniquement sur les côtés"],
     correct: 0,
@@ -1417,7 +1404,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-45", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Capteurs, membranes et directivité", niveau: "debutant",
+    id: "a-45", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Capteurs, membranes et directivité",
     question: "Qu'est-ce qui influence directement la sensibilité et la bande passante d'un microphone ?",
     choix: ["Le type de capteur et de membrane utilisés", "Uniquement la couleur du corps du micro", "Uniquement la longueur du câble", "Uniquement l'alimentation secteur"],
     correct: 0,
@@ -1426,7 +1413,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-46", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Capteurs, membranes et directivité", niveau: "debutant",
+    id: "a-46", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Capteurs, membranes et directivité",
     question: "Une membrane plus légère et plus petite tend à favoriser quelle caractéristique ?",
     choix: ["Une meilleure réponse dans les aigus et les transitoires rapides", "Une meilleure réponse dans les graves uniquement", "Une résistance accrue aux chocs", "Une directivité automatiquement omnidirectionnelle"],
     correct: 0,
@@ -1435,7 +1422,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-47", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Capteurs, membranes et directivité", niveau: "debutant",
+    id: "a-47", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Capteurs, membranes et directivité",
     question: "Pourquoi choisit-on un micro à directivité cardioïde plutôt qu'omnidirectionnelle pour une prise de parole sur scène ?",
     choix: ["Pour réduire la captation du bruit ambiant et limiter le risque de larsen", "Parce qu'il est toujours moins cher", "Parce qu'il capte mieux les basses fréquences", "Parce qu'il n'a pas besoin d'alimentation"],
     correct: 0,
@@ -1444,7 +1431,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-48", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Capteurs, membranes et directivité", niveau: "debutant",
+    id: "a-48", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Capteurs, membranes et directivité",
     question: "Qu'est-ce qu'un micro à directivité \"figure en 8\" (bidirectionnel) ?",
     choix: ["Un micro qui capte à l'avant et à l'arrière, en rejetant les côtés", "Un micro qui capte uniquement sur les côtés", "Un micro omnidirectionnel renforcé", "Un micro qui ne capte qu'à l'avant"],
     correct: 0,
@@ -1453,7 +1440,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-49", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Capteurs, membranes et directivité", niveau: "debutant",
+    id: "a-49", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Capteurs, membranes et directivité",
     question: "Le choix de la directivité d'un micro dépend principalement de quoi ?",
     choix: ["De l'application visée (isolation souhaitée, nombre de sources, environnement)", "Uniquement de la couleur du micro", "Uniquement du prix du micro", "Du type de câble utilisé"],
     correct: 0,
@@ -1462,7 +1449,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-50", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Capteurs, membranes et directivité", niveau: "debutant",
+    id: "a-50", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Capteurs, membranes et directivité",
     question: "La taille du capteur (ex. grande vs petite membrane) a-t-elle une influence sur le son capté ?",
     choix: ["Oui, elle influence notamment la sensibilité, le bruit propre et la réponse en fréquence", "Non, aucune influence", "Seulement sur le poids du micro", "Seulement sur la couleur du design"],
     correct: 0,
@@ -1471,7 +1458,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-51", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Types de micro", niveau: "debutant",
+    id: "a-51", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Types de micro",
     question: "Quel type de micro utilise une bobine mobile liée à la membrane pour générer le signal ?",
     choix: ["Le microphone dynamique", "Le microphone à condensateur", "Le microphone à ruban uniquement pour les basses", "Le microphone piézoélectrique"],
     correct: 0,
@@ -1480,7 +1467,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-52", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Types de micro", niveau: "debutant",
+    id: "a-52", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Types de micro",
     question: "Quel type de micro nécessite une alimentation (phantom power ou pile) pour fonctionner ?",
     choix: ["Le microphone à condensateur", "Le microphone dynamique", "Le microphone à ruban", "Aucun micro n'a besoin d'alimentation"],
     correct: 0,
@@ -1489,7 +1476,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-53", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Types de micro", niveau: "debutant",
+    id: "a-53", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Types de micro",
     question: "Pourquoi les micros dynamiques sont-ils réputés robustes et adaptés à la scène ?",
     choix: ["Leur construction simple (bobine mobile) supporte bien les chocs et les forts niveaux sonores", "Parce qu'ils nécessitent une alimentation 48V", "Parce qu'ils sont toujours sans fil", "Parce qu'ils ont une membrane en ruban métallique très fine"],
     correct: 0,
@@ -1498,7 +1485,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-54", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Types de micro", niveau: "debutant",
+    id: "a-54", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Types de micro",
     question: "Quelle est une caractéristique typique des micros à ruban ?",
     choix: ["Une membrane métallique très fine et fragile, souvent sensible aux chocs et au vent", "Une excellente résistance aux chocs", "Aucun besoin de préamplification", "Une directivité toujours omnidirectionnelle"],
     correct: 0,
@@ -1507,7 +1494,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-55", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Types de micro", niveau: "debutant",
+    id: "a-55", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Types de micro",
     question: "Pour une captation de voix en studio nécessitant beaucoup de détails et d'aigus, quel type de micro est généralement privilégié ?",
     choix: ["Le microphone à condensateur", "Le microphone dynamique bon marché", "Le microphone à ruban bidirectionnel systématiquement", "N'importe quel micro, le type n'a pas d'importance"],
     correct: 0,
@@ -1516,7 +1503,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-56", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Types de micro", niveau: "debutant",
+    id: "a-56", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Types de micro",
     question: "Pourquoi un micro dynamique est-il souvent préféré pour une caisse claire ou une grosse caisse en live ?",
     choix: ["Pour sa robustesse et sa capacité à supporter des niveaux de pression sonore élevés", "Pour sa très grande sensibilité aux détails fins", "Parce qu'il nécessite une alimentation fantôme", "Parce qu'il est toujours omnidirectionnel"],
     correct: 0,
@@ -1525,7 +1512,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-57", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Types de micro", niveau: "debutant",
+    id: "a-57", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Types de micro",
     question: "Les micros à condensateur sont-ils en général plus ou moins sensibles que les micros dynamiques ?",
     choix: ["Plus sensibles", "Moins sensibles", "Exactement aussi sensibles sans exception", "Leur sensibilité ne dépend que du câble utilisé"],
     correct: 0,
@@ -1534,7 +1521,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-58", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Types de micro", niveau: "debutant",
+    id: "a-58", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Types de micro",
     question: "Quel type de micro est historiquement apprécié en studio pour sa chaleur et son rendu \"vintage\" sur les voix ou les cuivres ?",
     choix: ["Le microphone à ruban", "Le microphone dynamique bas de gamme", "Le microphone USB", "Le microphone piézoélectrique"],
     correct: 0,
@@ -1543,7 +1530,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-59", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Types de micro", niveau: "debutant",
+    id: "a-59", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Types de micro",
     question: "Qu'ont en commun les trois grandes familles de micro (dynamique, condensateur, ruban) ?",
     choix: ["Elles transforment toutes une onde acoustique en signal électrique, mais par des principes de transduction différents", "Elles nécessitent toutes une alimentation fantôme", "Elles ont toutes exactement la même sensibilité", "Elles sont toutes bidirectionnelles"],
     correct: 0,
@@ -1552,7 +1539,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-60", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Types de micro", niveau: "debutant",
+    id: "a-60", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Types de micro",
     question: "Pour une utilisation en extérieur avec risque de vent et de chocs, quel type de micro faut-il éviter en priorité ?",
     choix: ["Le microphone à ruban", "Le microphone dynamique", "Le microphone à condensateur à grande membrane protégé", "Tous les types de micro sont équivalents"],
     correct: 0,
@@ -1561,7 +1548,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-61", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Sensibilité et spécifications", niveau: "confirme",
+    id: "a-61", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Sensibilité et spécifications",
     question: "Que mesure la sensibilité d'un microphone ?",
     choix: ["La tension produite par le micro pour un niveau de pression acoustique donné", "Le bruit propre exprimé en dB SPL", "L'impédance de sortie en ohms", "La directivité du micro"],
     correct: 0,
@@ -1570,7 +1557,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-62", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Sensibilité et spécifications", niveau: "confirme",
+    id: "a-62", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Sensibilité et spécifications",
     question: "Un micro a une sensibilité de -40 dBV/Pa. À combien de mV/Pa cela correspond-il environ ?",
     choix: ["Environ 10 mV/Pa", "Environ 1 mV/Pa", "Environ 100 mV/Pa", "Environ 40 mV/Pa"],
     correct: 0,
@@ -1579,7 +1566,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-63", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Sensibilité et spécifications", niveau: "confirme",
+    id: "a-63", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Sensibilité et spécifications",
     question: "Un micro a une sensibilité de -60 dBV/Pa. À combien de mV/Pa cela correspond-il environ ?",
     choix: ["Environ 1 mV/Pa", "Environ 10 mV/Pa", "Environ 0,1 mV/Pa", "Environ 100 mV/Pa"],
     correct: 0,
@@ -1588,7 +1575,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-64", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Sensibilité et spécifications", niveau: "confirme",
+    id: "a-64", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Sensibilité et spécifications",
     question: "Entre deux micros, l'un à -40 dBV/Pa et l'autre à -50 dBV/Pa, lequel est le plus sensible ?",
     choix: ["Celui à -40 dBV/Pa (valeur en dB plus élevée, donc tension produite plus importante)", "Celui à -50 dBV/Pa", "Les deux ont la même sensibilité", "Cela dépend uniquement de la directivité"],
     correct: 0,
@@ -1597,7 +1584,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-65", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Sensibilité et spécifications", niveau: "confirme",
+    id: "a-65", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Sensibilité et spécifications",
     question: "Qu'indique la spécification \"bruit propre\" (self-noise) d'un microphone ?",
     choix: ["Le niveau de bruit électrique généré par le micro lui-même, en l'absence de signal utile", "Le niveau sonore maximal supporté sans distorsion", "La tension de sortie nominale", "La bande passante du micro"],
     correct: 0,
@@ -1606,7 +1593,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-66", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Sensibilité et spécifications", niveau: "confirme",
+    id: "a-66", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Sensibilité et spécifications",
     question: "Qu'indique la spécification \"SPL max\" d'un microphone ?",
     choix: ["Le niveau de pression acoustique maximal que le micro peut capter avant distorsion notable", "Le bruit propre du micro", "La sensibilité en mV/Pa", "L'impédance de sortie"],
     correct: 0,
@@ -1615,7 +1602,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-67", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Sensibilité et spécifications", niveau: "confirme",
+    id: "a-67", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Sensibilité et spécifications",
     question: "Comment se calcule approximativement la dynamique d'un microphone à partir de ses spécifications ?",
     choix: ["En faisant l'écart en dB entre le SPL max et le bruit propre (self-noise)", "En additionnant la sensibilité et l'impédance", "En divisant la bande passante par la sensibilité", "Elle ne se calcule jamais à partir des spécifications constructeur"],
     correct: 0,
@@ -1624,7 +1611,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-68", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Sensibilité et spécifications", niveau: "confirme",
+    id: "a-68", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Sensibilité et spécifications",
     question: "Un micro présente un SPL max de 135 dB SPL et un bruit propre de 15 dB SPL(A). Quelle est sa dynamique approximative ?",
     choix: ["120 dB", "150 dB", "100 dB", "135 dB"],
     correct: 0,
@@ -1633,7 +1620,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-69", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Sensibilité et spécifications", niveau: "confirme",
+    id: "a-69", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Sensibilité et spécifications",
     question: "Pourquoi l'impédance de sortie d'un micro est-elle une spécification à prendre en compte ?",
     choix: ["Pour vérifier qu'elle est bien adaptée à l'impédance d'entrée du préampli afin d'éviter perte de niveau ou de bande passante", "Elle ne sert qu'à définir la couleur du câble", "Elle fixe uniquement le poids du micro", "Elle n'a aucune influence sur le signal"],
     correct: 0,
@@ -1642,7 +1629,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-70", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Sensibilité et spécifications", niveau: "confirme",
+    id: "a-70", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Sensibilité et spécifications",
     question: "Deux micros ont le même SPL max mais un bruit propre différent (10 dB SPL vs 20 dB SPL). Lequel a la plus grande dynamique ?",
     choix: ["Celui avec le bruit propre de 10 dB SPL", "Celui avec le bruit propre de 20 dB SPL", "Les deux ont la même dynamique", "Impossible à déterminer sans connaître l'impédance"],
     correct: 0,
@@ -1651,7 +1638,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-71", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Technologies de micro", niveau: "confirme",
+    id: "a-71", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Technologies de micro",
     question: "Sur quel principe physique repose un micro dynamique à bobine mobile ?",
     choix: ["L'induction électromagnétique : une bobine solidaire de la membrane se déplace dans un champ magnétique", "La variation de capacité électrique entre deux plaques", "La piézoélectricité d'un cristal", "La modulation d'un faisceau laser"],
     correct: 0,
@@ -1660,7 +1647,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-72", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Technologies de micro", niveau: "confirme",
+    id: "a-72", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Technologies de micro",
     question: "Sur quel principe physique repose un micro électrostatique (à condensateur) ?",
     choix: ["La variation de capacité électrique entre une membrane conductrice et une plaque fixe, sous tension de polarisation", "L'induction électromagnétique", "La résistance variable d'un matériau sous pression", "La vibration d'un ruban dans un champ magnétique"],
     correct: 0,
@@ -1669,7 +1656,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-73", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Technologies de micro", niveau: "confirme",
+    id: "a-73", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Technologies de micro",
     question: "Qu'est-ce qui différencie un micro électret d'un micro électrostatique classique ?",
     choix: ["Le micro électret possède une charge électrique permanente intégrée au matériau, évitant une polarisation externe", "Le micro électret n'a pas de membrane", "Le micro électret fonctionne sans aucune alimentation, même pour le préampli interne", "Le micro électret utilise une bobine mobile"],
     correct: 0,
@@ -1678,7 +1665,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-74", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Technologies de micro", niveau: "confirme",
+    id: "a-74", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Technologies de micro",
     question: "Sur quel principe physique repose un micro à ruban ?",
     choix: ["L'induction électromagnétique d'un ruban métallique très fin vibrant dans un champ magnétique", "La variation de capacité électrique", "La piézoélectricité", "La modulation de fréquence radio"],
     correct: 0,
@@ -1687,7 +1674,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-75", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Technologies de micro", niveau: "confirme",
+    id: "a-75", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Technologies de micro",
     question: "Quel est l'avantage principal du micro dynamique à bobine mobile par rapport au condensateur ?",
     choix: ["Il ne nécessite aucune alimentation externe et est très robuste", "Il est toujours plus sensible", "Il a une meilleure réponse dans les aigus", "Il a une dynamique toujours supérieure"],
     correct: 0,
@@ -1696,7 +1683,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-76", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Technologies de micro", niveau: "confirme",
+    id: "a-76", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Technologies de micro",
     question: "Quelle est la principale limite du micro à ruban comparé au dynamique à bobine mobile ?",
     choix: ["Sa fragilité mécanique et sa sensibilité réduite nécessitant souvent un gain supplémentaire", "Il nécessite une alimentation fantôme 48V obligatoire", "Il ne capte pas les basses fréquences", "Il est toujours omnidirectionnel"],
     correct: 0,
@@ -1705,7 +1692,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-77", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Technologies de micro", niveau: "confirme",
+    id: "a-77", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Technologies de micro",
     question: "Pourquoi un micro à condensateur nécessite-t-il une alimentation (phantom power ou pile) ?",
     choix: ["Pour polariser les plaques du condensateur et alimenter le préamplificateur intégré", "Pour faire tourner un moteur interne", "Pour chauffer la membrane", "Pour alimenter uniquement un voyant lumineux"],
     correct: 0,
@@ -1714,7 +1701,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-78", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Technologies de micro", niveau: "confirme",
+    id: "a-78", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Technologies de micro",
     question: "Entre un micro électret et un micro à condensateur externe polarisé, lequel est généralement le moins coûteux à produire ?",
     choix: ["Le micro électret", "Le micro à condensateur externe polarisé", "Les deux ont un coût de fabrication strictement identique", "Cela dépend uniquement de la directivité choisie"],
     correct: 0,
@@ -1723,7 +1710,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-79", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Technologies de micro", niveau: "confirme",
+    id: "a-79", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Technologies de micro",
     question: "Quelle technologie de micro est la plus répandue dans les téléphones et petits appareils grand public ?",
     choix: ["Le micro électret (MEMS ou électret classique)", "Le micro à ruban", "Le micro dynamique à bobine mobile", "Le micro à condensateur à grande membrane polarisé"],
     correct: 0,
@@ -1732,7 +1719,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-80", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Technologies de micro", niveau: "confirme",
+    id: "a-80", matiere: "technologie", chapitre: "Microphones", sousChapitre: "Technologies de micro",
     question: "Pourquoi le ruban d'un micro à ruban doit-il être extrêmement fin et léger ?",
     choix: ["Pour pouvoir vibrer facilement sous l'effet de faibles pressions acoustiques et bien restituer les transitoires", "Pour résister aux chocs mécaniques", "Pour permettre l'alimentation fantôme", "Pour réduire le coût de fabrication uniquement"],
     correct: 0,
@@ -1741,7 +1728,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-81", matiere: "technologie", chapitre: "Câbles et connecteurs", sousChapitre: "La liaison audio analogique", niveau: "debutant",
+    id: "a-81", matiere: "technologie", chapitre: "Câbles et connecteurs", sousChapitre: "La liaison audio analogique",
     question: "Quelle est la différence fondamentale entre une liaison symétrique et asymétrique ?",
     choix: ["La symétrique utilise deux conducteurs de signal plus une masse, l'asymétrique n'utilise qu'un seul conducteur de signal et une masse", "La symétrique est toujours numérique, l'asymétrique toujours analogique", "La symétrique n'a pas de masse", "L'asymétrique utilise toujours deux conducteurs de signal"],
     correct: 0,
@@ -1750,7 +1737,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-82", matiere: "technologie", chapitre: "Câbles et connecteurs", sousChapitre: "La liaison audio analogique", niveau: "debutant",
+    id: "a-82", matiere: "technologie", chapitre: "Câbles et connecteurs", sousChapitre: "La liaison audio analogique",
     question: "Pourquoi une liaison symétrique est-elle plus immune aux parasites qu'une liaison asymétrique ?",
     choix: ["Parce que le signal est transmis en opposition de phase sur deux conducteurs, ce qui permet d'annuler les parasites communs à l'arrivée", "Parce qu'elle utilise un câble plus épais", "Parce qu'elle fonctionne uniquement en numérique", "Parce qu'elle n'a pas besoin de masse"],
     correct: 0,
@@ -1759,7 +1746,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-83", matiere: "technologie", chapitre: "Câbles et connecteurs", sousChapitre: "La liaison audio analogique", niveau: "debutant",
+    id: "a-83", matiere: "technologie", chapitre: "Câbles et connecteurs", sousChapitre: "La liaison audio analogique",
     question: "Dans quel cas privilégie-t-on une liaison asymétrique ?",
     choix: ["Pour de courtes distances, par exemple entre une guitare et son ampli", "Toujours, car elle est plus performante sur de longues distances", "Uniquement pour les liaisons numériques", "Jamais, elle n'est plus utilisée"],
     correct: 0,
@@ -1768,7 +1755,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-84", matiere: "technologie", chapitre: "Câbles et connecteurs", sousChapitre: "La liaison audio analogique", niveau: "debutant",
+    id: "a-84", matiere: "technologie", chapitre: "Câbles et connecteurs", sousChapitre: "La liaison audio analogique",
     question: "Quel risque principal augmente avec la longueur d'un câble asymétrique ?",
     choix: ["Les parasites et pertes de niveau captés sur toute la longueur du câble", "Une saturation automatique du signal", "Une inversion de phase systématique", "Une augmentation de l'impédance de sortie du micro"],
     correct: 0,
@@ -1777,7 +1764,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-85", matiere: "technologie", chapitre: "Câbles et connecteurs", sousChapitre: "La liaison audio analogique", niveau: "debutant",
+    id: "a-85", matiere: "technologie", chapitre: "Câbles et connecteurs", sousChapitre: "La liaison audio analogique",
     question: "Que transporte le conducteur \"chaud\" (+ ou hot) dans une liaison symétrique ?",
     choix: ["Le signal en phase normale", "Uniquement la masse", "Le signal inversé en opposition de phase", "Rien, il sert uniquement de blindage"],
     correct: 0,
@@ -1786,7 +1773,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-86", matiere: "technologie", chapitre: "Câbles et connecteurs", sousChapitre: "La liaison audio analogique", niveau: "debutant",
+    id: "a-86", matiere: "technologie", chapitre: "Câbles et connecteurs", sousChapitre: "La liaison audio analogique",
     question: "Que transporte le conducteur \"froid\" (- ou cold) dans une liaison symétrique ?",
     choix: ["Le signal en opposition de phase (inversé)", "Le signal en phase normale", "L'alimentation fantôme uniquement", "Rien du tout"],
     correct: 0,
@@ -1795,7 +1782,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-87", matiere: "technologie", chapitre: "Câbles et connecteurs", sousChapitre: "La liaison audio analogique", niveau: "debutant",
+    id: "a-87", matiere: "technologie", chapitre: "Câbles et connecteurs", sousChapitre: "La liaison audio analogique",
     question: "Comment le récepteur d'une liaison symétrique élimine-t-il les parasites captés en cours de route ?",
     choix: ["En soustrayant les deux signaux (chaud et froid) : les parasites, identiques sur les deux conducteurs, s'annulent, alors que le signal utile s'additionne", "En amplifiant uniquement le conducteur chaud", "En coupant simplement la masse", "En doublant la longueur du câble"],
     correct: 0,
@@ -1804,7 +1791,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-88", matiere: "technologie", chapitre: "Câbles et connecteurs", sousChapitre: "La liaison audio analogique", niveau: "debutant",
+    id: "a-88", matiere: "technologie", chapitre: "Câbles et connecteurs", sousChapitre: "La liaison audio analogique",
     question: "Une liaison asymétrique est-elle plus sensible aux ronflements électriques (hum) qu'une liaison symétrique ?",
     choix: ["Oui, généralement plus sensible", "Non, elle y est totalement insensible", "Les deux sont strictement équivalentes sur ce point", "Cela dépend uniquement de la couleur du câble"],
     correct: 0,
@@ -1813,7 +1800,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-89", matiere: "technologie", chapitre: "Câbles et connecteurs", sousChapitre: "La liaison audio analogique", niveau: "debutant",
+    id: "a-89", matiere: "technologie", chapitre: "Câbles et connecteurs", sousChapitre: "La liaison audio analogique",
     question: "Quel type de connecteur est généralement associé à une liaison symétrique professionnelle ?",
     choix: ["Le XLR (ou le jack TRS)", "Le RCA", "Le jack TS mono", "Le mini-jack stéréo grand public"],
     correct: 0,
@@ -1822,7 +1809,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-90", matiere: "technologie", chapitre: "Câbles et connecteurs", sousChapitre: "La liaison audio analogique", niveau: "debutant",
+    id: "a-90", matiere: "technologie", chapitre: "Câbles et connecteurs", sousChapitre: "La liaison audio analogique",
     question: "Pourquoi le choix entre liaison symétrique et asymétrique influence-t-il le choix du connecteur ?",
     choix: ["Parce qu'une liaison symétrique nécessite un connecteur à trois contacts (comme XLR ou TRS) alors qu'une asymétrique peut se contenter de deux (comme TS ou RCA)", "Parce que le connecteur ne dépend que de l'esthétique", "Parce que seul le prix du connecteur compte", "Il n'y a aucun lien entre les deux"],
     correct: 0,
@@ -1831,7 +1818,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-91", matiere: "technologie", chapitre: "Câbles et connecteurs", sousChapitre: "Les connecteurs", niveau: "debutant",
+    id: "a-91", matiere: "technologie", chapitre: "Câbles et connecteurs", sousChapitre: "Les connecteurs",
     question: "Combien de contacts possède un connecteur XLR audio standard ?",
     choix: ["3 contacts", "2 contacts", "4 contacts", "5 contacts"],
     correct: 0,
@@ -1840,7 +1827,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-92", matiere: "technologie", chapitre: "Câbles et connecteurs", sousChapitre: "Les connecteurs", niveau: "debutant",
+    id: "a-92", matiere: "technologie", chapitre: "Câbles et connecteurs", sousChapitre: "Les connecteurs",
     question: "À quoi sert typiquement un jack TS (mono, 2 contacts) ?",
     choix: ["Pour une liaison asymétrique, par exemple instrument (guitare) ou haut-parleur", "Pour une liaison symétrique uniquement", "Pour l'alimentation fantôme uniquement", "Pour le signal numérique AES/EBU"],
     correct: 0,
@@ -1849,7 +1836,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-93", matiere: "technologie", chapitre: "Câbles et connecteurs", sousChapitre: "Les connecteurs", niveau: "debutant",
+    id: "a-93", matiere: "technologie", chapitre: "Câbles et connecteurs", sousChapitre: "Les connecteurs",
     question: "À quoi sert typiquement un jack TRS (stéréo, 3 contacts) ?",
     choix: ["Pour une liaison symétrique mono (point chaud, froid, masse) ou une liaison stéréo asymétrique", "Uniquement pour les enceintes haute puissance", "Uniquement pour le réseau numérique", "Il n'existe pas de jack à 3 contacts"],
     correct: 0,
@@ -1858,7 +1845,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-94", matiere: "technologie", chapitre: "Câbles et connecteurs", sousChapitre: "Les connecteurs", niveau: "debutant",
+    id: "a-94", matiere: "technologie", chapitre: "Câbles et connecteurs", sousChapitre: "Les connecteurs",
     question: "Le connecteur RCA est-il adapté à une liaison symétrique ?",
     choix: ["Non, le RCA est conçu pour une liaison asymétrique", "Oui, il transporte toujours un signal symétrique", "Oui, mais uniquement en version professionnelle", "Cela dépend de la couleur du connecteur"],
     correct: 0,
@@ -1867,7 +1854,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-95", matiere: "technologie", chapitre: "Câbles et connecteurs", sousChapitre: "Les connecteurs", niveau: "debutant",
+    id: "a-95", matiere: "technologie", chapitre: "Câbles et connecteurs", sousChapitre: "Les connecteurs",
     question: "Dans quel contexte rencontre-t-on le plus souvent des connecteurs RCA ?",
     choix: ["Le matériel grand public (hi-fi domestique, lecteurs multimédia)", "Les liaisons micro professionnelles sur scène", "Les liaisons haut-parleur de forte puissance", "Les réseaux numériques audio professionnels"],
     correct: 0,
@@ -1876,7 +1863,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-96", matiere: "technologie", chapitre: "Câbles et connecteurs", sousChapitre: "Les connecteurs", niveau: "debutant",
+    id: "a-96", matiere: "technologie", chapitre: "Câbles et connecteurs", sousChapitre: "Les connecteurs",
     question: "Pourquoi utilise-t-on un XLR plutôt qu'un jack TS pour relier un micro à une console ?",
     choix: ["Parce que le XLR permet une liaison symétrique à 3 contacts, plus immune aux parasites sur de longues distances", "Parce que le XLR est toujours moins cher", "Parce que le jack TS est réservé au numérique", "Parce que le XLR ne transporte pas de masse"],
     correct: 0,
@@ -1885,7 +1872,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-97", matiere: "technologie", chapitre: "Câbles et connecteurs", sousChapitre: "Les connecteurs", niveau: "debutant",
+    id: "a-97", matiere: "technologie", chapitre: "Câbles et connecteurs", sousChapitre: "Les connecteurs",
     question: "Un connecteur jack TS utilisé pour une liaison haut-parleur transporte-t-il un signal de niveau ligne, micro ou haut-parleur ?",
     choix: ["Un signal de niveau haut-parleur, nettement plus puissant", "Un signal de niveau micro, très faible", "Un signal de niveau ligne standard", "Un signal numérique uniquement"],
     correct: 0,
@@ -1894,7 +1881,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-98", matiere: "technologie", chapitre: "Câbles et connecteurs", sousChapitre: "Les connecteurs", niveau: "debutant",
+    id: "a-98", matiere: "technologie", chapitre: "Câbles et connecteurs", sousChapitre: "Les connecteurs",
     question: "Quelle confusion est à éviter entre jack TS instrument et jack TS haut-parleur de même apparence ?",
     choix: ["Les connecter l'un à la place de l'autre peut endommager le matériel, car les niveaux de puissance sont très différents", "Il n'y a aucun risque, ce sont des connecteurs strictement identiques en usage", "Le jack haut-parleur transporte toujours moins de puissance que le jack instrument", "Cette confusion n'existe pas car les tailles sont différentes"],
     correct: 0,
@@ -1903,7 +1890,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-99", matiere: "technologie", chapitre: "Câbles et connecteurs", sousChapitre: "Les connecteurs", niveau: "debutant",
+    id: "a-99", matiere: "technologie", chapitre: "Câbles et connecteurs", sousChapitre: "Les connecteurs",
     question: "Quel point commun partagent XLR, jack TRS et RCA ?",
     choix: ["Ce sont tous des connecteurs de liaison audio analogique, mais adaptés à des usages différents", "Ils transportent tous obligatoirement un signal symétrique", "Ils ont tous le même nombre de contacts", "Ils ne servent qu'au signal numérique"],
     correct: 0,
@@ -1912,7 +1899,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-100", matiere: "technologie", chapitre: "Câbles et connecteurs", sousChapitre: "Les connecteurs", niveau: "debutant",
+    id: "a-100", matiere: "technologie", chapitre: "Câbles et connecteurs", sousChapitre: "Les connecteurs",
     question: "Pour relier une boîte de direct (DI) à une console, quel connecteur utilise-t-on en sortie de la DI ?",
     choix: ["Un XLR (sortie symétrique niveau micro)", "Un RCA", "Un jack haut-parleur", "Un connecteur USB uniquement"],
     correct: 0,
@@ -1921,7 +1908,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-101", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "DI", niveau: "debutant",
+    id: "a-101", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "DI",
     question: "Quel est le rôle principal d'une boîte de direct (DI) ?",
     choix: ["Adapter l'impédance et le niveau d'un instrument pour le transformer en signal symétrique niveau micro", "Amplifier le son d'un instrument jusqu'au niveau haut-parleur", "Filtrer uniquement les basses fréquences", "Remplacer la console de mixage"],
     correct: 0,
@@ -1930,7 +1917,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-102", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "DI", niveau: "debutant",
+    id: "a-102", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "DI",
     question: "Pourquoi utilise-t-on une DI avec une guitare ou une basse électrique ?",
     choix: ["Pour adapter leur signal asymétrique haute impédance à une entrée symétrique basse impédance de console", "Pour les accorder automatiquement", "Pour ajouter de la distorsion", "Pour remplacer l'ampli de l'instrument"],
     correct: 0,
@@ -1939,7 +1926,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-103", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "DI", niveau: "debutant",
+    id: "a-103", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "DI",
     question: "Que permet d'éviter l'isolation galvanique d'une DI de bonne qualité ?",
     choix: ["Les boucles de masse et les ronflements parasites liés aux masses différentes des équipements", "La saturation du préampli micro", "Les pertes de bande passante dans les aigus", "L'usure du câble d'instrument"],
     correct: 0,
@@ -1948,7 +1935,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-104", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "DI", niveau: "debutant",
+    id: "a-104", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "DI",
     question: "Une DI transforme un signal asymétrique en signal symétrique : à quel niveau correspond sa sortie ?",
     choix: ["Un niveau proche du niveau micro", "Un niveau haut-parleur", "Un niveau toujours identique au niveau ligne d'origine", "Un niveau numérique"],
     correct: 0,
@@ -1957,7 +1944,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-105", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "DI", niveau: "debutant",
+    id: "a-105", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "DI",
     question: "Qu'est-ce qu'une DI \"active\", par opposition à une DI \"passive\" ?",
     choix: ["Une DI qui intègre un étage d'amplification alimenté (pile ou phantom power)", "Une DI qui ne nécessite jamais d'alimentation", "Une DI réservée uniquement aux micros", "Une DI qui ne fait qu'atténuer le signal sans jamais l'adapter en impédance"],
     correct: 0,
@@ -1966,7 +1953,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-106", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "DI", niveau: "debutant",
+    id: "a-106", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "DI",
     question: "Dans quel cas une DI passive peut-elle être insuffisante ?",
     choix: ["Avec une source à très haute impédance ou à très faible niveau, nécessitant un gain supplémentaire", "Jamais, une DI passive convient à toutes les situations", "Uniquement avec un signal déjà symétrique", "Uniquement avec un signal numérique"],
     correct: 0,
@@ -1975,7 +1962,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-107", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "DI", niveau: "debutant",
+    id: "a-107", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "DI",
     question: "Pourquoi relie-t-on souvent une DI en parallèle de l'ampli de l'instrument plutôt qu'à sa place ?",
     choix: ["Pour envoyer simultanément un signal propre à la console tout en conservant le son de l'ampli sur scène", "Parce que la DI ne peut pas fonctionner seule sans ampli branché", "Parce que la DI remplace obligatoirement le câble d'instrument", "Parce que cela double automatiquement le volume"],
     correct: 0,
@@ -1984,7 +1971,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-108", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "DI", niveau: "debutant",
+    id: "a-108", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "DI",
     question: "Qu'est-ce qu'un \"thru\" (ou link) sur une boîte de direct ?",
     choix: ["Une sortie qui renvoie le signal d'entrée vers l'ampli de scène de l'instrument", "Une entrée pour l'alimentation fantôme", "Un filtre coupe-bas intégré", "Un réglage de directivité"],
     correct: 0,
@@ -1993,7 +1980,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-109", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "DI", niveau: "debutant",
+    id: "a-109", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "DI",
     question: "Quel est l'intérêt de l'adaptation d'impédance réalisée par la DI ?",
     choix: ["Éviter une perte de charge qui atténuerait le niveau et dégraderait la réponse en fréquence de l'instrument", "Augmenter artificiellement la puissance de l'instrument jusqu'au niveau haut-parleur", "Supprimer tout bruit de fond du système", "Ajouter automatiquement de la réverbération"],
     correct: 0,
@@ -2002,7 +1989,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-110", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "DI", niveau: "debutant",
+    id: "a-110", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "DI",
     question: "Pour un instrument électro-acoustique avec un capteur piézo haute impédance, pourquoi la DI est-elle particulièrement utile ?",
     choix: ["Parce qu'elle offre une haute impédance d'entrée adaptée au capteur, évitant d'atténuer le signal", "Parce qu'elle transforme automatiquement le son en signal numérique", "Parce qu'elle remplace le micro d'ambiance", "Parce qu'elle augmente systématiquement le volume de l'instrument"],
     correct: 0,
@@ -2011,7 +1998,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-111", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Préamplis in-line", niveau: "debutant",
+    id: "a-111", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Préamplis in-line",
     question: "À quoi sert un préampli in-line comme le Cloudlifter ou le Fethead ?",
     choix: ["À ajouter du gain propre entre un micro peu sensible et l'entrée de la console", "À remplacer complètement le préampli de la console", "À convertir le signal en numérique", "À ajouter une réverbération au signal"],
     correct: 0,
@@ -2020,7 +2007,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-112", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Préamplis in-line", niveau: "debutant",
+    id: "a-112", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Préamplis in-line",
     question: "Pour quel type de micro un préampli in-line est-il particulièrement utile ?",
     choix: ["Un micro dynamique peu sensible, comme certains micros à ruban ou dynamiques classiques", "Un micro à condensateur déjà très sensible", "Un micro USB déjà numérique", "Aucun micro n'en a besoin"],
     correct: 0,
@@ -2029,7 +2016,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-113", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Préamplis in-line", niveau: "debutant",
+    id: "a-113", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Préamplis in-line",
     question: "Comment un préampli in-line est-il généralement alimenté ?",
     choix: ["Par l'alimentation fantôme (phantom power 48V) fournie par la console", "Par une pile intégrée obligatoire uniquement", "Par le secteur directement", "Il ne nécessite jamais d'alimentation"],
     correct: 0,
@@ -2038,7 +2025,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-114", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Préamplis in-line", niveau: "debutant",
+    id: "a-114", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Préamplis in-line",
     question: "Le préampli in-line modifie-t-il le timbre ou la couleur du signal micro ?",
     choix: ["Non, il est conçu pour ajouter du gain sans altérer le signal", "Oui, il ajoute systématiquement de la distorsion", "Oui, il filtre obligatoirement les basses fréquences", "Oui, il change la directivité du micro"],
     correct: 0,
@@ -2047,7 +2034,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-115", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Préamplis in-line", niveau: "debutant",
+    id: "a-115", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Préamplis in-line",
     question: "Pourquoi préfère-t-on parfois un préampli in-line plutôt que de simplement monter le gain du préampli de la console au maximum ?",
     choix: ["Pour obtenir un gain supplémentaire avec un meilleur rapport signal/bruit qu'un préampli de console poussé à fond", "Parce que le préampli de console ne peut jamais dépasser 20 dB de gain", "Parce que cela coupe automatiquement les basses fréquences", "Parce que c'est obligatoire pour tous les micros"],
     correct: 0,
@@ -2056,7 +2043,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-116", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Préamplis in-line", niveau: "debutant",
+    id: "a-116", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Préamplis in-line",
     question: "Un préampli in-line se place à quel endroit dans la chaîne ?",
     choix: ["Entre le micro et l'entrée micro de la console ou de l'interface", "Entre la console et l'enceinte", "Après l'amplificateur de puissance", "À l'intérieur du micro lui-même"],
     correct: 0,
@@ -2065,7 +2052,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-117", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Préamplis in-line", niveau: "debutant",
+    id: "a-117", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Préamplis in-line",
     question: "Quel avantage apporte un préampli in-line pour l'enregistrement d'un micro à ruban peu sensible ?",
     choix: ["Il permet d'atteindre un niveau d'enregistrement correct sans pousser le préampli de l'interface dans une zone trop bruyante", "Il transforme le micro à ruban en micro à condensateur", "Il augmente automatiquement le SPL max du micro", "Il supprime toute nécessité de câble XLR"],
     correct: 0,
@@ -2074,7 +2061,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-118", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Préamplis in-line", niveau: "debutant",
+    id: "a-118", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Préamplis in-line",
     question: "Un préampli in-line ajoute-t-il généralement une impédance d'entrée supplémentaire problématique pour le micro ?",
     choix: ["Non, il est conçu pour présenter une impédance adaptée au micro connecté", "Oui, systématiquement, ce qui dégrade toujours le son", "Oui, il double toujours l'impédance du micro", "Cela n'a aucun rapport avec l'impédance"],
     correct: 0,
@@ -2083,7 +2070,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-119", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Préamplis in-line", niveau: "debutant",
+    id: "a-119", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Préamplis in-line",
     question: "Quelle est la différence principale entre un préampli in-line et une DI ?",
     choix: ["Le préampli in-line ajoute du gain à un signal déjà niveau micro, la DI adapte un signal instrument en signal micro", "Ce sont deux noms pour exactement le même appareil", "La DI ajoute toujours plus de gain qu'un préampli in-line", "Le préampli in-line sert uniquement pour les instruments"],
     correct: 0,
@@ -2092,7 +2079,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-120", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Préamplis in-line", niveau: "debutant",
+    id: "a-120", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Préamplis in-line",
     question: "Dans quel cas un préampli in-line est-il rarement nécessaire ?",
     choix: ["Avec un micro à condensateur déjà très sensible, qui atteint facilement un bon niveau avec le préampli standard", "Avec tous les micros dynamiques sans exception", "Avec un micro à ruban ancien peu sensible", "Jamais, il est toujours recommandé"],
     correct: 0,
@@ -2101,7 +2088,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-121", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Entrées", niveau: "debutant",
+    id: "a-121", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Entrées",
     question: "Qu'est-ce qui distingue principalement une entrée micro d'une entrée ligne sur une console ?",
     choix: ["Leur niveau nominal attendu et souvent leur impédance d'entrée", "Leur fréquence d'échantillonnage", "Leur couleur sur la face avant", "Le nombre de voies qu'elles peuvent gérer"],
     correct: 0,
@@ -2110,7 +2097,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-122", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Entrées", niveau: "debutant",
+    id: "a-122", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Entrées",
     question: "Pourquoi ne faut-il pas brancher directement une source niveau ligne sur une entrée micro sans précaution ?",
     choix: ["Parce que le niveau trop élevé risque de saturer le préampli micro, très sensible", "Parce que cela endommage systématiquement l'enceinte", "Parce que l'entrée micro ne peut jamais recevoir de signal continu", "Parce que l'entrée micro fonctionne uniquement en numérique"],
     correct: 0,
@@ -2119,7 +2106,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-123", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Entrées", niveau: "debutant",
+    id: "a-123", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Entrées",
     question: "Quelle est l'impédance d'entrée typique recherchée pour une entrée micro professionnelle ?",
     choix: ["Une impédance élevée par rapport à l'impédance de sortie du micro (plusieurs kΩ pour quelques centaines d'ohms de sortie micro)", "Une impédance strictement égale à celle du micro", "Une impédance très faible (quelques ohms)", "L'impédance n'a aucune importance pour une entrée micro"],
     correct: 0,
@@ -2128,7 +2115,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-124", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Entrées", niveau: "debutant",
+    id: "a-124", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Entrées",
     question: "Une entrée ligne attend généralement un niveau de signal de quel ordre ?",
     choix: ["Environ 0 dBu à +4 dBu", "Environ -60 dBu", "Environ +40 dBu", "Environ -120 dBu"],
     correct: 0,
@@ -2137,7 +2124,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-125", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Entrées", niveau: "debutant",
+    id: "a-125", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Entrées",
     question: "Que se passe-t-il si on branche un micro directement sur une entrée ligne sans préamplification adaptée ?",
     choix: ["Le signal est trop faible et restera noyé dans le bruit de fond", "Le signal sature immédiatement", "Le son sera identique à une entrée micro", "Le micro sera endommagé automatiquement"],
     correct: 0,
@@ -2146,7 +2133,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-126", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Entrées", niveau: "debutant",
+    id: "a-126", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Entrées",
     question: "Qu'apporte l'alimentation fantôme (48V) souvent présente sur une entrée micro ?",
     choix: ["Elle alimente les micros à condensateur ou les préamplis in-line qui en ont besoin", "Elle augmente la puissance de l'enceinte reliée", "Elle convertit le signal en numérique", "Elle sert uniquement à éclairer un voyant"],
     correct: 0,
@@ -2155,7 +2142,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-127", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Entrées", niveau: "debutant",
+    id: "a-127", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Entrées",
     question: "Pourquoi est-il risqué d'activer l'alimentation fantôme sur une entrée reliée à un micro à ruban non protégé ?",
     choix: ["Cela peut endommager le ruban fragile de certains micros anciens non protégés", "Cela n'a aucun risque pour aucun micro", "Cela coupe automatiquement le son", "Cela augmente uniquement la directivité du micro"],
     correct: 0,
@@ -2164,7 +2151,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-128", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Entrées", niveau: "debutant",
+    id: "a-128", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Entrées",
     question: "Une interface audio avec des entrées \"combo\" (XLR/jack) permet quoi concrètement ?",
     choix: ["De brancher soit un micro (XLR) soit un instrument ou une ligne (jack) sur la même entrée physique", "De doubler automatiquement le gain disponible", "De transformer le signal en numérique en entrée", "De fournir toujours du 48V quel que soit le connecteur utilisé"],
     correct: 0,
@@ -2173,7 +2160,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-129", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Entrées", niveau: "debutant",
+    id: "a-129", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Entrées",
     question: "Pourquoi faut-il adapter correctement l'entrée utilisée (micro, ligne, instrument) à la source branchée ?",
     choix: ["Pour obtenir un niveau de signal correct, sans saturation ni perte excessive dans le bruit de fond", "Uniquement pour des raisons esthétiques", "Cela n'a aucune incidence sur le son", "Uniquement pour respecter la couleur des connecteurs"],
     correct: 0,
@@ -2182,7 +2169,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-130", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Entrées", niveau: "debutant",
+    id: "a-130", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Entrées",
     question: "Une entrée instrument (Hi-Z) sur une interface sert principalement à quoi ?",
     choix: ["À recevoir directement une guitare ou une basse à haute impédance sans DI externe", "À recevoir uniquement un signal numérique", "À alimenter un micro à condensateur", "À remplacer systématiquement l'entrée ligne"],
     correct: 0,
@@ -2191,7 +2178,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-131", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Impédance et perte de charge", niveau: "confirme",
+    id: "a-131", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Impédance et perte de charge",
     question: "Qu'est-ce que la \"perte de charge\" en audio ?",
     choix: ["Une atténuation du niveau de signal causée par une mauvaise adaptation d'impédance entre une source et son entrée", "Une perte de puissance due à un câble trop long uniquement", "Une augmentation automatique du bruit de fond", "Une saturation du préampli"],
     correct: 0,
@@ -2200,7 +2187,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-132", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Impédance et perte de charge", niveau: "confirme",
+    id: "a-132", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Impédance et perte de charge",
     question: "Pour minimiser la perte de charge, l'impédance d'entrée doit-elle être beaucoup plus grande ou beaucoup plus petite que l'impédance de sortie de la source ?",
     choix: ["Beaucoup plus grande", "Beaucoup plus petite", "Rigoureusement égale", "L'impédance d'entrée n'a aucune influence"],
     correct: 0,
@@ -2209,7 +2196,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-133", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Impédance et perte de charge", niveau: "confirme",
+    id: "a-133", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Impédance et perte de charge",
     question: "Une source d'impédance de sortie 600 Ω est reliée à une entrée d'impédance 10 000 Ω. Quelle est approximativement la perte de niveau en dB ?",
     choix: ["Environ -0,5 dB (perte quasi négligeable)", "Environ -6 dB", "Environ -20 dB", "Environ -1,5 dB"],
     correct: 0,
@@ -2218,7 +2205,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-134", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Impédance et perte de charge", niveau: "confirme",
+    id: "a-134", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Impédance et perte de charge",
     question: "Une source d'impédance de sortie 1 000 Ω est reliée à une entrée de même impédance (1 000 Ω). Quelle est la perte de niveau approximative en dB ?",
     choix: ["Environ -6 dB", "Environ 0 dB", "Environ -3 dB", "Environ -12 dB"],
     correct: 0,
@@ -2227,7 +2214,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-135", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Impédance et perte de charge", niveau: "confirme",
+    id: "a-135", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Impédance et perte de charge",
     question: "Pourquoi une forte perte de charge affecte-t-elle aussi la réponse en fréquence, pas seulement le niveau ?",
     choix: ["Parce que l'impédance de la source et du câble varie souvent avec la fréquence, ce qui déséquilibre différemment les aigus et les graves", "Parce que la perte de charge n'affecte jamais la réponse en fréquence", "Parce que seules les basses fréquences existent dans un signal audio", "Parce que l'impédance ne dépend jamais de la fréquence"],
     correct: 0,
@@ -2236,7 +2223,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-136", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Impédance et perte de charge", niveau: "confirme",
+    id: "a-136", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Impédance et perte de charge",
     question: "Dans l'adaptation d'impédance en audio (contrairement à certains systèmes RF), que recherche-t-on généralement ?",
     choix: ["Une impédance d'entrée nettement supérieure à l'impédance de sortie, plutôt qu'une égalité stricte", "Une égalité stricte entre les deux impédances dans tous les cas", "Une impédance d'entrée toujours inférieure à la sortie", "L'impédance n'a jamais besoin d'être prise en compte"],
     correct: 0,
@@ -2245,7 +2232,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-137", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Impédance et perte de charge", niveau: "confirme",
+    id: "a-137", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Impédance et perte de charge",
     question: "Un capteur piézoélectrique a une impédance de sortie très élevée. Quel risque existe-t-il si on le branche sur une entrée basse impédance ?",
     choix: ["Une perte de charge importante, notamment une perte sensible des basses fréquences", "Une saturation immédiate du signal", "Aucun risque, l'impédance élevée est toujours sans conséquence", "Une augmentation du niveau de sortie"],
     correct: 0,
@@ -2254,7 +2241,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-138", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Impédance et perte de charge", niveau: "confirme",
+    id: "a-138", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Impédance et perte de charge",
     question: "Quel est le rôle d'une DI face au problème de perte de charge d'un instrument à haute impédance ?",
     choix: ["Présenter une impédance d'entrée élevée adaptée à l'instrument pour éviter la perte de charge, avant de ressortir en basse impédance", "Diminuer volontairement l'impédance d'entrée pour créer une perte de charge contrôlée", "Supprimer totalement la notion d'impédance", "Ajouter de la distorsion pour compenser la perte"],
     correct: 0,
@@ -2263,7 +2250,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-139", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Impédance et perte de charge", niveau: "confirme",
+    id: "a-139", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Impédance et perte de charge",
     question: "Une entrée d'impédance 10 kΩ reçoit une source de 600 Ω : le rapport d'impédance est-il favorable pour limiter la perte de charge ?",
     choix: ["Oui, car l'entrée est largement plus élevée que la source (rapport supérieur à 10)", "Non, il faudrait une impédance d'entrée plus faible que la source", "Non, ce rapport provoque toujours une perte supérieure à 20 dB", "Le rapport n'a aucune importance"],
     correct: 0,
@@ -2272,7 +2259,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-140", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Impédance et perte de charge", niveau: "confirme",
+    id: "a-140", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Impédance et perte de charge",
     question: "Si l'impédance d'entrée chute fortement (par exemple avec plusieurs appareils en parallèle sur la même sortie), que risque-t-il de se produire ?",
     choix: ["Une perte de charge accrue, car l'impédance globale vue par la source diminue", "Le niveau de sortie augmente automatiquement", "La bande passante s'élargit", "Rien, les impédances en parallèle n'ont aucun effet cumulatif"],
     correct: 0,
@@ -2281,7 +2268,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-141", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Gain et EIN", niveau: "confirme",
+    id: "a-141", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Gain et EIN",
     question: "Quel est le rôle du gain d'un préampli ?",
     choix: ["Amplifier le signal faible du micro jusqu'à un niveau ligne exploitable", "Filtrer les fréquences indésirables", "Adapter l'impédance de sortie du micro uniquement", "Convertir le signal analogique en numérique"],
     correct: 0,
@@ -2290,7 +2277,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-142", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Gain et EIN", niveau: "confirme",
+    id: "a-142", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Gain et EIN",
     question: "Que signifie l'acronyme EIN pour un préampli ?",
     choix: ["Equivalent Input Noise, le bruit équivalent ramené à l'entrée", "Effective Input Normalization", "Entrée Isolée Numérique", "External Impedance Network"],
     correct: 0,
@@ -2299,7 +2286,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-143", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Gain et EIN", niveau: "confirme",
+    id: "a-143", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Gain et EIN",
     question: "Un préampli avec un EIN de -128 dBu est-il plus ou moins bruyant qu'un préampli avec un EIN de -120 dBu ?",
     choix: ["Moins bruyant (la valeur est plus négative)", "Plus bruyant", "Exactement aussi bruyant", "L'EIN ne concerne pas le bruit du préampli"],
     correct: 0,
@@ -2308,7 +2295,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-144", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Gain et EIN", niveau: "confirme",
+    id: "a-144", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Gain et EIN",
     question: "Un micro délivre -54 dBu et le préampli doit sortir un niveau ligne de 0 dBu. Quel gain, en dB, doit appliquer le préampli ?",
     choix: ["54 dB", "0 dB", "27 dB", "108 dB"],
     correct: 0,
@@ -2317,7 +2304,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-145", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Gain et EIN", niveau: "confirme",
+    id: "a-145", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Gain et EIN",
     question: "Un préampli applique un gain de 40 dB à un signal micro de -46 dBu. Quel est le niveau de sortie obtenu ?",
     choix: ["-6 dBu", "-86 dBu", "0 dBu", "40 dBu"],
     correct: 0,
@@ -2326,7 +2313,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-146", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Gain et EIN", niveau: "confirme",
+    id: "a-146", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Gain et EIN",
     question: "Pourquoi l'EIN devient-il particulièrement important lorsqu'on utilise beaucoup de gain (ex. micro très peu sensible) ?",
     choix: ["Parce que le bruit propre du préampli est lui aussi amplifié et devient plus audible à fort gain", "Parce que l'EIN diminue automatiquement avec le gain", "Parce que l'EIN n'a d'effet qu'à faible gain", "Parce que le gain supprime le bruit propre du préampli"],
     correct: 0,
@@ -2335,7 +2322,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-147", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Gain et EIN", niveau: "confirme",
+    id: "a-147", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Gain et EIN",
     question: "Deux préamplis ont un EIN de -125 dBu et -110 dBu. Lequel choisir en priorité pour un micro très peu sensible nécessitant beaucoup de gain ?",
     choix: ["Celui à -125 dBu, car il ajoutera moins de bruit propre", "Celui à -110 dBu", "Les deux sont équivalents dans tous les cas", "Le choix ne dépend que du connecteur utilisé"],
     correct: 0,
@@ -2344,7 +2331,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-148", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Gain et EIN", niveau: "confirme",
+    id: "a-148", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Gain et EIN",
     question: "Si on augmente le gain d'un préampli de 10 dB, le niveau de sortie du signal utile augmente-t-il de la même valeur ?",
     choix: ["Oui, le niveau de sortie augmente de 10 dB (tant qu'il n'y a pas saturation)", "Non, il augmente toujours de 20 dB", "Non, le niveau de sortie diminue", "Non, cela ne change que le bruit propre"],
     correct: 0,
@@ -2353,7 +2340,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-149", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Gain et EIN", niveau: "confirme",
+    id: "a-149", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Gain et EIN",
     question: "Un préampli reçoit un signal de -40 dBu et doit atteindre +4 dBu (niveau ligne pro) en sortie. Quel gain applique-t-il ?",
     choix: ["44 dB", "36 dB", "4 dB", "40 dB"],
     correct: 0,
@@ -2362,7 +2349,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-150", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Gain et EIN", niveau: "confirme",
+    id: "a-150", matiere: "technologie", chapitre: "Préamplis", sousChapitre: "Gain et EIN",
     question: "L'EIN d'un préampli est-il généralement mesuré pour un gain donné (ex. gain maximal) ?",
     choix: ["Oui, l'EIN est souvent spécifié pour une condition de gain précise (fréquemment le gain maximal)", "Non, l'EIN est une constante universelle indépendante du préampli", "Non, l'EIN ne dépend jamais du réglage de gain", "Non, l'EIN se mesure uniquement en sortie ligne"],
     correct: 0,
@@ -2371,7 +2358,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-151", matiere: "technologie", chapitre: "Effets", sousChapitre: "L'égaliseur (EQ)", niveau: "debutant",
+    id: "a-151", matiere: "technologie", chapitre: "Effets", sousChapitre: "L'égaliseur (EQ)",
     question: "Quel est le principe de fonctionnement d'un égaliseur ?",
     choix: ["Modifier l'amplitude du signal de façon sélective selon la fréquence", "Retarder le signal dans le temps", "Compresser la dynamique du signal", "Ajouter des harmoniques au signal"],
     correct: 0,
@@ -2380,7 +2367,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-152", matiere: "technologie", chapitre: "Effets", sousChapitre: "L'égaliseur (EQ)", niveau: "debutant",
+    id: "a-152", matiere: "technologie", chapitre: "Effets", sousChapitre: "L'égaliseur (EQ)",
     question: "Qu'est-ce qu'un filtre \"en cloche\" (bell) sur un égaliseur paramétrique ?",
     choix: ["Un filtre qui amplifie ou atténue une bande de fréquences autour d'une fréquence centrale réglable", "Un filtre qui coupe toutes les fréquences au-dessus d'un seuil", "Un filtre qui coupe toutes les fréquences en dessous d'un seuil", "Un filtre qui n'agit que sur la phase"],
     correct: 0,
@@ -2389,7 +2376,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-153", matiere: "technologie", chapitre: "Effets", sousChapitre: "L'égaliseur (EQ)", niveau: "debutant",
+    id: "a-153", matiere: "technologie", chapitre: "Effets", sousChapitre: "L'égaliseur (EQ)",
     question: "Que fait un filtre passe-haut sur un égaliseur ?",
     choix: ["Il atténue les fréquences basses en dessous d'une fréquence de coupure, en laissant passer les aigus", "Il atténue les fréquences hautes", "Il amplifie uniquement les basses", "Il n'affecte que la phase du signal"],
     correct: 0,
@@ -2398,7 +2385,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-154", matiere: "technologie", chapitre: "Effets", sousChapitre: "L'égaliseur (EQ)", niveau: "debutant",
+    id: "a-154", matiere: "technologie", chapitre: "Effets", sousChapitre: "L'égaliseur (EQ)",
     question: "Que fait un filtre passe-bas sur un égaliseur ?",
     choix: ["Il atténue les fréquences hautes au-dessus d'une fréquence de coupure, en laissant passer les graves", "Il atténue les fréquences basses", "Il amplifie uniquement les aigus", "Il supprime toute dynamique"],
     correct: 0,
@@ -2407,7 +2394,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-155", matiere: "technologie", chapitre: "Effets", sousChapitre: "L'égaliseur (EQ)", niveau: "debutant",
+    id: "a-155", matiere: "technologie", chapitre: "Effets", sousChapitre: "L'égaliseur (EQ)",
     question: "Qu'est-ce qui distingue un égaliseur \"paramétrique\" d'un égaliseur \"graphique\" ?",
     choix: ["Le paramétrique permet de régler librement fréquence, gain et largeur de bande (Q) sur chaque bande, le graphique propose des bandes fixes", "Le graphique permet un réglage plus précis de la phase", "Le paramétrique n'a qu'une seule bande fixe", "Ils fonctionnent de façon strictement identique"],
     correct: 0,
@@ -2416,7 +2403,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-156", matiere: "technologie", chapitre: "Effets", sousChapitre: "L'égaliseur (EQ)", niveau: "debutant",
+    id: "a-156", matiere: "technologie", chapitre: "Effets", sousChapitre: "L'égaliseur (EQ)",
     question: "Quel réglage permet de contrôler la largeur de la bande affectée par un filtre en cloche ?",
     choix: ["Le facteur de qualité Q", "Le gain uniquement", "La fréquence de coupure uniquement", "Le ratio de compression"],
     correct: 0,
@@ -2425,7 +2412,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-157", matiere: "technologie", chapitre: "Effets", sousChapitre: "L'égaliseur (EQ)", niveau: "debutant",
+    id: "a-157", matiere: "technologie", chapitre: "Effets", sousChapitre: "L'égaliseur (EQ)",
     question: "Pourquoi utilise-t-on souvent un filtre passe-haut sur un micro de voix en live ?",
     choix: ["Pour couper les basses fréquences parasites (bruit de manipulation, souffle, bruit de scène) sans dégrader la voix", "Pour augmenter la puissance des basses de la voix", "Pour ajouter de la réverbération", "Pour transformer le signal en numérique"],
     correct: 0,
@@ -2434,7 +2421,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-158", matiere: "technologie", chapitre: "Effets", sousChapitre: "L'égaliseur (EQ)", niveau: "debutant",
+    id: "a-158", matiere: "technologie", chapitre: "Effets", sousChapitre: "L'égaliseur (EQ)",
     question: "Un Q élevé sur un filtre en cloche produit-il une bande d'action large ou étroite ?",
     choix: ["Étroite", "Large", "Cela n'affecte pas la largeur de bande", "Un Q élevé supprime le filtre"],
     correct: 0,
@@ -2443,7 +2430,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-159", matiere: "technologie", chapitre: "Effets", sousChapitre: "L'égaliseur (EQ)", niveau: "debutant",
+    id: "a-159", matiere: "technologie", chapitre: "Effets", sousChapitre: "L'égaliseur (EQ)",
     question: "Quelle est la différence entre un \"shelf\" (plateau) et une cloche sur un égaliseur ?",
     choix: ["Le shelf agit de façon constante au-delà (ou en deçà) d'une fréquence donnée, la cloche agit sur une plage limitée autour d'une fréquence centrale", "Ce sont deux noms pour le même type de filtre", "Le shelf agit uniquement sur la phase", "La cloche ne peut jamais être réglée en gain"],
     correct: 0,
@@ -2452,7 +2439,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-160", matiere: "technologie", chapitre: "Effets", sousChapitre: "L'égaliseur (EQ)", niveau: "debutant",
+    id: "a-160", matiere: "technologie", chapitre: "Effets", sousChapitre: "L'égaliseur (EQ)",
     question: "Pourquoi dit-on qu'un égaliseur sert à \"corriger ou sculpter le timbre\" d'un signal ?",
     choix: ["Parce qu'il permet de compenser un défaut de réponse en fréquence ou de modifier volontairement la couleur sonore", "Parce qu'il change uniquement la durée du signal", "Parce qu'il agit uniquement sur le niveau global sans sélectivité fréquentielle", "Parce qu'il remplace le compresseur"],
     correct: 0,
@@ -2461,7 +2448,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-161", matiere: "technologie", chapitre: "Effets", sousChapitre: "Compresseur", niveau: "debutant",
+    id: "a-161", matiere: "technologie", chapitre: "Effets", sousChapitre: "Compresseur",
     question: "Quel est le rôle principal d'un compresseur ?",
     choix: ["Réduire automatiquement le niveau d'un signal lorsqu'il dépasse un seuil réglable", "Augmenter uniformément le niveau de tout le signal", "Filtrer les fréquences aiguës", "Ajouter un effet de modulation temporelle"],
     correct: 0,
@@ -2470,7 +2457,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-162", matiere: "technologie", chapitre: "Effets", sousChapitre: "Compresseur", niveau: "debutant",
+    id: "a-162", matiere: "technologie", chapitre: "Effets", sousChapitre: "Compresseur",
     question: "Que représente le \"seuil\" (threshold) d'un compresseur ?",
     choix: ["Le niveau à partir duquel la compression commence à agir", "Le niveau maximal absolu que le signal peut atteindre", "Le temps avant que la compression ne s'arrête", "Le facteur de réduction du gain"],
     correct: 0,
@@ -2479,7 +2466,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-163", matiere: "technologie", chapitre: "Effets", sousChapitre: "Compresseur", niveau: "debutant",
+    id: "a-163", matiere: "technologie", chapitre: "Effets", sousChapitre: "Compresseur",
     question: "Que représente le \"ratio\" d'un compresseur ?",
     choix: ["Le rapport entre la variation du niveau d'entrée et celle du niveau de sortie au-delà du seuil", "Le temps de réaction de l'effet", "Le niveau de sortie maximal", "La fréquence de coupure du compresseur"],
     correct: 0,
@@ -2488,7 +2475,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-164", matiere: "technologie", chapitre: "Effets", sousChapitre: "Compresseur", niveau: "debutant",
+    id: "a-164", matiere: "technologie", chapitre: "Effets", sousChapitre: "Compresseur",
     question: "Que représente le paramètre \"attaque\" d'un compresseur ?",
     choix: ["Le temps que met le compresseur à commencer à réduire le gain une fois le seuil dépassé", "Le temps que met le compresseur à relâcher la réduction de gain", "Le niveau à partir duquel il agit", "Le facteur de réduction final"],
     correct: 0,
@@ -2497,7 +2484,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-165", matiere: "technologie", chapitre: "Effets", sousChapitre: "Compresseur", niveau: "debutant",
+    id: "a-165", matiere: "technologie", chapitre: "Effets", sousChapitre: "Compresseur",
     question: "Que représente le paramètre \"relâche\" (release) d'un compresseur ?",
     choix: ["Le temps que met le compresseur à revenir à son état de repos après que le signal soit redescendu sous le seuil", "Le temps avant que la compression ne commence", "Le niveau maximal du signal de sortie", "Le ratio de compression"],
     correct: 0,
@@ -2506,7 +2493,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-166", matiere: "technologie", chapitre: "Effets", sousChapitre: "Compresseur", niveau: "debutant",
+    id: "a-166", matiere: "technologie", chapitre: "Effets", sousChapitre: "Compresseur",
     question: "Pourquoi utilise-t-on un compresseur sur une voix en live ?",
     choix: ["Pour limiter les écarts de niveau et garder une intelligibilité constante malgré les variations du chanteur", "Pour ajouter de la réverbération naturelle", "Pour transformer la voix en signal numérique", "Pour filtrer uniquement les basses fréquences"],
     correct: 0,
@@ -2515,7 +2502,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-167", matiere: "technologie", chapitre: "Effets", sousChapitre: "Compresseur", niveau: "debutant",
+    id: "a-167", matiere: "technologie", chapitre: "Effets", sousChapitre: "Compresseur",
     question: "Une attaque très rapide sur un compresseur a quel effet typique sur les transitoires (attaques d'un instrument) ?",
     choix: ["Elle réduit fortement les transitoires, pouvant rendre le son plus mat", "Elle laisse toujours passer les transitoires sans aucune réduction", "Elle n'a aucun effet sur les transitoires", "Elle augmente le niveau des transitoires"],
     correct: 0,
@@ -2524,7 +2511,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-168", matiere: "technologie", chapitre: "Effets", sousChapitre: "Compresseur", niveau: "debutant",
+    id: "a-168", matiere: "technologie", chapitre: "Effets", sousChapitre: "Compresseur",
     question: "Un ratio de 1:1 sur un compresseur signifie quoi ?",
     choix: ["Aucune compression n'est appliquée, le signal sort identique à l'entrée", "Une compression très forte, proche de la limitation", "Une compression de moitié systématique", "Le compresseur inverse la phase du signal"],
     correct: 0,
@@ -2533,7 +2520,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-169", matiere: "technologie", chapitre: "Effets", sousChapitre: "Compresseur", niveau: "debutant",
+    id: "a-169", matiere: "technologie", chapitre: "Effets", sousChapitre: "Compresseur",
     question: "Un ratio très élevé (par exemple 20:1 ou plus) rapproche le compresseur du fonctionnement de quel autre effet ?",
     choix: ["Un limiteur", "Un égaliseur", "Un délai", "Un chorus"],
     correct: 0,
@@ -2542,7 +2529,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-170", matiere: "technologie", chapitre: "Effets", sousChapitre: "Compresseur", niveau: "debutant",
+    id: "a-170", matiere: "technologie", chapitre: "Effets", sousChapitre: "Compresseur",
     question: "Pourquoi le réglage de la relâche est-il important pour éviter un effet de \"pompage\" indésirable ?",
     choix: ["Parce qu'une relâche trop rapide ou mal ajustée par rapport au rythme du signal peut créer des variations de niveau audibles et gênantes", "Parce que la relâche contrôle uniquement la fréquence de coupure", "Parce que la relâche n'a aucune influence sur le comportement audible du compresseur", "Parce que la relâche remplace le ratio"],
     correct: 0,
@@ -2551,7 +2538,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-171", matiere: "technologie", chapitre: "Effets", sousChapitre: "Filtres, ordre et phase", niveau: "confirme",
+    id: "a-171", matiere: "technologie", chapitre: "Effets", sousChapitre: "Filtres, ordre et phase",
     question: "Qu'est-ce que l'\"ordre\" d'un filtre ?",
     choix: ["Un paramètre qui fixe la pente de coupure du filtre, exprimée en dB par octave", "La fréquence de coupure exacte du filtre", "Le gain maximal appliqué par le filtre", "Le type de connecteur utilisé pour le filtre"],
     correct: 0,
@@ -2560,7 +2547,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-172", matiere: "technologie", chapitre: "Effets", sousChapitre: "Filtres, ordre et phase", niveau: "confirme",
+    id: "a-172", matiere: "technologie", chapitre: "Effets", sousChapitre: "Filtres, ordre et phase",
     question: "Quelle est la pente typique d'un filtre du premier ordre ?",
     choix: ["6 dB/octave", "12 dB/octave", "3 dB/octave", "24 dB/octave"],
     correct: 0,
@@ -2569,7 +2556,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-173", matiere: "technologie", chapitre: "Effets", sousChapitre: "Filtres, ordre et phase", niveau: "confirme",
+    id: "a-173", matiere: "technologie", chapitre: "Effets", sousChapitre: "Filtres, ordre et phase",
     question: "Quelle est la pente typique d'un filtre du deuxième ordre ?",
     choix: ["12 dB/octave", "6 dB/octave", "18 dB/octave", "24 dB/octave"],
     correct: 0,
@@ -2578,7 +2565,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-174", matiere: "technologie", chapitre: "Effets", sousChapitre: "Filtres, ordre et phase", niveau: "confirme",
+    id: "a-174", matiere: "technologie", chapitre: "Effets", sousChapitre: "Filtres, ordre et phase",
     question: "Quelle est la pente d'un filtre du quatrième ordre ?",
     choix: ["24 dB/octave", "12 dB/octave", "48 dB/octave", "6 dB/octave"],
     correct: 0,
@@ -2587,7 +2574,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-175", matiere: "technologie", chapitre: "Effets", sousChapitre: "Filtres, ordre et phase", niveau: "confirme",
+    id: "a-175", matiere: "technologie", chapitre: "Effets", sousChapitre: "Filtres, ordre et phase",
     question: "Un filtre du troisième ordre a quelle pente de coupure ?",
     choix: ["18 dB/octave", "12 dB/octave", "24 dB/octave", "9 dB/octave"],
     correct: 0,
@@ -2596,7 +2583,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-176", matiere: "technologie", chapitre: "Effets", sousChapitre: "Filtres, ordre et phase", niveau: "confirme",
+    id: "a-176", matiere: "technologie", chapitre: "Effets", sousChapitre: "Filtres, ordre et phase",
     question: "Pourquoi chaque ordre supplémentaire d'un filtre introduit-il un déphasage additionnel ?",
     choix: ["Parce qu'un filtre d'ordre plus élevé combine plusieurs cellules de filtrage, chacune ajoutant son propre déphasage dépendant de la fréquence", "Parce que l'ordre du filtre n'a aucun lien avec la phase", "Parce qu'un ordre plus élevé supprime systématiquement tout déphasage", "Parce que le déphasage ne dépend que du type de connecteur"],
     correct: 0,
@@ -2605,7 +2592,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-177", matiere: "technologie", chapitre: "Effets", sousChapitre: "Filtres, ordre et phase", niveau: "confirme",
+    id: "a-177", matiere: "technologie", chapitre: "Effets", sousChapitre: "Filtres, ordre et phase",
     question: "Entre un filtre du premier ordre et un filtre du quatrième ordre réglés à la même fréquence de coupure, lequel coupe plus brutalement les fréquences au-delà de la coupure ?",
     choix: ["Le filtre du quatrième ordre", "Le filtre du premier ordre", "Les deux coupent de façon rigoureusement identique", "Cela dépend uniquement du gain réglé"],
     correct: 0,
@@ -2614,7 +2601,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-178", matiere: "technologie", chapitre: "Effets", sousChapitre: "Filtres, ordre et phase", niveau: "confirme",
+    id: "a-178", matiere: "technologie", chapitre: "Effets", sousChapitre: "Filtres, ordre et phase",
     question: "Pourquoi un ordre de filtre élevé peut-il poser problème lors de la combinaison de plusieurs voies (ex. filtres de répartition dans un système multi-voies) ?",
     choix: ["Le déphasage important entre voies peut créer des interférences destructives dans la zone de recouvrement des fréquences", "Un ordre élevé supprime automatiquement tout risque d'interférence", "L'ordre du filtre n'a aucune incidence sur la sommation entre voies", "Un ordre élevé augmente uniquement le niveau sonore global"],
     correct: 0,
@@ -2623,7 +2610,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-179", matiere: "technologie", chapitre: "Effets", sousChapitre: "Filtres, ordre et phase", niveau: "confirme",
+    id: "a-179", matiere: "technologie", chapitre: "Effets", sousChapitre: "Filtres, ordre et phase",
     question: "On double l'ordre d'un filtre, en passant du deuxième au quatrième ordre. De combien de dB/octave la pente augmente-t-elle ?",
     choix: ["De 12 dB/octave (de 12 à 24 dB/octave)", "De 24 dB/octave", "De 6 dB/octave", "De 48 dB/octave"],
     correct: 0,
@@ -2632,7 +2619,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-180", matiere: "technologie", chapitre: "Effets", sousChapitre: "Filtres, ordre et phase", niveau: "confirme",
+    id: "a-180", matiere: "technologie", chapitre: "Effets", sousChapitre: "Filtres, ordre et phase",
     question: "Un filtre \"Linkwitz-Riley\" d'ordre 4 (LR4), souvent utilisé en répartition de voies, a quelle pente de coupure ?",
     choix: ["24 dB/octave", "12 dB/octave", "6 dB/octave", "48 dB/octave"],
     correct: 0,
@@ -2641,7 +2628,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-181", matiere: "technologie", chapitre: "Effets", sousChapitre: "Calculs sur la dynamique", niveau: "confirme",
+    id: "a-181", matiere: "technologie", chapitre: "Effets", sousChapitre: "Calculs sur la dynamique",
     question: "Comment calcule-t-on le niveau de sortie d'un compresseur pour un signal dépassant le seuil ?",
     choix: ["Sortie = Seuil + (Niveau d'entrée au-dessus du seuil) / Ratio", "Sortie = Niveau d'entrée × Ratio", "Sortie = Seuil × Ratio", "Sortie = Niveau d'entrée - Seuil uniquement"],
     correct: 0,
@@ -2650,7 +2637,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-182", matiere: "technologie", chapitre: "Effets", sousChapitre: "Calculs sur la dynamique", niveau: "confirme",
+    id: "a-182", matiere: "technologie", chapitre: "Effets", sousChapitre: "Calculs sur la dynamique",
     question: "Un signal entre à -10 dB avec un seuil à -20 dB et un ratio de 4:1. De combien de dB le signal dépasse-t-il le seuil en entrée ?",
     choix: ["10 dB", "20 dB", "4 dB", "2,5 dB"],
     correct: 0,
@@ -2659,7 +2646,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-183", matiere: "technologie", chapitre: "Effets", sousChapitre: "Calculs sur la dynamique", niveau: "confirme",
+    id: "a-183", matiere: "technologie", chapitre: "Effets", sousChapitre: "Calculs sur la dynamique",
     question: "Dans l'exemple précédent (entrée -10 dB, seuil -20 dB, ratio 4:1), quel est le dépassement en sortie après compression ?",
     choix: ["2,5 dB", "10 dB", "5 dB", "4 dB"],
     correct: 0,
@@ -2668,7 +2655,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-184", matiere: "technologie", chapitre: "Effets", sousChapitre: "Calculs sur la dynamique", niveau: "confirme",
+    id: "a-184", matiere: "technologie", chapitre: "Effets", sousChapitre: "Calculs sur la dynamique",
     question: "Dans ce même exemple, quelle est la réduction de gain (gain reduction) appliquée par le compresseur ?",
     choix: ["7,5 dB", "2,5 dB", "10 dB", "4 dB"],
     correct: 0,
@@ -2677,7 +2664,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-185", matiere: "technologie", chapitre: "Effets", sousChapitre: "Calculs sur la dynamique", niveau: "confirme",
+    id: "a-185", matiere: "technologie", chapitre: "Effets", sousChapitre: "Calculs sur la dynamique",
     question: "Dans ce même exemple, quel est le niveau de sortie final du signal ?",
     choix: ["-17,5 dB", "-10 dB", "-20 dB", "-12,5 dB"],
     correct: 0,
@@ -2686,7 +2673,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-186", matiere: "technologie", chapitre: "Effets", sousChapitre: "Calculs sur la dynamique", niveau: "confirme",
+    id: "a-186", matiere: "technologie", chapitre: "Effets", sousChapitre: "Calculs sur la dynamique",
     question: "Un signal entre à -6 dB avec un seuil à -18 dB et un ratio de 2:1. Quelle est la réduction de gain appliquée ?",
     choix: ["6 dB", "12 dB", "3 dB", "18 dB"],
     correct: 0,
@@ -2695,7 +2682,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-187", matiere: "technologie", chapitre: "Effets", sousChapitre: "Calculs sur la dynamique", niveau: "confirme",
+    id: "a-187", matiere: "technologie", chapitre: "Effets", sousChapitre: "Calculs sur la dynamique",
     question: "Dans l'exemple précédent (entrée -6 dB, seuil -18 dB, ratio 2:1), quel est le niveau de sortie final ?",
     choix: ["-12 dB", "-6 dB", "-18 dB", "-9 dB"],
     correct: 0,
@@ -2704,7 +2691,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-188", matiere: "technologie", chapitre: "Effets", sousChapitre: "Calculs sur la dynamique", niveau: "confirme",
+    id: "a-188", matiere: "technologie", chapitre: "Effets", sousChapitre: "Calculs sur la dynamique",
     question: "Avec un ratio de 10:1 (proche d'une limitation), un signal dépassant le seuil de 20 dB en entrée ne dépassera plus que de combien en sortie ?",
     choix: ["2 dB", "10 dB", "20 dB", "0,5 dB"],
     correct: 0,
@@ -2713,7 +2700,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-189", matiere: "technologie", chapitre: "Effets", sousChapitre: "Calculs sur la dynamique", niveau: "confirme",
+    id: "a-189", matiere: "technologie", chapitre: "Effets", sousChapitre: "Calculs sur la dynamique",
     question: "Pourquoi la réduction de gain augmente-t-elle avec le ratio pour un même dépassement de seuil ?",
     choix: ["Parce qu'un ratio plus élevé réduit plus fortement la part du signal qui dépasse le seuil", "Parce qu'un ratio plus élevé déplace le seuil automatiquement", "Parce que le ratio n'influence jamais la réduction de gain", "Parce qu'un ratio plus élevé diminue le temps d'attaque"],
     correct: 0,
@@ -2722,7 +2709,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-190", matiere: "technologie", chapitre: "Effets", sousChapitre: "Calculs sur la dynamique", niveau: "confirme",
+    id: "a-190", matiere: "technologie", chapitre: "Effets", sousChapitre: "Calculs sur la dynamique",
     question: "Avec un ratio de 1:1, quelle est la réduction de gain, quel que soit le dépassement du seuil ?",
     choix: ["0 dB (aucune compression)", "Toujours égale au dépassement du seuil", "Toujours égale à la moitié du dépassement", "Infinie"],
     correct: 0,
@@ -2731,7 +2718,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-191", matiere: "technologie", chapitre: "Effets", sousChapitre: "Reverb et délai", niveau: "confirme",
+    id: "a-191", matiere: "technologie", chapitre: "Effets", sousChapitre: "Reverb et délai",
     question: "Quelle est la différence fondamentale entre une réverbération et un délai ?",
     choix: ["La réverbération simule une multitude de réflexions rapprochées d'un espace acoustique, le délai répète le signal sous forme d'échos distincts et espacés", "Ce sont deux noms pour le même effet", "Le délai ne fonctionne qu'en numérique, la réverbération qu'en analogique", "La réverbération n'a aucun lien avec l'acoustique d'un espace"],
     correct: 0,
@@ -2740,7 +2727,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-192", matiere: "technologie", chapitre: "Effets", sousChapitre: "Reverb et délai", niveau: "confirme",
+    id: "a-192", matiere: "technologie", chapitre: "Effets", sousChapitre: "Reverb et délai",
     question: "Qu'est-ce que le \"temps de réverbération\" (RT60) ?",
     choix: ["Le temps nécessaire pour que le niveau sonore diminue de 60 dB après l'arrêt de la source", "Le temps avant que la première réflexion n'arrive", "Le temps de propagation du son dans l'air uniquement", "Le temps de charge d'un délai numérique"],
     correct: 0,
@@ -2749,7 +2736,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-193", matiere: "technologie", chapitre: "Effets", sousChapitre: "Reverb et délai", niveau: "confirme",
+    id: "a-193", matiere: "technologie", chapitre: "Effets", sousChapitre: "Reverb et délai",
     question: "Pour synchroniser un délai sur un tempo de 120 BPM, quel est le temps en ms d'une répétition à la noire (temps du battement) ?",
     choix: ["500 ms", "250 ms", "1000 ms", "120 ms"],
     correct: 0,
@@ -2758,7 +2745,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-194", matiere: "technologie", chapitre: "Effets", sousChapitre: "Reverb et délai", niveau: "confirme",
+    id: "a-194", matiere: "technologie", chapitre: "Effets", sousChapitre: "Reverb et délai",
     question: "Pour un tempo de 100 BPM, quel est le temps en ms d'une répétition en croche (demi-noire) ?",
     choix: ["300 ms", "600 ms", "150 ms", "500 ms"],
     correct: 0,
@@ -2767,7 +2754,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-195", matiere: "technologie", chapitre: "Effets", sousChapitre: "Reverb et délai", niveau: "confirme",
+    id: "a-195", matiere: "technologie", chapitre: "Effets", sousChapitre: "Reverb et délai",
     question: "Pour un tempo de 140 BPM, quel est approximativement le temps en ms d'une répétition à la noire ?",
     choix: ["Environ 429 ms", "Environ 140 ms", "Environ 350 ms", "Environ 600 ms"],
     correct: 0,
@@ -2776,7 +2763,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-196", matiere: "technologie", chapitre: "Effets", sousChapitre: "Reverb et délai", niveau: "confirme",
+    id: "a-196", matiere: "technologie", chapitre: "Effets", sousChapitre: "Reverb et délai",
     question: "Qu'appelle-t-on le \"feedback\" (ou régénération) sur un délai ?",
     choix: ["Le renvoi d'une partie du signal retardé vers l'entrée de l'effet, créant des répétitions successives", "Le temps entre deux répétitions", "Le volume du signal direct non traité", "Le filtre passe-bas appliqué aux premières réflexions"],
     correct: 0,
@@ -2785,7 +2772,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-197", matiere: "technologie", chapitre: "Effets", sousChapitre: "Reverb et délai", niveau: "confirme",
+    id: "a-197", matiere: "technologie", chapitre: "Effets", sousChapitre: "Reverb et délai",
     question: "Qu'appelle-t-on les \"early reflections\" (premières réflexions) dans une réverbération ?",
     choix: ["Les premières réflexions distinctes du son sur les surfaces proches, avant la densification en réverbération diffuse", "Les dernières répétitions d'un délai", "Le bruit propre de l'effet", "Le temps de latence du processeur numérique"],
     correct: 0,
@@ -2794,7 +2781,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-198", matiere: "technologie", chapitre: "Effets", sousChapitre: "Reverb et délai", niveau: "confirme",
+    id: "a-198", matiere: "technologie", chapitre: "Effets", sousChapitre: "Reverb et délai",
     question: "Pourquoi utilise-t-on souvent un filtre passe-bas sur la queue d'une réverbération ?",
     choix: ["Pour simuler l'absorption naturelle des hautes fréquences par l'air et les matériaux, rendant la réverbération plus réaliste", "Pour accélérer le temps de réverbération", "Pour supprimer totalement le signal direct", "Pour transformer la réverbération en délai"],
     correct: 0,
@@ -2803,7 +2790,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-199", matiere: "technologie", chapitre: "Effets", sousChapitre: "Reverb et délai", niveau: "confirme",
+    id: "a-199", matiere: "technologie", chapitre: "Effets", sousChapitre: "Reverb et délai",
     question: "Pourquoi utilise-t-on fréquemment réverbération et délai en complément l'un de l'autre ?",
     choix: ["Pour donner de la profondeur et de l'espace (réverbération) tout en créant des répétitions rythmiques distinctes (délai)", "Parce qu'ils produisent exactement le même résultat sonore", "Parce que l'un ne peut jamais fonctionner sans l'autre techniquement", "Parce que la réglementation l'impose en diffusion live"],
     correct: 0,
@@ -2812,7 +2799,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-200", matiere: "technologie", chapitre: "Effets", sousChapitre: "Reverb et délai", niveau: "confirme",
+    id: "a-200", matiere: "technologie", chapitre: "Effets", sousChapitre: "Reverb et délai",
     question: "À 90 BPM, quel est le temps en ms d'une répétition à la noire pointée (1,5 fois la noire) ?",
     choix: ["1000 ms", "667 ms", "500 ms", "750 ms"],
     correct: 0,
@@ -2821,7 +2808,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-201", matiere: "technologie", chapitre: "Effets", sousChapitre: "Chorus, flanger, phaser", niveau: "confirme",
+    id: "a-201", matiere: "technologie", chapitre: "Effets", sousChapitre: "Chorus, flanger, phaser",
     question: "Quel principe commun partagent chorus, flanger et phaser ?",
     choix: ["Ils mélangent au signal direct une version du signal modulée en retard ou en phase", "Ils ajoutent tous une réverbération longue", "Ils compressent tous la dynamique du signal", "Ils filtrent tous définitivement les basses fréquences"],
     correct: 0,
@@ -2830,7 +2817,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-202", matiere: "technologie", chapitre: "Effets", sousChapitre: "Chorus, flanger, phaser", niveau: "confirme",
+    id: "a-202", matiere: "technologie", chapitre: "Effets", sousChapitre: "Chorus, flanger, phaser",
     question: "Quel est l'ordre de grandeur typique du temps de retard utilisé dans un chorus ?",
     choix: ["Environ 5 à 30 ms", "Environ 0,1 à 1 ms", "Environ 100 à 500 ms", "Environ 1 à 5 secondes"],
     correct: 0,
@@ -2839,7 +2826,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-203", matiere: "technologie", chapitre: "Effets", sousChapitre: "Chorus, flanger, phaser", niveau: "confirme",
+    id: "a-203", matiere: "technologie", chapitre: "Effets", sousChapitre: "Chorus, flanger, phaser",
     question: "Quel est l'ordre de grandeur typique du temps de retard utilisé dans un flanger ?",
     choix: ["Environ 1 à 10 ms, souvent plus court que le chorus", "Environ 50 à 100 ms", "Environ 1 à 5 secondes", "Il n'y a jamais de retard dans un flanger"],
     correct: 0,
@@ -2848,7 +2835,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-204", matiere: "technologie", chapitre: "Effets", sousChapitre: "Chorus, flanger, phaser", niveau: "confirme",
+    id: "a-204", matiere: "technologie", chapitre: "Effets", sousChapitre: "Chorus, flanger, phaser",
     question: "Qu'est-ce qui distingue principalement le phaser du flanger et du chorus ?",
     choix: ["Le phaser utilise des filtres déphaseurs (all-pass) plutôt qu'une véritable ligne à retard", "Le phaser utilise toujours un temps de retard beaucoup plus long", "Le phaser est identique au chorus mais en stéréo", "Le phaser n'a aucun effet sur la phase du signal"],
     correct: 0,
@@ -2857,7 +2844,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-205", matiere: "technologie", chapitre: "Effets", sousChapitre: "Chorus, flanger, phaser", niveau: "confirme",
+    id: "a-205", matiere: "technologie", chapitre: "Effets", sousChapitre: "Chorus, flanger, phaser",
     question: "Pourquoi le chorus donne-t-il une impression de plusieurs sources jouant à l'unisson ?",
     choix: ["Parce qu'il simule de légères variations de hauteur et de timing, comme plusieurs instruments ou voix légèrement désaccordés", "Parce qu'il double exactement et sans variation le signal direct", "Parce qu'il ajoute uniquement de la réverbération", "Parce qu'il coupe les basses fréquences"],
     correct: 0,
@@ -2866,7 +2853,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-206", matiere: "technologie", chapitre: "Effets", sousChapitre: "Chorus, flanger, phaser", niveau: "confirme",
+    id: "a-206", matiere: "technologie", chapitre: "Effets", sousChapitre: "Chorus, flanger, phaser",
     question: "Le flanger crée un effet caractéristique en \"balayage métallique\" à cause de quel phénomène ?",
     choix: ["Les interférences entre le signal direct et le signal retardé très court créent un filtrage en peigne qui se déplace dans le temps", "Un simple filtre passe-bas fixe", "Une saturation harmonique forte", "Un délai très long sans modulation"],
     correct: 0,
@@ -2875,7 +2862,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-207", matiere: "technologie", chapitre: "Effets", sousChapitre: "Chorus, flanger, phaser", niveau: "confirme",
+    id: "a-207", matiere: "technologie", chapitre: "Effets", sousChapitre: "Chorus, flanger, phaser",
     question: "Qu'est-ce qu'un filtre \"all-pass\" utilisé dans un phaser ?",
     choix: ["Un filtre qui modifie la phase du signal selon la fréquence sans changer son amplitude", "Un filtre qui coupe toutes les fréquences hautes", "Un filtre qui amplifie uniquement les basses", "Un filtre qui bloque totalement le signal"],
     correct: 0,
@@ -2884,7 +2871,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-208", matiere: "technologie", chapitre: "Effets", sousChapitre: "Chorus, flanger, phaser", niveau: "confirme",
+    id: "a-208", matiere: "technologie", chapitre: "Effets", sousChapitre: "Chorus, flanger, phaser",
     question: "Pourquoi le chorus utilise-t-il souvent une légère modulation (LFO) du temps de retard plutôt qu'un retard fixe ?",
     choix: ["Pour créer une variation continue de hauteur qui renforce l'impression de plusieurs sources désaccordées", "Pour éviter tout traitement du signal", "Pour transformer l'effet en réverbération", "Pour supprimer le signal direct"],
     correct: 0,
@@ -2893,7 +2880,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-209", matiere: "technologie", chapitre: "Effets", sousChapitre: "Chorus, flanger, phaser", niveau: "confirme",
+    id: "a-209", matiere: "technologie", chapitre: "Effets", sousChapitre: "Chorus, flanger, phaser",
     question: "Entre chorus, flanger et phaser, lequel produit généralement l'effet de filtrage en peigne le plus marqué et métallique ?",
     choix: ["Le flanger", "Le chorus", "Le phaser", "Les trois produisent un effet identique"],
     correct: 0,
@@ -2902,7 +2889,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-210", matiere: "technologie", chapitre: "Effets", sousChapitre: "Chorus, flanger, phaser", niveau: "confirme",
+    id: "a-210", matiere: "technologie", chapitre: "Effets", sousChapitre: "Chorus, flanger, phaser",
     question: "Pourquoi dit-on que ces trois effets donnent \"leur couleur propre\" malgré un principe de base proche ?",
     choix: ["Parce que la nature du traitement (ligne à retard courte ou longue, filtres déphaseurs) et les temps utilisés diffèrent, modifiant le résultat sonore perçu", "Parce qu'ils utilisent en réalité des algorithmes totalement indépendants sans aucun point commun", "Parce que seul le nom commercial change réellement le son", "Parce qu'ils agissent uniquement sur le niveau du signal"],
     correct: 0,
@@ -2911,7 +2898,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-211", matiere: "technologie", chapitre: "Effets", sousChapitre: "Distorsion", niveau: "confirme",
+    id: "a-211", matiere: "technologie", chapitre: "Effets", sousChapitre: "Distorsion",
     question: "Quel est le principe de base de la distorsion ?",
     choix: ["Déformer la forme d'onde du signal, ce qui ajoute des harmoniques au son d'origine", "Retarder le signal dans le temps", "Filtrer sélectivement certaines fréquences sans ajouter d'harmoniques", "Réduire la résolution numérique du signal"],
     correct: 0,
@@ -2920,7 +2907,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-212", matiere: "technologie", chapitre: "Effets", sousChapitre: "Distorsion", niveau: "confirme",
+    id: "a-212", matiere: "technologie", chapitre: "Effets", sousChapitre: "Distorsion",
     question: "Qu'est-ce qu'une distorsion \"symétrique\" ?",
     choix: ["Une déformation identique de la forme d'onde sur les parties positive et négative du signal", "Une déformation qui n'affecte que les fréquences aiguës", "Une déformation qui n'affecte que la partie positive du signal", "Une déformation qui inverse la phase du signal"],
     correct: 0,
@@ -2929,7 +2916,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-213", matiere: "technologie", chapitre: "Effets", sousChapitre: "Distorsion", niveau: "confirme",
+    id: "a-213", matiere: "technologie", chapitre: "Effets", sousChapitre: "Distorsion",
     question: "Qu'est-ce qu'une distorsion \"asymétrique\" ?",
     choix: ["Une déformation différente entre la partie positive et la partie négative de la forme d'onde", "Une déformation strictement identique sur les deux alternances du signal", "Une déformation qui n'ajoute aucune harmonique", "Une distorsion qui ne concerne que le numérique"],
     correct: 0,
@@ -2938,7 +2925,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-214", matiere: "technologie", chapitre: "Effets", sousChapitre: "Distorsion", niveau: "confirme",
+    id: "a-214", matiere: "technologie", chapitre: "Effets", sousChapitre: "Distorsion",
     question: "Une distorsion symétrique produit principalement quel type d'harmoniques ?",
     choix: ["Des harmoniques impaires", "Des harmoniques paires uniquement", "Aucune harmonique", "Uniquement la fréquence fondamentale"],
     correct: 0,
@@ -2947,7 +2934,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-215", matiere: "technologie", chapitre: "Effets", sousChapitre: "Distorsion", niveau: "confirme",
+    id: "a-215", matiere: "technologie", chapitre: "Effets", sousChapitre: "Distorsion",
     question: "Une distorsion asymétrique produit en plus des harmoniques impaires, quel autre type d'harmoniques caractéristique ?",
     choix: ["Des harmoniques paires", "Aucune harmonique supplémentaire", "Uniquement des sous-harmoniques", "Des harmoniques impaires uniquement, en quantité doublée"],
     correct: 0,
@@ -2956,7 +2943,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-216", matiere: "technologie", chapitre: "Effets", sousChapitre: "Distorsion", niveau: "confirme",
+    id: "a-216", matiere: "technologie", chapitre: "Effets", sousChapitre: "Distorsion",
     question: "Qu'est-ce que le \"clipping\" (écrêtage) en distorsion ?",
     choix: ["Une forme de distorsion extrême où les crêtes du signal sont tronquées de façon abrupte au-delà d'une limite", "Une légère coloration harmonique très douce", "Une atténuation progressive sans déformation de la forme d'onde", "Un filtrage passe-bas du signal"],
     correct: 0,
@@ -2965,7 +2952,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-217", matiere: "technologie", chapitre: "Effets", sousChapitre: "Distorsion", niveau: "confirme",
+    id: "a-217", matiere: "technologie", chapitre: "Effets", sousChapitre: "Distorsion",
     question: "Quelle différence sonore perçoit-on généralement entre une saturation légère et un clipping franc ?",
     choix: ["La saturation légère ajoute une coloration harmonique douce, le clipping franc produit un son plus dur et agressif", "Aucune différence perceptible", "Le clipping est toujours plus doux que la saturation légère", "La saturation légère n'ajoute jamais d'harmoniques"],
     correct: 0,
@@ -2974,7 +2961,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-218", matiere: "technologie", chapitre: "Effets", sousChapitre: "Distorsion", niveau: "confirme",
+    id: "a-218", matiere: "technologie", chapitre: "Effets", sousChapitre: "Distorsion",
     question: "Pourquoi la distorsion à lampes (tubes) est-elle souvent décrite comme plus \"chaude\" que la distorsion à transistors (solid-state) ?",
     choix: ["Parce qu'elle a tendance à produire davantage d'harmoniques paires et une saturation plus progressive", "Parce qu'elle ne produit strictement aucune harmonique", "Parce qu'elle fonctionne uniquement en numérique", "Parce qu'elle n'affecte jamais la forme d'onde"],
     correct: 0,
@@ -2983,7 +2970,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-219", matiere: "technologie", chapitre: "Effets", sousChapitre: "Distorsion", niveau: "confirme",
+    id: "a-219", matiere: "technologie", chapitre: "Effets", sousChapitre: "Distorsion",
     question: "Le clipping numérique (dépassement de 0 dBFS) produit-il un son généralement jugé agréable ou désagréable par rapport au clipping analogique ?",
     choix: ["Généralement plus désagréable et dur, car l'écrêtage numérique est très abrupt", "Toujours plus agréable et musical", "Strictement identique au clipping analogique dans tous les cas", "Il n'existe pas de clipping numérique"],
     correct: 0,
@@ -2992,7 +2979,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-220", matiere: "technologie", chapitre: "Effets", sousChapitre: "Distorsion", niveau: "confirme",
+    id: "a-220", matiere: "technologie", chapitre: "Effets", sousChapitre: "Distorsion",
     question: "Pourquoi dit-on que la distorsion va \"de la saturation légère au clipping franc\" ?",
     choix: ["Parce qu'il existe un continuum d'intensité de déformation de la forme d'onde, de subtile à extrême", "Parce que ce sont deux effets totalement indépendants sans lien entre eux", "Parce que la saturation légère n'ajoute jamais d'harmoniques contrairement au clipping", "Parce que le clipping ne concerne que les basses fréquences"],
     correct: 0,
@@ -3001,7 +2988,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-221", matiere: "technologie", chapitre: "Effets", sousChapitre: "Bitcrusher", niveau: "confirme",
+    id: "a-221", matiere: "technologie", chapitre: "Effets", sousChapitre: "Bitcrusher",
     question: "Quel est le principe de fonctionnement d'un bitcrusher ?",
     choix: ["Réduire volontairement la résolution en bits ou la fréquence d'échantillonnage d'un signal numérique", "Ajouter de la réverbération numérique", "Filtrer les basses fréquences uniquement", "Compresser la dynamique sans affecter la résolution"],
     correct: 0,
@@ -3010,7 +2997,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-222", matiere: "technologie", chapitre: "Effets", sousChapitre: "Bitcrusher", niveau: "confirme",
+    id: "a-222", matiere: "technologie", chapitre: "Effets", sousChapitre: "Bitcrusher",
     question: "Quelle formule approximative donne la dynamique (plage dynamique) en dB d'un signal numérique selon sa résolution en bits ?",
     choix: ["Environ 6 dB par bit (plus un terme constant)", "Environ 1 dB par bit", "Environ 20 dB par bit", "La dynamique ne dépend jamais du nombre de bits"],
     correct: 0,
@@ -3019,7 +3006,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-223", matiere: "technologie", chapitre: "Effets", sousChapitre: "Bitcrusher", niveau: "confirme",
+    id: "a-223", matiere: "technologie", chapitre: "Effets", sousChapitre: "Bitcrusher",
     question: "Quelle est approximativement la dynamique maximale théorique d'un signal 16 bits ?",
     choix: ["Environ 96 à 98 dB", "Environ 48 dB", "Environ 144 dB", "Environ 16 dB"],
     correct: 0,
@@ -3028,7 +3015,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-224", matiere: "technologie", chapitre: "Effets", sousChapitre: "Bitcrusher", niveau: "confirme",
+    id: "a-224", matiere: "technologie", chapitre: "Effets", sousChapitre: "Bitcrusher",
     question: "En réduisant la résolution de 16 bits à 8 bits avec un bitcrusher, la dynamique diminue d'environ combien de dB ?",
     choix: ["Environ 48 dB (passant d'environ 96-98 dB à environ 48-50 dB)", "Environ 8 dB", "Environ 96 dB", "Environ 16 dB"],
     correct: 0,
@@ -3037,7 +3024,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-225", matiere: "technologie", chapitre: "Effets", sousChapitre: "Bitcrusher", niveau: "confirme",
+    id: "a-225", matiere: "technologie", chapitre: "Effets", sousChapitre: "Bitcrusher",
     question: "Que produit la réduction de la résolution en bits sur le signal, en plus de réduire la dynamique ?",
     choix: ["Un bruit de quantification plus important, perçu comme une distorsion granuleuse caractéristique", "Une augmentation de la bande passante disponible", "Une amélioration du rapport signal/bruit", "Une suppression totale du bruit de fond"],
     correct: 0,
@@ -3046,7 +3033,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-226", matiere: "technologie", chapitre: "Effets", sousChapitre: "Bitcrusher", niveau: "confirme",
+    id: "a-226", matiere: "technologie", chapitre: "Effets", sousChapitre: "Bitcrusher",
     question: "Que se passe-t-il si un bitcrusher réduit fortement la fréquence d'échantillonnage d'un signal ?",
     choix: ["Un phénomène d'aliasing (repliement spectral) apparaît, créant des fréquences parasites", "La résolution en bits augmente automatiquement", "Le signal devient totalement silencieux", "La dynamique du signal augmente"],
     correct: 0,
@@ -3055,7 +3042,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-227", matiere: "technologie", chapitre: "Effets", sousChapitre: "Bitcrusher", niveau: "confirme",
+    id: "a-227", matiere: "technologie", chapitre: "Effets", sousChapitre: "Bitcrusher",
     question: "Pourquoi dit-on que l'aliasing lié à la réduction de la fréquence d'échantillonnage est \"caractéristique\" du bitcrusher ?",
     choix: ["Parce qu'il produit des fréquences non harmoniques qui donnent cette sonorité numérique typique et reconnaissable", "Parce qu'il supprime toute trace de distorsion", "Parce qu'il n'a aucun effet audible", "Parce qu'il n'apparaît que sur les signaux déjà analogiques"],
     correct: 0,
@@ -3064,7 +3051,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-228", matiere: "technologie", chapitre: "Effets", sousChapitre: "Bitcrusher", niveau: "confirme",
+    id: "a-228", matiere: "technologie", chapitre: "Effets", sousChapitre: "Bitcrusher",
     question: "Quelle est la différence entre réduire les bits et réduire la fréquence d'échantillonnage sur un bitcrusher ?",
     choix: ["Réduire les bits augmente le bruit de quantification, réduire la fréquence d'échantillonnage provoque de l'aliasing (repliement de fréquences)", "Ce sont deux réglages qui produisent exactement le même effet sonore", "Réduire la fréquence d'échantillonnage augmente la dynamique", "Réduire les bits n'a aucun effet audible"],
     correct: 0,
@@ -3073,7 +3060,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-229", matiere: "technologie", chapitre: "Effets", sousChapitre: "Bitcrusher", niveau: "confirme",
+    id: "a-229", matiere: "technologie", chapitre: "Effets", sousChapitre: "Bitcrusher",
     question: "Pourquoi le bitcrusher est-il davantage un effet \"numérique\" alors que la distorsion classique peut être analogique ou numérique ?",
     choix: ["Parce qu'il agit directement sur la représentation numérique du signal (bits et échantillonnage), un procédé qui n'existe pas en analogique", "Parce qu'il fonctionne uniquement avec des micros à condensateur", "Parce qu'il n'existe aucune version numérique de la distorsion classique", "Parce que le bitcrusher n'affecte jamais le signal numériquement"],
     correct: 0,
@@ -3082,7 +3069,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "a-230", matiere: "technologie", chapitre: "Effets", sousChapitre: "Bitcrusher", niveau: "confirme",
+    id: "a-230", matiere: "technologie", chapitre: "Effets", sousChapitre: "Bitcrusher",
     question: "Réduire un signal de 16 bits à 4 bits avec un bitcrusher produit un effet globalement plus ou moins marqué que de le réduire à 12 bits ?",
     choix: ["Plus marqué, car la dynamique perdue et le bruit de quantification sont bien plus importants à 4 bits", "Moins marqué", "Strictement identique dans les deux cas", "Cela dépend uniquement de la fréquence d'échantillonnage, jamais des bits"],
     correct: 0,
@@ -3091,7 +3078,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-1", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Fonctionnement et types de table", niveau: "debutant",
+    id: "b-1", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Fonctionnement et types de table",
     question: "Quelle est la fonction principale d'une table de mixage ?",
     choix: ["Regrouper les entrées en tranches, leur appliquer gain, égalisation et traitements, puis les mélanger vers un ou plusieurs bus de sortie", "Amplifier directement le signal pour alimenter les haut-parleurs", "Convertir uniquement le signal analogique en numérique", "Stocker en mémoire les morceaux joués pendant le concert"],
     correct: 0,
@@ -3100,7 +3087,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-2", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Fonctionnement et types de table", niveau: "debutant",
+    id: "b-2", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Fonctionnement et types de table",
     question: "Dans une table de mixage, à quoi correspond une « tranche » ?",
     choix: ["L'ensemble des réglages (gain, EQ, aux, pan, fader) appliqués à une seule entrée", "Le bus principal qui reçoit toutes les entrées", "Un câble reliant la console à l'ampli", "Un effet de réverbération intégré à la console"],
     correct: 0,
@@ -3109,7 +3096,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-3", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Fonctionnement et types de table", niveau: "debutant",
+    id: "b-3", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Fonctionnement et types de table",
     question: "Quelle est la différence essentielle entre une table de mixage analogique et une table numérique ?",
     choix: ["La numérique traite le signal sous forme de données binaires via des convertisseurs AD/DA, l'analogique traite le signal en tension continue", "La numérique n'a pas de faders physiques", "L'analogique ne peut pas avoir de bus auxiliaires", "La numérique ne peut gérer qu'une seule entrée à la fois"],
     correct: 0,
@@ -3118,7 +3105,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-4", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Fonctionnement et types de table", niveau: "debutant",
+    id: "b-4", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Fonctionnement et types de table",
     question: "Qu'appelle-t-on un « bus » dans une table de mixage ?",
     choix: ["Une sortie commune qui regroupe le mélange de plusieurs signaux d'entrée", "Un câble d'alimentation secteur de la console", "Un type de microphone utilisé pour le report", "Un format de fichier audio compressé"],
     correct: 0,
@@ -3127,7 +3114,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-5", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Fonctionnement et types de table", niveau: "debutant",
+    id: "b-5", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Fonctionnement et types de table",
     question: "Dans le flux de traitement d'une tranche typique, dans quel ordre le signal passe-t-il généralement ?",
     choix: ["Gain d'entrée, puis égalisation, puis départs aux, puis fader vers le bus", "Fader, puis gain, puis égalisation", "Bus de sortie, puis gain, puis EQ", "Égalisation, puis bus, puis gain d'entrée"],
     correct: 0,
@@ -3136,7 +3123,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-6", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Fonctionnement et types de table", niveau: "debutant",
+    id: "b-6", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Fonctionnement et types de table",
     question: "Quel est l'avantage principal d'une console numérique par rapport à une console analogique pour le live ?",
     choix: ["Elle permet de rappeler instantanément des scènes de réglages mémorisées", "Elle ne nécessite aucune alimentation électrique", "Elle élimine totalement le bruit de fond des micros", "Elle ne peut traiter que deux entrées simultanément"],
     correct: 0,
@@ -3145,7 +3132,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-7", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Fonctionnement et types de table", niveau: "debutant",
+    id: "b-7", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Fonctionnement et types de table",
     question: "Qu'est-ce qu'une console « numérique à surface de contrôle » (control surface) ?",
     choix: ["Une interface physique de faders et boutons qui pilote un traitement du signal effectué numériquement, souvent dans un rack séparé", "Une console sans aucun bouton physique, pilotée uniquement à la souris", "Une console purement analogique sans processeur", "Un simple splitter de signal micro"],
     correct: 0,
@@ -3154,7 +3141,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-8", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Fonctionnement et types de table", niveau: "debutant",
+    id: "b-8", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Fonctionnement et types de table",
     question: "Quel bus sert typiquement à envoyer le mélange final vers la sonorisation principale (façade) ?",
     choix: ["Le bus master (ou bus principal, LR/stéréo)", "Le bus aux 1", "Le bus VCA", "Le bus de monitoring casque uniquement"],
     correct: 0,
@@ -3163,7 +3150,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-9", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Fonctionnement et types de table", niveau: "debutant",
+    id: "b-9", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Fonctionnement et types de table",
     question: "Pourquoi une table de mixage comporte-t-elle plusieurs bus de sortie en plus du bus principal ?",
     choix: ["Pour créer des mélanges différents destinés par exemple aux retours de scène, aux effets ou à l'enregistrement", "Pour augmenter artificiellement le nombre d'entrées disponibles", "Parce que chaque micro a besoin de son propre bus dédié", "Pour remplacer les égaliseurs de chaque tranche"],
     correct: 0,
@@ -3172,7 +3159,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-10", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Fonctionnement et types de table", niveau: "debutant",
+    id: "b-10", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Fonctionnement et types de table",
     question: "Quel type de table de mixage choisirait-on pour un petit groupe sans besoin de rappel de réglages ni de traitements avancés ?",
     choix: ["Une table analogique simple", "Une table numérique avec matrice complexe", "Un processeur de haut-parleurs seul", "Une interface audio sans faders"],
     correct: 0,
@@ -3181,7 +3168,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-11", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Tranche", niveau: "confirme",
+    id: "b-11", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Tranche",
     question: "Que règle le potentiomètre de gain (trim) en tête de tranche ?",
     choix: ["Le niveau d'entrée du signal brut avant tout traitement, pour l'adapter à la plage de la console", "Le volume final envoyé au bus master", "La fréquence de coupure du filtre passe-haut", "Le panoramique gauche/droite du signal"],
     correct: 0,
@@ -3190,7 +3177,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-12", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Tranche", niveau: "confirme",
+    id: "b-12", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Tranche",
     question: "Quel est le rôle du filtre passe-haut (HPF) souvent présent en tête de tranche ?",
     choix: ["Atténuer les basses fréquences indésirables comme les bruits de manipulation ou le souffle grave", "Augmenter le gain des aigus", "Couper totalement le signal au-dessus de 1 kHz", "Remplacer l'égaliseur paramétrique"],
     correct: 0,
@@ -3199,7 +3186,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-13", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Tranche", niveau: "confirme",
+    id: "b-13", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Tranche",
     question: "Que permet le réglage de panoramique (pan) d'une tranche ?",
     choix: ["Positionner le signal entre les canaux gauche et droit du bus stéréo", "Régler le niveau d'un départ auxiliaire", "Choisir la fréquence centrale de l'égaliseur", "Activer ou couper le micro (mute)"],
     correct: 0,
@@ -3208,7 +3195,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-14", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Tranche", niveau: "confirme",
+    id: "b-14", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Tranche",
     question: "Qu'est-ce qu'un départ auxiliaire (aux) « pré-fader » ?",
     choix: ["Un départ dont le niveau est indépendant de la position du fader de la tranche", "Un départ qui suit exactement le niveau du fader", "Un départ réservé uniquement aux effets numériques", "Un départ qui coupe automatiquement le signal direct"],
     correct: 0,
@@ -3217,7 +3204,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-15", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Tranche", niveau: "confirme",
+    id: "b-15", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Tranche",
     question: "Un départ aux « post-fader » est principalement utilisé pour quel usage ?",
     choix: ["Les effets (réverbération, délai) car leur niveau doit suivre celui du fader dans le mix", "Les retours de scène des musiciens", "Le réglage du gain d'entrée", "Le filtre passe-haut"],
     correct: 0,
@@ -3226,7 +3213,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-16", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Tranche", niveau: "confirme",
+    id: "b-16", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Tranche",
     question: "Sur une tranche de console typique, le fader offre une plage de réglage courante allant approximativement de -∞ à combien de dB ?",
     choix: ["+10 dB", "+40 dB", "0 dB (pas de gain positif possible)", "+100 dB"],
     correct: 0,
@@ -3235,7 +3222,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-17", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Tranche", niveau: "confirme",
+    id: "b-17", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Tranche",
     question: "Que signifie la position « unité » (0 dB) d'un fader de tranche ?",
     choix: ["Le signal traité par la tranche passe au bus sans amplification ni atténuation supplémentaire", "Le signal est totalement coupé", "Le signal est doublé en amplitude", "Le fader n'a aucun effet à cette position"],
     correct: 0,
@@ -3244,7 +3231,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-18", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Tranche", niveau: "confirme",
+    id: "b-18", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Tranche",
     question: "Quel bouton permet de couper temporairement le signal d'une tranche sans toucher au fader ?",
     choix: ["Le mute (coupure)", "Le solo", "Le trim", "Le pan"],
     correct: 0,
@@ -3253,7 +3240,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-19", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Tranche", niveau: "confirme",
+    id: "b-19", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Tranche",
     question: "Quel bouton permet d'écouter une seule tranche isolément pendant un réglage, sans affecter le mix envoyé au public ?",
     choix: ["Le solo (écoute PFL/AFL)", "Le mute", "L'insert", "Le phase reverse"],
     correct: 0,
@@ -3262,7 +3249,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-20", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Tranche", niveau: "confirme",
+    id: "b-20", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Tranche",
     question: "À quoi sert un point d'insert sur une tranche ?",
     choix: ["Intercaler un processeur externe (compresseur, gate...) dans le chemin du signal de cette tranche", "Créer un nouveau bus auxiliaire", "Dupliquer le signal vers une autre console", "Régler le gain d'entrée micro"],
     correct: 0,
@@ -3271,7 +3258,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-21", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Bus, VCA, AUX, matrice", niveau: "confirme",
+    id: "b-21", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Bus, VCA, AUX, matrice",
     question: "Quelle est la fonction d'un groupe VCA sur une console ?",
     choix: ["Contrôler à distance les niveaux de plusieurs tranches sans mélanger leurs signaux audio", "Mélanger physiquement plusieurs signaux audio en un seul bus", "Convertir le signal analogique en numérique", "Ajouter de la réverbération au mix"],
     correct: 0,
@@ -3280,7 +3267,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-22", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Bus, VCA, AUX, matrice", niveau: "confirme",
+    id: "b-22", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Bus, VCA, AUX, matrice",
     question: "Quelle est la différence essentielle entre un bus de sous-groupe (sub-group) et un groupe VCA ?",
     choix: ["Le sous-groupe fait réellement transiter l'audio des tranches assignées, alors que le VCA ne contrôle que leurs niveaux", "Le VCA fait transiter l'audio alors que le sous-groupe ne contrôle que les niveaux", "Il n'y a aucune différence fonctionnelle", "Le sous-groupe ne peut contenir qu'une seule tranche"],
     correct: 0,
@@ -3289,7 +3276,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-23", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Bus, VCA, AUX, matrice", niveau: "confirme",
+    id: "b-23", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Bus, VCA, AUX, matrice",
     question: "À quoi servent typiquement les bus auxiliaires (AUX) ?",
     choix: ["À créer des départs pour les effets ou pour les retours de scène (monitors)", "À alimenter électriquement les micros", "À convertir le signal numérique en analogique", "À stocker les réglages de la console"],
     correct: 0,
@@ -3298,7 +3285,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-24", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Bus, VCA, AUX, matrice", niveau: "confirme",
+    id: "b-24", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Bus, VCA, AUX, matrice",
     question: "Qu'est-ce qu'une matrice sur une console de mixage ?",
     choix: ["Un étage de routage qui permet d'envoyer librement n'importe quel bus ou sortie vers n'importe quelle sortie physique", "Un type d'égaliseur multibande", "Un bus réservé exclusivement aux retours casque", "Un composant qui amplifie uniquement les basses"],
     correct: 0,
@@ -3307,7 +3294,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-25", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Bus, VCA, AUX, matrice", niveau: "confirme",
+    id: "b-25", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Bus, VCA, AUX, matrice",
     question: "Dans quel cas utiliserait-on une sortie matrice plutôt qu'un bus aux classique ?",
     choix: ["Pour créer un mélange personnalisé de plusieurs bus déjà existants (ex. mix façade + un effet) vers une zone de diffusion annexe (hall, bar)", "Pour alimenter uniquement un micro", "Pour remplacer le fader de la tranche", "Pour couper automatiquement le signal en cas de larsen"],
     correct: 0,
@@ -3316,7 +3303,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-26", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Bus, VCA, AUX, matrice", niveau: "confirme",
+    id: "b-26", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Bus, VCA, AUX, matrice",
     question: "Un fader VCA réglé à -6 dB appliqué à un groupe de tranches dont les faders individuels sont déjà réglés : quel est l'effet sur le niveau relatif entre ces tranches ?",
     choix: ["Toutes les tranches du groupe baissent de 6 dB tout en conservant leur équilibre relatif entre elles", "Seule la tranche la plus forte baisse de 6 dB", "L'équilibre relatif entre les tranches est annulé", "Le VCA augmente le niveau de 6 dB"],
     correct: 0,
@@ -3325,7 +3312,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-27", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Bus, VCA, AUX, matrice", niveau: "confirme",
+    id: "b-27", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Bus, VCA, AUX, matrice",
     question: "Combien de bus auxiliaires une console numérique de type moyenne gamme propose-t-elle couramment, en ordre de grandeur ?",
     choix: ["Une douzaine (8 à 16) d'aux", "Un seul aux", "Plus de 500 aux", "Aucun aux, uniquement des matrices"],
     correct: 0,
@@ -3334,7 +3321,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-28", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Bus, VCA, AUX, matrice", niveau: "confirme",
+    id: "b-28", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Bus, VCA, AUX, matrice",
     question: "Pourquoi regroupe-t-on souvent toutes les tranches de batterie dans un même sous-groupe ?",
     choix: ["Pour pouvoir ajuster le niveau global de la batterie d'un seul geste tout en gardant l'équilibre interne entre les fûts", "Pour appliquer un filtre passe-haut unique impossible autrement", "Parce que la console n'accepte qu'un micro par sous-groupe", "Pour supprimer le besoin d'égaliseur sur chaque tranche"],
     correct: 0,
@@ -3343,7 +3330,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-29", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Bus, VCA, AUX, matrice", niveau: "confirme",
+    id: "b-29", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Bus, VCA, AUX, matrice",
     question: "Qu'est-ce qui distingue un aux « mono » d'un aux « stéréo » ?",
     choix: ["L'aux stéréo conserve les informations de panoramique envoyées vers lui, contrairement à l'aux mono qui sommes tout au centre", "L'aux mono ne peut recevoir qu'une seule tranche", "L'aux stéréo ne peut pas alimenter un effet", "Il n'existe pas d'aux stéréo sur les consoles numériques"],
     correct: 0,
@@ -3352,7 +3339,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-30", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Bus, VCA, AUX, matrice", niveau: "confirme",
+    id: "b-30", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Bus, VCA, AUX, matrice",
     question: "Sur une console, qu'est-ce qu'un « DCA » (terme utilisé par certains fabricants comme équivalent du VCA numérique) ?",
     choix: ["Un groupe de contrôle numérique de niveaux assignable à plusieurs tranches, équivalent numérique du VCA analogique", "Un type de microphone numérique", "Un format de fichier audio", "Un câble de liaison numérique AES/EBU"],
     correct: 0,
@@ -3361,7 +3348,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-31", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Carte son", niveau: "confirme",
+    id: "b-31", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Carte son",
     question: "Quelle est la fonction principale d'une carte son (interface audio) ?",
     choix: ["Convertir les signaux analogiques en numérique et inversement pour faire l'interface entre les sources/console et l'ordinateur", "Amplifier directement les haut-parleurs de diffusion", "Stocker en permanence tous les enregistrements", "Remplacer la table de mixage pour le live"],
     correct: 0,
@@ -3370,7 +3357,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-32", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Carte son", niveau: "confirme",
+    id: "b-32", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Carte son",
     question: "Quelle caractéristique détermine principalement la qualité théorique des convertisseurs d'une carte son ?",
     choix: ["La résolution (nombre de bits) et la fréquence d'échantillonnage supportées", "La couleur du boîtier", "Le nombre de faders physiques", "Le poids de l'appareil"],
     correct: 0,
@@ -3379,7 +3366,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-33", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Carte son", niveau: "confirme",
+    id: "b-33", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Carte son",
     question: "Qu'est-ce que la latence d'une carte son ?",
     choix: ["Le délai entre l'entrée du signal analogique et sa restitution après traitement numérique", "Le temps de démarrage de l'ordinateur", "La durée maximale d'enregistrement possible", "Le temps de charge de la batterie interne"],
     correct: 0,
@@ -3388,7 +3375,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-34", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Carte son", niveau: "confirme",
+    id: "b-34", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Carte son",
     question: "Une carte son annoncée avec une latence de 5 ms aller-retour (round-trip) à une taille de buffer donnée : qu'est-ce que cela signifie concrètement ?",
     choix: ["Il s'écoule environ 5 ms entre l'arrivée du signal à l'entrée et sa ressortie après traitement numérique", "La carte met 5 secondes à démarrer", "Le signal est retardé de 5 ms uniquement sur les basses fréquences", "La carte ne peut traiter que 5 pistes simultanément"],
     correct: 0,
@@ -3397,7 +3384,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-35", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Carte son", niveau: "confirme",
+    id: "b-35", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Carte son",
     question: "Quel type de connexion est couramment utilisé pour relier une carte son multicanal à un ordinateur avec un débit élevé et une faible latence ?",
     choix: ["Thunderbolt ou USB", "VGA", "HDMI uniquement audio stéréo", "Jack 3,5 mm unique obligatoire"],
     correct: 0,
@@ -3406,7 +3393,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-36", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Carte son", niveau: "confirme",
+    id: "b-36", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Carte son",
     question: "Qu'est-ce qu'un préamplificateur micro intégré à une carte son ?",
     choix: ["Un étage qui amplifie le faible signal d'un microphone jusqu'à un niveau ligne exploitable par les convertisseurs", "Un filtre qui supprime uniquement les graves", "Un haut-parleur de contrôle intégré", "Un logiciel de montage audio"],
     correct: 0,
@@ -3415,7 +3402,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-37", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Carte son", niveau: "confirme",
+    id: "b-37", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Carte son",
     question: "Pourquoi une carte son multicanal professionnelle propose-t-elle souvent des entrées au format ADAT ou Dante en plus des entrées analogiques ?",
     choix: ["Pour augmenter le nombre d'entrées/sorties disponibles en transmettant plusieurs canaux audio numériques sur une seule liaison", "Pour remplacer entièrement le besoin d'alimentation électrique", "Parce que l'ADAT convertit directement le MIDI en audio", "Pour diminuer volontairement la résolution du signal"],
     correct: 0,
@@ -3424,7 +3411,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-38", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Carte son", niveau: "confirme",
+    id: "b-38", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Carte son",
     question: "Dans une chaîne micro → préampli → carte son → ordinateur, à quel niveau se situe la conversion analogique-numérique ?",
     choix: ["Dans la carte son, après le préamplificateur", "Dans le micro directement", "Dans le logiciel d'enregistrement une fois le fichier ouvert", "Elle n'a jamais lieu, le signal reste analogique jusqu'au haut-parleur"],
     correct: 0,
@@ -3433,7 +3420,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-39", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Carte son", niveau: "confirme",
+    id: "b-39", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Carte son",
     question: "Qu'est-ce que le « direct monitoring » (monitoring direct) proposé par certaines cartes son ?",
     choix: ["Écouter le signal d'entrée analogique en quasi temps réel, avant son passage par le logiciel, pour éviter la latence perçue", "Enregistrer directement sur un disque dur externe", "Appliquer automatiquement un effet de réverbération", "Convertir le signal en MP3 pendant l'enregistrement"],
     correct: 0,
@@ -3442,7 +3429,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-40", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Carte son", niveau: "confirme",
+    id: "b-40", matiere: "technologie", chapitre: "Table de mixage", sousChapitre: "Carte son",
     question: "Pour enregistrer simultanément 16 pistes séparées avec une seule carte son, quelle caractéristique est indispensable ?",
     choix: ["La carte doit disposer d'au moins 16 entrées (physiques ou via une liaison numérique multicanal) et les piloter simultanément", "La carte doit obligatoirement avoir 16 sorties casque", "Il suffit d'une carte stéréo classique à 2 entrées", "Il faut utiliser 16 ordinateurs différents"],
     correct: 0,
@@ -3451,7 +3438,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-41", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Fichiers audio (conteneurs)", niveau: "debutant",
+    id: "b-41", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Fichiers audio (conteneurs)",
     question: "Qu'est-ce qu'un conteneur audio tel que le WAV ou l'AIFF ?",
     choix: ["Un format qui définit la façon dont les données audio et leurs métadonnées sont organisées dans un fichier", "Un algorithme de compression avec perte uniquement", "Un type de microphone numérique", "Un protocole de transmission sans fil"],
     correct: 0,
@@ -3460,7 +3447,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-42", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Fichiers audio (conteneurs)", niveau: "debutant",
+    id: "b-42", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Fichiers audio (conteneurs)",
     question: "Le format WAV est-il, par nature, compressé ou non compressé ?",
     choix: ["Non compressé (PCM), même s'il peut parfois contenir d'autres codages", "Toujours compressé avec perte", "Toujours compressé sans perte", "Il ne contient jamais de données audio, seulement des métadonnées"],
     correct: 0,
@@ -3469,7 +3456,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-43", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Fichiers audio (conteneurs)", niveau: "debutant",
+    id: "b-43", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Fichiers audio (conteneurs)",
     question: "Quelle différence fondamentale existe-t-il entre le conteneur et le codage (codec) d'un fichier audio ?",
     choix: ["Le conteneur organise les données et métadonnées dans le fichier, le codec définit la méthode de codage des données audio elles-mêmes", "Ce sont deux termes strictement synonymes", "Le codec concerne uniquement la vidéo, jamais l'audio", "Le conteneur détermine la fréquence d'échantillonnage, le codec non"],
     correct: 0,
@@ -3478,7 +3465,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-44", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Fichiers audio (conteneurs)", niveau: "debutant",
+    id: "b-44", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Fichiers audio (conteneurs)",
     question: "Le FLAC est un format de compression de quel type ?",
     choix: ["Compression sans perte (lossless)", "Compression avec perte comme le MP3", "Aucune compression, identique au WAV", "Compression réservée à la vidéo"],
     correct: 0,
@@ -3487,7 +3474,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-45", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Fichiers audio (conteneurs)", niveau: "debutant",
+    id: "b-45", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Fichiers audio (conteneurs)",
     question: "Le MP3 est un format de compression de quel type ?",
     choix: ["Compression avec perte (lossy)", "Compression sans perte comme le FLAC", "Format non compressé comme le WAV", "Un conteneur sans codec associé"],
     correct: 0,
@@ -3496,7 +3483,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-46", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Fichiers audio (conteneurs)", niveau: "debutant",
+    id: "b-46", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Fichiers audio (conteneurs)",
     question: "Qu'est-ce que des métadonnées dans un fichier audio (ex. tags ID3) ?",
     choix: ["Des informations complémentaires comme le titre, l'artiste ou la date, distinctes des données audio elles-mêmes", "Les échantillons audio bruts", "Le bruit de quantification du signal", "La fréquence d'échantillonnage uniquement"],
     correct: 0,
@@ -3505,7 +3492,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-47", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Fichiers audio (conteneurs)", niveau: "debutant",
+    id: "b-47", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Fichiers audio (conteneurs)",
     question: "Pourquoi un fichier WAV est-il généralement beaucoup plus volumineux qu'un MP3 de même durée ?",
     choix: ["Parce qu'il n'est pas compressé alors que le MP3 réduit la quantité de données par compression avec perte", "Parce qu'il contient obligatoirement plus de pistes", "Parce que le WAV stocke la vidéo en plus de l'audio", "Parce que le MP3 a une fréquence d'échantillonnage plus élevée"],
     correct: 0,
@@ -3514,7 +3501,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-48", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Fichiers audio (conteneurs)", niveau: "debutant",
+    id: "b-48", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Fichiers audio (conteneurs)",
     question: "Quel conteneur est historiquement associé aux ordinateurs Apple/Macintosh pour l'audio non compressé ?",
     choix: ["AIFF", "WAV", "MP3", "OGG"],
     correct: 0,
@@ -3523,7 +3510,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-49", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Fichiers audio (conteneurs)", niveau: "debutant",
+    id: "b-49", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Fichiers audio (conteneurs)",
     question: "Dans quel contexte privilégie-t-on un fichier WAV ou AIFF plutôt qu'un MP3 ?",
     choix: ["Pour l'enregistrement, le mixage et le mastering, où l'on veut conserver la qualité maximale sans perte", "Pour l'écoute en streaming avec une bande passante limitée", "Pour réduire au maximum l'espace de stockage", "Pour l'envoi de maquettes par messagerie uniquement"],
     correct: 0,
@@ -3532,7 +3519,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-50", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Fichiers audio (conteneurs)", niveau: "debutant",
+    id: "b-50", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Fichiers audio (conteneurs)",
     question: "Un fichier audio peut-il changer de codage sans changer de conteneur ?",
     choix: ["Oui, certains conteneurs (comme WAV) peuvent dans une certaine mesure accueillir différents codages de données", "Non, un conteneur est toujours lié à un seul codec possible", "Non, changer de codage implique toujours de changer d'extension de fichier", "Oui, mais uniquement pour les fichiers vidéo"],
     correct: 0,
@@ -3541,7 +3528,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-51", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Échantillonnage et quantification", niveau: "confirme",
+    id: "b-51", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Échantillonnage et quantification",
     question: "Que numérise l'échantillonnage d'un signal audio ?",
     choix: ["Le temps, via la fréquence d'échantillonnage", "L'amplitude, via la résolution en bits", "La phase uniquement", "Le timbre harmonique du son"],
     correct: 0,
@@ -3550,7 +3537,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-52", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Échantillonnage et quantification", niveau: "confirme",
+    id: "b-52", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Échantillonnage et quantification",
     question: "Que numérise la quantification d'un signal audio ?",
     choix: ["L'amplitude, via la résolution en bits", "Le temps, via la fréquence d'échantillonnage", "La fréquence fondamentale du signal", "La localisation stéréo du signal"],
     correct: 0,
@@ -3559,7 +3546,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-53", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Échantillonnage et quantification", niveau: "confirme",
+    id: "b-53", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Échantillonnage et quantification",
     question: "Selon le théorème de Nyquist-Shannon, quelle doit être la fréquence d'échantillonnage minimale pour restituer fidèlement un signal dont la fréquence maximale est de 20 kHz ?",
     choix: ["Plus de 40 kHz", "20 kHz exactement", "10 kHz", "Moins de 20 kHz"],
     correct: 0,
@@ -3568,7 +3555,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-54", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Échantillonnage et quantification", niveau: "confirme",
+    id: "b-54", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Échantillonnage et quantification",
     question: "Pourquoi la fréquence d'échantillonnage standard du CD audio est-elle fixée à 44,1 kHz ?",
     choix: ["Pour permettre, selon Nyquist, de restituer des fréquences jusqu'à un peu plus de 20 kHz, limite de l'audition humaine", "Parce que c'est la fréquence la plus basse techniquement possible", "Parce qu'elle correspond exactement à la fréquence du secteur électrique", "Parce qu'elle est imposée par le format MP3"],
     correct: 0,
@@ -3577,7 +3564,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-55", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Échantillonnage et quantification", niveau: "confirme",
+    id: "b-55", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Échantillonnage et quantification",
     question: "Avec une fréquence d'échantillonnage de 48 kHz, quelle est la fréquence maximale théoriquement représentable sans repliement (fréquence de Nyquist) ?",
     choix: ["24 kHz", "48 kHz", "96 kHz", "12 kHz"],
     correct: 0,
@@ -3586,7 +3573,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-56", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Échantillonnage et quantification", niveau: "confirme",
+    id: "b-56", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Échantillonnage et quantification",
     question: "Qu'est-ce que le repliement de spectre (aliasing) en numérisation audio ?",
     choix: ["Une distorsion qui apparaît quand des fréquences supérieures à la fréquence de Nyquist ne sont pas filtrées avant échantillonnage", "Une perte de volume progressive avec le temps", "Un effet de réverbération ajouté involontairement", "Une baisse de la résolution en bits pendant l'enregistrement"],
     correct: 0,
@@ -3595,7 +3582,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-57", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Échantillonnage et quantification", niveau: "confirme",
+    id: "b-57", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Échantillonnage et quantification",
     question: "À quoi sert un filtre anti-repliement placé avant un convertisseur AD ?",
     choix: ["Éliminer les fréquences supérieures à la moitié de la fréquence d'échantillonnage pour éviter l'aliasing", "Amplifier le signal avant conversion", "Ajouter du dither au signal", "Convertir le signal numérique en analogique"],
     correct: 0,
@@ -3604,7 +3591,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-58", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Échantillonnage et quantification", niveau: "confirme",
+    id: "b-58", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Échantillonnage et quantification",
     question: "Quelle est la plage dynamique théorique approximative offerte par une résolution de 16 bits (environ 6 dB par bit) ?",
     choix: ["Environ 96 dB", "Environ 16 dB", "Environ 24 dB", "Environ 300 dB"],
     correct: 0,
@@ -3613,7 +3600,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-59", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Échantillonnage et quantification", niveau: "confirme",
+    id: "b-59", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Échantillonnage et quantification",
     question: "Quelle est la plage dynamique théorique approximative offerte par une résolution de 24 bits ?",
     choix: ["Environ 144 dB", "Environ 24 dB", "Environ 48 dB", "Environ 96 dB"],
     correct: 0,
@@ -3622,7 +3609,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-60", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Échantillonnage et quantification", niveau: "confirme",
+    id: "b-60", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Échantillonnage et quantification",
     question: "Pourquoi le home studio ou la post-production préfèrent-ils souvent enregistrer en 24 bits plutôt qu'en 16 bits ?",
     choix: ["Pour disposer d'une marge dynamique et d'un bruit de quantification plus faible, laissant de la place pour les erreurs de gain avant le mastering final", "Parce que le 24 bits occupe moins d'espace disque que le 16 bits", "Parce que le 16 bits ne peut pas être lu par les ordinateurs", "Parce que le 24 bits change la fréquence d'échantillonnage automatiquement"],
     correct: 0,
@@ -3631,7 +3618,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-61", matiere: "technologie", chapitre: "Numérique", sousChapitre: "La conversion AD", niveau: "confirme",
+    id: "b-61", matiere: "technologie", chapitre: "Numérique", sousChapitre: "La conversion AD",
     question: "Quelles sont les deux opérations réalisées par un convertisseur analogique-numérique (CAN/ADC) ?",
     choix: ["L'échantillonnage du temps et la quantification de l'amplitude", "L'amplification et le filtrage passe-bande uniquement", "La compression et le décodage", "Le panoramique et l'égalisation"],
     correct: 0,
@@ -3640,7 +3627,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-62", matiere: "technologie", chapitre: "Numérique", sousChapitre: "La conversion AD", niveau: "confirme",
+    id: "b-62", matiere: "technologie", chapitre: "Numérique", sousChapitre: "La conversion AD",
     question: "Dans l'ordre du traitement, que se passe-t-il juste avant l'échantillonnage dans une chaîne de conversion AD ?",
     choix: ["Un filtrage anti-repliement (passe-bas) du signal analogique", "Le dithering numérique", "La compression MP3", "La conversion numérique-analogique inverse"],
     correct: 0,
@@ -3649,7 +3636,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-63", matiere: "technologie", chapitre: "Numérique", sousChapitre: "La conversion AD", niveau: "confirme",
+    id: "b-63", matiere: "technologie", chapitre: "Numérique", sousChapitre: "La conversion AD",
     question: "Qu'est-ce que l'échantillonneur-bloqueur (sample and hold) dans un CAN ?",
     choix: ["Un circuit qui capture et maintient constante la valeur du signal analogique pendant le court instant de sa quantification", "Un filtre qui supprime les basses fréquences", "Un amplificateur de puissance", "Un câble de liaison numérique"],
     correct: 0,
@@ -3658,7 +3645,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-64", matiere: "technologie", chapitre: "Numérique", sousChapitre: "La conversion AD", niveau: "confirme",
+    id: "b-64", matiere: "technologie", chapitre: "Numérique", sousChapitre: "La conversion AD",
     question: "Pourquoi un CAN a-t-il besoin d'une horloge (clock) de référence précise ?",
     choix: ["Pour déterminer avec exactitude les instants d'échantillonnage et limiter la gigue (jitter)", "Pour alimenter électriquement le microphone", "Pour choisir le format de fichier de sortie", "Pour régler le gain d'entrée du préampli"],
     correct: 0,
@@ -3667,7 +3654,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-65", matiere: "technologie", chapitre: "Numérique", sousChapitre: "La conversion AD", niveau: "confirme",
+    id: "b-65", matiere: "technologie", chapitre: "Numérique", sousChapitre: "La conversion AD",
     question: "Qu'est-ce que le jitter dans une conversion AD ?",
     choix: ["Une variation indésirable du moment exact où les échantillons sont prélevés par rapport à l'horloge idéale", "Une baisse du nombre de bits de résolution", "Un bruit de ventilateur dans le convertisseur", "La différence de niveau entre canal gauche et droit"],
     correct: 0,
@@ -3676,7 +3663,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-66", matiere: "technologie", chapitre: "Numérique", sousChapitre: "La conversion AD", niveau: "confirme",
+    id: "b-66", matiere: "technologie", chapitre: "Numérique", sousChapitre: "La conversion AD",
     question: "Si un convertisseur AD échantillonne un signal à 96 kHz au lieu de 48 kHz, quel est l'effet principal sur la fréquence de Nyquist ?",
     choix: ["Elle double, passant de 24 kHz à 48 kHz", "Elle est divisée par deux", "Elle reste identique", "Elle devient infinie"],
     correct: 0,
@@ -3685,7 +3672,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-67", matiere: "technologie", chapitre: "Numérique", sousChapitre: "La conversion AD", niveau: "confirme",
+    id: "b-67", matiere: "technologie", chapitre: "Numérique", sousChapitre: "La conversion AD",
     question: "Pourquoi applique-t-on parfois du dither au signal après quantification dans un CAN ?",
     choix: ["Pour masquer la distorsion du bruit de quantification par un bruit aléatoire de très faible niveau", "Pour augmenter artificiellement la résolution de 8 bits supplémentaires", "Pour remplacer le filtre anti-repliement", "Pour synchroniser plusieurs convertisseurs entre eux"],
     correct: 0,
@@ -3694,7 +3681,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-68", matiere: "technologie", chapitre: "Numérique", sousChapitre: "La conversion AD", niveau: "confirme",
+    id: "b-68", matiere: "technologie", chapitre: "Numérique", sousChapitre: "La conversion AD",
     question: "Qu'arrive-t-il si le niveau d'un signal dépasse la pleine échelle (0 dBFS) à l'entrée d'un convertisseur AD ?",
     choix: ["Le signal est écrêté (clipping numérique), ce qui crée une distorsion audible", "Le convertisseur augmente automatiquement sa résolution", "Le signal est automatiquement compressé sans perte audible", "Rien ne se passe, le signal est simplement ignoré"],
     correct: 0,
@@ -3703,7 +3690,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-69", matiere: "technologie", chapitre: "Numérique", sousChapitre: "La conversion AD", niveau: "confirme",
+    id: "b-69", matiere: "technologie", chapitre: "Numérique", sousChapitre: "La conversion AD",
     question: "Quelle grandeur un CAN flash (voir chapitre technologies de CAN) n'utilise-t-il volontairement pas, contrairement au sigma-delta, pour accélérer la conversion ?",
     choix: ["Le sur-échantillonnage", "L'horloge de référence", "Le filtre anti-repliement", "L'alimentation électrique"],
     correct: 0,
@@ -3712,7 +3699,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-70", matiere: "technologie", chapitre: "Numérique", sousChapitre: "La conversion AD", niveau: "confirme",
+    id: "b-70", matiere: "technologie", chapitre: "Numérique", sousChapitre: "La conversion AD",
     question: "Dans une console numérique, à quel moment de la chaîne se situe la conversion AD pour un signal micro analogique ?",
     choix: ["Juste après le préamplificateur micro, avant tout traitement numérique (EQ, dynamique...)", "Juste avant le haut-parleur de diffusion", "Après l'enregistrement sur support numérique uniquement", "Elle n'a jamais lieu si la console est analogique en sortie"],
     correct: 0,
@@ -3721,7 +3708,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-71", matiere: "technologie", chapitre: "Numérique", sousChapitre: "La conversion DA", niveau: "confirme",
+    id: "b-71", matiere: "technologie", chapitre: "Numérique", sousChapitre: "La conversion DA",
     question: "Quelle est la fonction d'un convertisseur numérique-analogique (CNA/DAC) ?",
     choix: ["Reconstruire un signal analogique continu à partir d'une suite de valeurs numériques", "Numériser un signal analogique en échantillons discrets", "Compresser un fichier audio pour réduire sa taille", "Amplifier directement un signal ligne vers un haut-parleur"],
     correct: 0,
@@ -3730,7 +3717,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-72", matiere: "technologie", chapitre: "Numérique", sousChapitre: "La conversion DA", niveau: "confirme",
+    id: "b-72", matiere: "technologie", chapitre: "Numérique", sousChapitre: "La conversion DA",
     question: "Pourquoi un filtre de lissage (filtre de reconstruction) est-il nécessaire en sortie d'un CNA ?",
     choix: ["Pour supprimer les composantes haute fréquence indésirables créées par la nature discrète des échantillons et obtenir une courbe analogique lisse", "Pour augmenter la résolution en bits du signal", "Pour ajouter du dither au signal analogique", "Pour convertir le signal en un autre format de fichier"],
     correct: 0,
@@ -3739,7 +3726,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-73", matiere: "technologie", chapitre: "Numérique", sousChapitre: "La conversion DA", niveau: "confirme",
+    id: "b-73", matiere: "technologie", chapitre: "Numérique", sousChapitre: "La conversion DA",
     question: "Dans quel ordre se déroule la reconstruction du signal par un CNA suivi de son filtre ?",
     choix: ["Conversion des valeurs numériques en une suite de paliers analogiques, puis lissage par le filtre de reconstruction", "Filtrage, puis seulement conversion numérique-analogique", "Compression MP3, puis conversion", "Amplification de puissance, puis conversion numérique-analogique"],
     correct: 0,
@@ -3748,7 +3735,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-74", matiere: "technologie", chapitre: "Numérique", sousChapitre: "La conversion DA", niveau: "confirme",
+    id: "b-74", matiere: "technologie", chapitre: "Numérique", sousChapitre: "La conversion DA",
     question: "Qu'est-ce qu'un signal en « escalier » en sortie brute d'un CNA avant filtrage ?",
     choix: ["Un signal analogique composé de paliers correspondant à chaque valeur numérique successive, avant lissage", "Un signal totalement sinusoïdal sans aucune imperfection", "Un signal encore codé en binaire", "Un signal compressé selon la norme MP3"],
     correct: 0,
@@ -3757,7 +3744,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-75", matiere: "technologie", chapitre: "Numérique", sousChapitre: "La conversion DA", niveau: "confirme",
+    id: "b-75", matiere: "technologie", chapitre: "Numérique", sousChapitre: "La conversion DA",
     question: "Où se situe typiquement un convertisseur CNA dans la chaîne de lecture d'un fichier audio sur ordinateur ?",
     choix: ["Entre la sortie numérique de la carte son et la sortie ligne analogique envoyée vers l'ampli ou les enceintes", "Entre le micro et le préamplificateur", "Dans le haut-parleur lui-même, après l'amplificateur", "Dans le disque dur de stockage du fichier"],
     correct: 0,
@@ -3766,7 +3753,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-76", matiere: "technologie", chapitre: "Numérique", sousChapitre: "La conversion DA", niveau: "confirme",
+    id: "b-76", matiere: "technologie", chapitre: "Numérique", sousChapitre: "La conversion DA",
     question: "Pourquoi la qualité du filtre de reconstruction d'un CNA influence-t-elle la qualité sonore perçue ?",
     choix: ["Un filtrage insuffisant laisse passer des artefacts haute fréquence audibles ou modifie la réponse en phase du signal", "Le filtre détermine uniquement le volume maximal possible", "Le filtre change la fréquence d'échantillonnage du fichier source", "Le filtre n'a aucune influence, seule la résolution en bits compte"],
     correct: 0,
@@ -3775,7 +3762,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-77", matiere: "technologie", chapitre: "Numérique", sousChapitre: "La conversion DA", niveau: "confirme",
+    id: "b-77", matiere: "technologie", chapitre: "Numérique", sousChapitre: "La conversion DA",
     question: "Un casque ou une enceinte active intègrent-ils généralement leur propre convertisseur DA lorsqu'ils reçoivent un signal numérique (ex. USB, Bluetooth) ?",
     choix: ["Oui, car ils doivent reconvertir le flux numérique reçu en signal analogique pour piloter le transducteur", "Non, le transducteur fonctionne directement en numérique sans conversion", "Non, la conversion se fait uniquement dans le smartphone émetteur", "Oui, mais uniquement pour les basses fréquences"],
     correct: 0,
@@ -3784,7 +3771,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-78", matiere: "technologie", chapitre: "Numérique", sousChapitre: "La conversion DA", niveau: "confirme",
+    id: "b-78", matiere: "technologie", chapitre: "Numérique", sousChapitre: "La conversion DA",
     question: "Quel est le lien entre la fréquence d'échantillonnage du signal source et la conception du filtre de reconstruction du CNA ?",
     choix: ["Le filtre doit couper au-delà de la fréquence de Nyquist correspondant à cette fréquence d'échantillonnage", "Ils sont totalement indépendants l'un de l'autre", "Le filtre détermine la fréquence d'échantillonnage et non l'inverse", "Le filtre ne dépend que de la résolution en bits"],
     correct: 0,
@@ -3793,7 +3780,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-79", matiere: "technologie", chapitre: "Numérique", sousChapitre: "La conversion DA", niveau: "confirme",
+    id: "b-79", matiere: "technologie", chapitre: "Numérique", sousChapitre: "La conversion DA",
     question: "Pourquoi certains convertisseurs DA modernes utilisent-ils un sur-échantillonnage (oversampling) avant la reconstruction analogique ?",
     choix: ["Pour repousser les artefacts de repliement à des fréquences plus hautes, facilitant un filtrage de reconstruction plus simple et plus doux", "Pour réduire la résolution en bits du signal", "Pour supprimer complètement le besoin de filtre analogique", "Pour transformer le signal en MP3 avant diffusion"],
     correct: 0,
@@ -3802,7 +3789,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-80", matiere: "technologie", chapitre: "Numérique", sousChapitre: "La conversion DA", niveau: "confirme",
+    id: "b-80", matiere: "technologie", chapitre: "Numérique", sousChapitre: "La conversion DA",
     question: "Dans une liaison numérique AES/EBU entre une console et un système de diffusion, à quel endroit le signal est-il finalement reconverti en analogique ?",
     choix: ["Dans un convertisseur DA situé en fin de chaîne, par exemple dans le processeur d'enceinte ou l'enceinte elle-même", "Dès la sortie de la console, avant même le câble AES/EBU", "Il reste numérique jusqu'au tympan de l'auditeur", "Dans le microphone utilisé pour l'enregistrement"],
     correct: 0,
@@ -3811,7 +3798,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-81", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Technologies de CAN", niveau: "confirme",
+    id: "b-81", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Technologies de CAN",
     question: "Quel est le principe d'un convertisseur AD de type « approximations successives » ?",
     choix: ["Comparer successivement le signal à des valeurs de référence en ajustant un registre bit par bit jusqu'à converger vers la valeur numérique la plus proche", "Comparer le signal simultanément à toutes les valeurs possibles en un seul cycle", "Sur-échantillonner massivement puis filtrer numériquement", "Convertir uniquement par paliers analogiques sans comparateur"],
     correct: 0,
@@ -3820,7 +3807,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-82", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Technologies de CAN", niveau: "confirme",
+    id: "b-82", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Technologies de CAN",
     question: "Quel est le principal avantage d'un convertisseur AD de type « flash » ?",
     choix: ["Une vitesse de conversion très élevée, car la comparaison se fait en un seul cycle avec un grand nombre de comparateurs en parallèle", "Une résolution en bits toujours supérieure aux autres architectures", "Une consommation électrique nulle", "L'absence totale de besoin de filtre anti-repliement"],
     correct: 0,
@@ -3829,7 +3816,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-83", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Technologies de CAN", niveau: "confirme",
+    id: "b-83", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Technologies de CAN",
     question: "Pourquoi un convertisseur AD flash devient-il difficile à fabriquer pour de hautes résolutions (ex. 20 bits) ?",
     choix: ["Parce qu'il nécessite un nombre de comparateurs qui double à chaque bit supplémentaire, ce qui devient rapidement très coûteux", "Parce qu'il ne peut fonctionner qu'à des fréquences d'échantillonnage très basses", "Parce qu'il n'existe aucun composant électronique adapté", "Parce qu'il doit obligatoirement intégrer un filtre MP3"],
     correct: 0,
@@ -3838,7 +3825,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-84", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Technologies de CAN", niveau: "confirme",
+    id: "b-84", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Technologies de CAN",
     question: "Quel est le principe de base d'un convertisseur AD sigma-delta ?",
     choix: ["Sur-échantillonner fortement le signal avec une faible résolution puis utiliser un filtrage numérique et une décimation pour obtenir une haute résolution à la fréquence finale", "Comparer le signal à toutes les valeurs possibles simultanément", "Convertir directement sans aucune horloge de référence", "Utiliser uniquement des résistances pondérées en parallèle"],
     correct: 0,
@@ -3847,7 +3834,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-85", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Technologies de CAN", niveau: "confirme",
+    id: "b-85", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Technologies de CAN",
     question: "Pour quelle raison la technologie sigma-delta est-elle très répandue dans les convertisseurs audio grand public et professionnels actuels ?",
     choix: ["Elle permet d'atteindre de hautes résolutions avec un bon rapport signal/bruit à un coût de fabrication maîtrisé", "Elle est la seule technologie compatible avec le format MP3", "Elle ne nécessite aucun filtre anti-repliement", "Elle fonctionne uniquement en dessous de 1 kHz"],
     correct: 0,
@@ -3856,7 +3843,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-86", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Technologies de CAN", niveau: "confirme",
+    id: "b-86", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Technologies de CAN",
     question: "Quel compromis technique distingue globalement les architectures de CAN entre elles (flash, approximations successives, sigma-delta) ?",
     choix: ["Un compromis entre vitesse de conversion, résolution atteignable et complexité/coût de fabrication", "Un compromis entre couleur du boîtier et poids de l'appareil", "Un compromis entre format de fichier et taille d'écran", "Aucun compromis, toutes les architectures sont strictement équivalentes"],
     correct: 0,
@@ -3865,7 +3852,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-87", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Technologies de CAN", niveau: "confirme",
+    id: "b-87", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Technologies de CAN",
     question: "Un convertisseur AD à approximations successives à 16 bits effectue, en principe, combien de comparaisons pour déterminer la valeur numérique d'un échantillon ?",
     choix: ["16 comparaisons (une par bit)", "65536 comparaisons", "1 seule comparaison", "256 comparaisons"],
     correct: 0,
@@ -3874,7 +3861,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-88", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Technologies de CAN", niveau: "confirme",
+    id: "b-88", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Technologies de CAN",
     question: "Pourquoi un CAN sigma-delta nécessite-t-il une étape de décimation numérique après la conversion ?",
     choix: ["Pour ramener le flux sur-échantillonné à faible résolution à la fréquence d'échantillonnage finale avec une résolution élevée", "Pour augmenter la fréquence d'échantillonnage finale au-delà du sur-échantillonnage", "Pour appliquer un effet de réverbération numérique", "Pour transformer le signal en analogique avant la fin de la conversion"],
     correct: 0,
@@ -3883,7 +3870,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-89", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Technologies de CAN", niveau: "confirme",
+    id: "b-89", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Technologies de CAN",
     question: "Dans quel type d'application la rapidité d'un convertisseur flash est-elle particulièrement recherchée, au détriment éventuel de la résolution ?",
     choix: ["Les applications nécessitant des fréquences d'échantillonnage très élevées, comme certains instruments de mesure ou la vidéo numérique haute fréquence", "Le mastering audio haute résolution exigeant un bruit de quantification minimal", "Le stockage longue durée de fichiers audio compressés", "L'alimentation électrique des microphones"],
     correct: 0,
@@ -3892,7 +3879,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-90", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Technologies de CAN", niveau: "confirme",
+    id: "b-90", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Technologies de CAN",
     question: "Quel est un inconvénient relatif des architectures à approximations successives par rapport au sigma-delta pour l'audio moderne ?",
     choix: ["Une résolution et un rapport signal/bruit généralement plus limités pour un coût équivalent", "Elles sont toujours plus lentes que les convertisseurs flash", "Elles ne peuvent convertir que des signaux vidéo", "Elles nécessitent obligatoirement un codage MP3 intégré"],
     correct: 0,
@@ -3901,7 +3888,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-91", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Technologies de CNA", niveau: "confirme",
+    id: "b-91", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Technologies de CNA",
     question: "Quel est le principe d'un convertisseur DA à résistances pondérées ?",
     choix: ["Sommer des courants ou tensions proportionnels à la valeur de chaque bit grâce à un réseau de résistances dont les valeurs sont pondérées en puissances de deux", "Sur-échantillonner le signal numérique avant toute conversion", "Comparer le signal à une rampe de tension croissante", "Utiliser uniquement une modulation de largeur d'impulsion sans résistance"],
     correct: 0,
@@ -3910,7 +3897,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-92", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Technologies de CNA", niveau: "confirme",
+    id: "b-92", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Technologies de CNA",
     question: "Quel est un inconvénient pratique des convertisseurs DA à résistances pondérées à haute résolution ?",
     choix: ["La précision requise sur les valeurs des résistances devient très difficile à garantir, surtout pour les bits de poids fort", "Ils ne peuvent théoriquement pas dépasser 2 bits de résolution", "Ils nécessitent obligatoirement une liaison Bluetooth", "Ils ne fonctionnent qu'en sortie numérique, jamais analogique"],
     correct: 0,
@@ -3919,7 +3906,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-93", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Technologies de CNA", niveau: "confirme",
+    id: "b-93", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Technologies de CNA",
     question: "Quel est le principe de base d'un convertisseur DA sigma-delta ?",
     choix: ["Générer un flux numérique sur-échantillonné à 1 bit (ou peu de bits) dont la densité d'impulsions représente le signal, puis le lisser par un filtre analogique", "Sommer directement des résistances pondérées sans sur-échantillonnage", "Comparer le signal à une tension de référence unique sans filtrage", "Convertir uniquement par paliers sans aucun filtrage"],
     correct: 0,
@@ -3928,7 +3915,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-94", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Technologies de CNA", niveau: "confirme",
+    id: "b-94", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Technologies de CNA",
     question: "Qu'est-ce qu'un convertisseur DA de type PWM (modulation de largeur d'impulsion) ?",
     choix: ["Un convertisseur qui encode l'amplitude du signal dans la largeur variable d'impulsions à fréquence fixe, lissées ensuite par un filtre", "Un convertisseur qui fonctionne uniquement par résistances pondérées", "Un format de fichier audio compressé", "Un type de microphone à condensateur"],
     correct: 0,
@@ -3937,7 +3924,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-95", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Technologies de CNA", niveau: "confirme",
+    id: "b-95", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Technologies de CNA",
     question: "Pourquoi le PWM est-il souvent utilisé dans les amplificateurs de classe D combinant conversion et amplification de puissance ?",
     choix: ["Parce qu'il permet de piloter efficacement les transistors de puissance en commutation tout en représentant fidèlement le signal après filtrage", "Parce qu'il élimine totalement le besoin d'alimentation électrique", "Parce qu'il ne peut fonctionner qu'à très faible puissance", "Parce qu'il remplace entièrement le haut-parleur par un circuit numérique"],
     correct: 0,
@@ -3946,7 +3933,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-96", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Technologies de CNA", niveau: "confirme",
+    id: "b-96", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Technologies de CNA",
     question: "Quel est l'avantage principal des convertisseurs DA sigma-delta par rapport aux résistances pondérées pour les hautes résolutions actuelles ?",
     choix: ["Ils atteignent une haute résolution et un bon rapport signal/bruit sans nécessiter de composants de précision extrême", "Ils sont systématiquement moins chers à fabriquer que tout autre type", "Ils ne nécessitent aucun filtre de reconstruction en sortie", "Ils fonctionnent uniquement avec des signaux déjà compressés en MP3"],
     correct: 0,
@@ -3955,7 +3942,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-97", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Technologies de CNA", niveau: "confirme",
+    id: "b-97", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Technologies de CNA",
     question: "Dans un convertisseur DA sigma-delta, que représente la densité d'impulsions du flux numérique sur-échantillonné ?",
     choix: ["L'amplitude instantanée du signal analogique à reconstruire", "La fréquence d'échantillonnage finale uniquement", "Le nombre total de bits du fichier audio", "Le gain du préamplificateur en entrée"],
     correct: 0,
@@ -3964,7 +3951,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-98", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Technologies de CNA", niveau: "confirme",
+    id: "b-98", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Technologies de CNA",
     question: "Pourquoi la plupart des convertisseurs DA audio grand public actuels (lecteurs, smartphones, cartes son) utilisent-ils la technologie sigma-delta plutôt que les résistances pondérées ?",
     choix: ["Pour leur meilleur compromis coût/résolution/linéarité, facilitant leur intégration dans des circuits intégrés compacts", "Parce que les résistances pondérées sont interdites par la réglementation", "Parce que le sigma-delta ne nécessite aucune horloge", "Parce que seules les résistances pondérées peuvent traiter le format WAV"],
     correct: 0,
@@ -3973,7 +3960,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-99", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Technologies de CNA", niveau: "confirme",
+    id: "b-99", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Technologies de CNA",
     question: "Quelle étape commune aux convertisseurs DA sigma-delta et PWM permet d'obtenir un signal analogique final propre ?",
     choix: ["Un filtrage passe-bas (filtre de lissage/reconstruction) en sortie", "Une compression MP3 finale", "Une seconde conversion numérique supplémentaire", "Un ajout systématique de bruit blanc audible"],
     correct: 0,
@@ -3982,7 +3969,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-100", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Technologies de CNA", niveau: "confirme",
+    id: "b-100", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Technologies de CNA",
     question: "Quel critère différencie surtout un convertisseur DA à résistances pondérées, un sigma-delta et un PWM entre eux ?",
     choix: ["Leur architecture interne et le compromis qui en résulte entre précision, coût et qualité du signal analogique restitué", "Leur capacité ou non à produire un signal audio, que seul le sigma-delta posséderait", "Le format de fichier qu'ils peuvent lire, qui serait différent pour chacun", "Leur compatibilité exclusive avec un seul type de microphone"],
     correct: 0,
@@ -3991,7 +3978,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-101", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Encodage et compression", niveau: "confirme",
+    id: "b-101", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Encodage et compression",
     question: "Quelle est la différence fondamentale entre une compression audio sans perte et une compression avec perte ?",
     choix: ["La compression sans perte permet de reconstituer exactement les données d'origine, la compression avec perte élimine définitivement une partie de l'information", "La compression sans perte produit toujours des fichiers plus gros que l'original", "La compression avec perte conserve toujours plus d'informations que le sans perte", "Il n'existe aucune différence audible ou technique entre les deux"],
     correct: 0,
@@ -4000,7 +3987,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-102", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Encodage et compression", niveau: "confirme",
+    id: "b-102", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Encodage et compression",
     question: "Le format FLAC appartient à quelle catégorie de compression ?",
     choix: ["Compression sans perte", "Compression avec perte", "Absence totale de compression comme le WAV", "Compression réservée à la vidéo uniquement"],
     correct: 0,
@@ -4009,7 +3996,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-103", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Encodage et compression", niveau: "confirme",
+    id: "b-103", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Encodage et compression",
     question: "Sur quel principe repose la compression avec perte comme le MP3 ou l'AAC ?",
     choix: ["Exploiter les limites de la perception auditive humaine (masquage psychoacoustique) pour supprimer les informations peu ou pas perceptibles", "Supprimer aléatoirement des échantillons sans aucun critère perceptif", "Augmenter la fréquence d'échantillonnage du signal d'origine", "Dupliquer les données pour sécuriser le fichier"],
     correct: 0,
@@ -4018,7 +4005,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-104", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Encodage et compression", niveau: "confirme",
+    id: "b-104", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Encodage et compression",
     question: "Qu'est-ce que le masquage psychoacoustique exploité par les codecs avec perte ?",
     choix: ["Le phénomène par lequel un son fort rend inaudible un son plus faible proche en fréquence ou en temps", "Le fait que l'oreille humaine ne perçoit aucun son au-delà de 1 kHz", "Un défaut de fabrication des haut-parleurs", "Le filtrage anti-repliement d'un convertisseur AD"],
     correct: 0,
@@ -4027,7 +4014,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-105", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Encodage et compression", niveau: "confirme",
+    id: "b-105", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Encodage et compression",
     question: "Pourquoi un fichier MP3 encodé à un débit (bitrate) plus élevé a-t-il généralement une meilleure qualité perçue qu'à un débit plus faible ?",
     choix: ["Un débit plus élevé conserve davantage d'informations spectrales et réduit les artefacts de compression", "Un débit plus élevé augmente automatiquement la fréquence d'échantillonnage du signal", "Un débit plus élevé transforme le MP3 en format sans perte", "Le débit n'a aucune influence sur la qualité perçue"],
     correct: 0,
@@ -4036,7 +4023,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-106", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Encodage et compression", niveau: "confirme",
+    id: "b-106", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Encodage et compression",
     question: "Qu'est-ce qu'un débit (bitrate) « variable » (VBR) en encodage avec perte ?",
     choix: ["Un débit qui s'adapte à la complexité du signal au fil du temps, allouant plus de données aux passages complexes", "Un débit toujours identique à chaque seconde du fichier", "Un débit qui dépend uniquement de la durée totale du morceau", "Un débit qui ne concerne que les fichiers WAV"],
     correct: 0,
@@ -4045,7 +4032,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-107", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Encodage et compression", niveau: "confirme",
+    id: "b-107", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Encodage et compression",
     question: "L'AAC est souvent présenté comme offrant une meilleure qualité que le MP3 à débit équivalent : pour quelle raison principale ?",
     choix: ["Des algorithmes de compression psychoacoustique plus efficaces, exploitant mieux les limites de l'audition à débit donné", "Parce que l'AAC est un format sans perte contrairement au MP3", "Parce que l'AAC double systématiquement la fréquence d'échantillonnage", "Parce que l'AAC n'utilise aucun codage psychoacoustique"],
     correct: 0,
@@ -4054,7 +4041,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-108", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Encodage et compression", niveau: "confirme",
+    id: "b-108", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Encodage et compression",
     question: "Pourquoi la compression sans perte comme le FLAC ne permet-elle pas de réduire la taille d'un fichier autant qu'une compression avec perte ?",
     choix: ["Parce qu'elle doit permettre de reconstituer exactement toutes les données d'origine, limitant le taux de compression possible", "Parce qu'elle ajoute systématiquement des métadonnées supplémentaires volumineuses", "Parce qu'elle augmente la fréquence d'échantillonnage du fichier", "Parce qu'elle n'est techniquement pas une vraie compression"],
     correct: 0,
@@ -4063,7 +4050,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-109", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Encodage et compression", niveau: "confirme",
+    id: "b-109", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Encodage et compression",
     question: "Dans quel contexte privilégie-t-on un encodage avec perte (MP3, AAC) plutôt qu'un encodage sans perte ?",
     choix: ["Pour la diffusion ou le streaming où l'on souhaite réduire la taille des fichiers et la bande passante utilisée", "Pour le mastering final où la qualité maximale est requise", "Pour l'archivage à long terme des enregistrements originaux", "Pour toutes les étapes de production studio sans exception"],
     correct: 0,
@@ -4072,7 +4059,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-110", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Encodage et compression", niveau: "confirme",
+    id: "b-110", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Encodage et compression",
     question: "Un morceau encodé en MP3 puis reconverti en WAV peut-il retrouver la qualité du WAV original avant compression ?",
     choix: ["Non, les informations supprimées par la compression avec perte sont définitivement perdues", "Oui, la conversion WAV restaure automatiquement toutes les données perdues", "Oui, à condition d'utiliser un débit MP3 suffisamment élevé", "Non, car le fichier WAV ne peut contenir aucune donnée audio"],
     correct: 0,
@@ -4081,7 +4068,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-111", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Bruit numérique et dither", niveau: "confirme",
+    id: "b-111", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Bruit numérique et dither",
     question: "Qu'est-ce que le bruit de quantification en numérisation audio ?",
     choix: ["Une erreur introduite lorsque l'amplitude continue du signal analogique est arrondie à la valeur numérique la plus proche disponible", "Un bruit électrique provenant uniquement de l'alimentation secteur", "Un bruit causé par la compression MP3 uniquement", "Un bruit qui n'apparaît qu'en fréquence d'échantillonnage très basse"],
     correct: 0,
@@ -4090,7 +4077,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-112", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Bruit numérique et dither", niveau: "confirme",
+    id: "b-112", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Bruit numérique et dither",
     question: "Pourquoi le bruit de quantification est-il davantage perceptible (relativement) en basse résolution (ex. 8 bits) qu'en haute résolution (ex. 24 bits) ?",
     choix: ["Parce que les paliers de quantification sont plus grossiers en basse résolution, produisant une erreur relative plus importante", "Parce que la basse résolution augmente automatiquement la fréquence d'échantillonnage", "Parce que le bruit de quantification est indépendant du nombre de bits", "Parce que la haute résolution supprime totalement toute erreur d'arrondi"],
     correct: 0,
@@ -4099,7 +4086,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-113", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Bruit numérique et dither", niveau: "confirme",
+    id: "b-113", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Bruit numérique et dither",
     question: "À quoi sert le dither ajouté avant ou pendant la quantification d'un signal ?",
     choix: ["Masquer la distorsion liée au bruit de quantification en ajoutant un bruit aléatoire de très faible niveau", "Augmenter artificiellement la résolution réelle du convertisseur de plusieurs bits", "Supprimer totalement le bruit de quantification sans aucune trace", "Remplacer le filtre anti-repliement du convertisseur"],
     correct: 0,
@@ -4108,7 +4095,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-114", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Bruit numérique et dither", niveau: "confirme",
+    id: "b-114", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Bruit numérique et dither",
     question: "Pourquoi le dither transforme-t-il une distorsion harmonique corrélée au signal en un bruit de fond plus régulier et moins gênant à l'oreille ?",
     choix: ["Parce qu'il décorrèle statistiquement l'erreur de quantification du signal d'origine", "Parce qu'il augmente la fréquence d'échantillonnage du signal", "Parce qu'il supprime les harmoniques graves du signal", "Parce qu'il convertit le signal en un format compressé avec perte"],
     correct: 0,
@@ -4117,7 +4104,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-115", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Bruit numérique et dither", niveau: "confirme",
+    id: "b-115", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Bruit numérique et dither",
     question: "Dans quel cas l'application de dither est-elle particulièrement recommandée lors d'un traitement audio numérique ?",
     choix: ["Lors d'une réduction de résolution en bits, par exemple en passant de 24 bits à 16 bits pour la diffusion finale", "Lors de l'augmentation de la fréquence d'échantillonnage uniquement", "Lors de la conversion d'un fichier WAV en MP3 obligatoirement", "Jamais, le dither est une technique obsolète et inutile"],
     correct: 0,
@@ -4126,7 +4113,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-116", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Bruit numérique et dither", niveau: "confirme",
+    id: "b-116", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Bruit numérique et dither",
     question: "Sans dither, quel phénomène audible le bruit de quantification peut-il produire sur des signaux faibles ou silences, notamment en basse résolution ?",
     choix: ["Une distorsion harmonique corrélée au signal, parfois perçue comme un grain ou une granularité désagréable", "Une augmentation de la fréquence d'échantillonnage perçue", "Une saturation immédiate de l'ensemble du signal", "Une disparition complète du bruit de fond"],
     correct: 0,
@@ -4135,7 +4122,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-117", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Bruit numérique et dither", niveau: "confirme",
+    id: "b-117", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Bruit numérique et dither",
     question: "Le bruit de quantification est-il théoriquement présent même avec un convertisseur parfaitement linéaire ?",
     choix: ["Oui, car il résulte intrinsèquement de l'arrondi d'une valeur continue à un nombre fini de valeurs discrètes", "Non, il n'apparaît que sur des convertisseurs défectueux", "Non, il disparaît totalement dès que la résolution dépasse 8 bits", "Oui, mais uniquement sur les convertisseurs analogiques"],
     correct: 0,
@@ -4144,7 +4131,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-118", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Bruit numérique et dither", niveau: "confirme",
+    id: "b-118", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Bruit numérique et dither",
     question: "Quel type de dither (par sa forme spectrale) est parfois utilisé pour repousser perceptuellement le bruit de quantification hors des fréquences les plus sensibles à l'oreille ?",
     choix: ["Le dither à mise en forme spectrale (noise shaping)", "Le dither à spectre uniquement grave", "Le dither compressé en MP3", "Le dither appliqué après la conversion numérique-analogique uniquement"],
     correct: 0,
@@ -4153,7 +4140,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-119", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Bruit numérique et dither", niveau: "confirme",
+    id: "b-119", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Bruit numérique et dither",
     question: "Pourquoi ajouter du dither revient-il à un compromis plutôt qu'à une solution parfaite ?",
     choix: ["Parce qu'il introduit un léger niveau de bruit supplémentaire pour masquer une distorsion plus gênante perceptuellement", "Parce qu'il augmente systématiquement la taille du fichier audio de façon importante", "Parce qu'il supprime totalement toutes les basses fréquences du signal", "Parce qu'il rend le fichier incompatible avec la lecture standard"],
     correct: 0,
@@ -4162,7 +4149,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-120", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Bruit numérique et dither", niveau: "confirme",
+    id: "b-120", matiere: "technologie", chapitre: "Numérique", sousChapitre: "Bruit numérique et dither",
     question: "En résumé, quelle relation existe-t-il entre résolution en bits, bruit de quantification et dither ?",
     choix: ["Une résolution plus faible augmente le bruit de quantification relatif, que le dither permet de rendre moins gênant perceptuellement sans l'éliminer", "Le dither augmente la résolution réelle du signal au-delà du nombre de bits du convertisseur", "Le bruit de quantification n'a aucun lien avec la résolution en bits", "Le dither et la résolution en bits sont deux notions totalement indépendantes et sans interaction"],
     correct: 0,
@@ -4171,7 +4158,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-121", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Fonction et choix", niveau: "debutant",
+    id: "b-121", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Fonction et choix",
     question: "Quelle est la fonction principale d'un amplificateur de puissance audio ?",
     choix: ["Élever le niveau d'un signal ligne au niveau de puissance nécessaire pour piloter un haut-parleur", "Convertir un signal analogique en numérique", "Égaliser les fréquences d'un signal audio", "Stocker un enregistrement audio sur un support numérique"],
     correct: 0,
@@ -4180,7 +4167,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-122", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Fonction et choix", niveau: "debutant",
+    id: "b-122", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Fonction et choix",
     question: "Pourquoi ne peut-on pas brancher directement la sortie d'une console de mixage sur un haut-parleur passif ?",
     choix: ["Parce que le signal de niveau ligne délivré par la console n'a pas assez de puissance pour faire vibrer efficacement le haut-parleur", "Parce que la console délivre un signal numérique incompatible avec tout haut-parleur", "Parce que les haut-parleurs ne peuvent recevoir qu'un signal micro", "Parce que cela convertirait automatiquement le signal en MP3"],
     correct: 0,
@@ -4189,7 +4176,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-123", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Fonction et choix", niveau: "debutant",
+    id: "b-123", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Fonction et choix",
     question: "Parmi les critères de choix d'un amplificateur pour une enceinte donnée, lequel concerne la charge électrique présentée par le haut-parleur ?",
     choix: ["L'impédance de l'enceinte (en ohms)", "Le format de fichier audio lu", "La couleur de la façade de l'enceinte", "Le nombre de bits du convertisseur AD"],
     correct: 0,
@@ -4198,7 +4185,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-124", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Fonction et choix", niveau: "debutant",
+    id: "b-124", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Fonction et choix",
     question: "Que risque-t-on si l'on branche un amplificateur sur une enceinte dont l'impédance est inférieure à l'impédance minimale admissible par l'amplificateur ?",
     choix: ["Une surcharge de l'amplificateur pouvant entraîner sa protection, sa dégradation voire sa destruction", "Une amélioration automatique du rendement de l'amplificateur", "Aucun risque, l'impédance n'a aucune influence", "Une conversion automatique du signal en numérique"],
     correct: 0,
@@ -4207,7 +4194,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-125", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Fonction et choix", niveau: "debutant",
+    id: "b-125", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Fonction et choix",
     question: "Pourquoi la puissance de l'amplificateur doit-elle être adaptée à la puissance admissible de l'enceinte qu'il alimente ?",
     choix: ["Pour éviter d'endommager l'enceinte par surcharge ou de produire un signal distordu (écrêté) néfaste pour le haut-parleur", "Parce que la puissance de l'amplificateur n'a aucun lien avec celle de l'enceinte", "Pour garantir que l'enceinte fonctionne uniquement en mode numérique", "Pour réduire automatiquement la fréquence d'échantillonnage du signal"],
     correct: 0,
@@ -4216,7 +4203,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-126", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Fonction et choix", niveau: "debutant",
+    id: "b-126", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Fonction et choix",
     question: "Pour une enceinte passive, le choix de l'amplificateur dépend notamment du type d'enceinte (par exemple basse fréquence dédiée ou large bande) : pourquoi ?",
     choix: ["Parce que chaque type d'enceinte a des exigences différentes en puissance, en impédance et parfois en filtrage associé", "Parce que toutes les enceintes nécessitent exactement le même amplificateur quel que soit leur usage", "Parce que seules les enceintes numériques nécessitent un amplificateur", "Parce que le type d'enceinte ne concerne que l'esthétique du produit"],
     correct: 0,
@@ -4225,7 +4212,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-127", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Fonction et choix", niveau: "debutant",
+    id: "b-127", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Fonction et choix",
     question: "Qu'est-ce qu'une enceinte « active », par opposition à une enceinte « passive » nécessitant un ampli externe ?",
     choix: ["Une enceinte intégrant son propre amplificateur de puissance", "Une enceinte qui ne peut fonctionner qu'en numérique", "Une enceinte sans aucun haut-parleur", "Une enceinte qui ne nécessite jamais d'alimentation électrique"],
     correct: 0,
@@ -4234,7 +4221,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-128", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Fonction et choix", niveau: "debutant",
+    id: "b-128", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Fonction et choix",
     question: "Pour alimenter plusieurs enceintes passives identiques en parallèle sur un même canal d'amplificateur, quel paramètre faut-il particulièrement surveiller ?",
     choix: ["L'impédance totale résultante, qui diminue lorsque l'on ajoute des enceintes en parallèle", "Le format de fichier audio diffusé", "La couleur des câbles utilisés", "Le nombre de bits du convertisseur de la console"],
     correct: 0,
@@ -4243,7 +4230,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-129", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Fonction et choix", niveau: "debutant",
+    id: "b-129", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Fonction et choix",
     question: "Dans le choix d'un amplificateur pour une installation fixe, pourquoi la connectique (XLR, speakon, bornier...) a-t-elle aussi son importance ?",
     choix: ["Pour assurer une connexion fiable et compatible avec le câblage et les enceintes utilisées", "Parce que la connectique détermine seule la puissance de l'amplificateur", "Parce que la connectique change automatiquement la fréquence d'échantillonnage", "Parce qu'elle n'a aucune incidence pratique sur l'installation"],
     correct: 0,
@@ -4252,7 +4239,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-130", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Fonction et choix", niveau: "debutant",
+    id: "b-130", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Fonction et choix",
     question: "Globalement, quels sont les trois éléments principaux à croiser pour bien choisir un amplificateur destiné à une enceinte donnée ?",
     choix: ["La puissance nécessaire, l'impédance de la charge et le type d'enceinte à alimenter", "La couleur, le poids et la marque de l'enceinte", "Le format de fichier, la résolution en bits et le débit binaire", "Le nombre de micros et la distance à la scène uniquement"],
     correct: 0,
@@ -4261,7 +4248,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-131", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Spécificités", niveau: "confirme",
+    id: "b-131", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Spécificités",
     question: "Qu'est-ce que la puissance RMS d'un amplificateur ?",
     choix: ["La puissance moyenne continue que l'amplificateur peut délivrer de façon stable, par opposition à une puissance de crête instantanée", "La puissance maximale instantanée atteignable seulement pendant quelques millisecondes", "La puissance consommée par l'amplificateur sur le secteur", "La puissance délivrée uniquement en basses fréquences"],
     correct: 0,
@@ -4270,7 +4257,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-132", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Spécificités", niveau: "confirme",
+    id: "b-132", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Spécificités",
     question: "Pourquoi la puissance RMS est-elle généralement considérée comme plus représentative des capacités réelles d'un amplificateur que la puissance crête (peak) annoncée ?",
     choix: ["Parce qu'elle reflète ce que l'amplificateur peut fournir de façon continue, alors que la puissance crête ne dure qu'un bref instant", "Parce que la puissance crête est toujours inférieure à la puissance RMS", "Parce que la puissance RMS est toujours plus élevée que la puissance crête", "Parce que seule la puissance crête est utilisée dans les spécifications officielles"],
     correct: 0,
@@ -4279,7 +4266,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-133", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Spécificités", niveau: "confirme",
+    id: "b-133", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Spécificités",
     question: "Qu'exprime l'impédance minimale admissible indiquée dans les spécifications d'un amplificateur ?",
     choix: ["La valeur d'impédance la plus basse que l'amplificateur peut piloter en toute sécurité sans risque de surcharge", "La puissance maximale que l'amplificateur peut délivrer", "Le rapport signal/bruit de l'amplificateur", "La fréquence d'échantillonnage supportée par l'amplificateur"],
     correct: 0,
@@ -4288,7 +4275,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-134", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Spécificités", niveau: "confirme",
+    id: "b-134", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Spécificités",
     question: "Qu'indique le rapport signal/bruit (S/B) d'un amplificateur ?",
     choix: ["L'écart de niveau entre le signal utile et le bruit de fond résiduel propre à l'amplificateur", "La puissance maximale délivrable sur charge 4 ohms", "L'impédance minimale admissible par l'appareil", "La fréquence de coupure du filtre passe-haut intégré"],
     correct: 0,
@@ -4297,7 +4284,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-135", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Spécificités", niveau: "confirme",
+    id: "b-135", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Spécificités",
     question: "Qu'est-ce que le facteur d'amortissement (damping factor) d'un amplificateur ?",
     choix: ["Le rapport entre l'impédance de charge nominale et l'impédance de sortie de l'amplificateur, qui influence le contrôle du haut-parleur", "La puissance RMS divisée par la puissance crête", "Le rapport signal/bruit exprimé en pourcentage", "La fréquence d'échantillonnage du convertisseur interne de l'amplificateur"],
     correct: 0,
@@ -4306,7 +4293,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-136", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Spécificités", niveau: "confirme",
+    id: "b-136", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Spécificités",
     question: "Un amplificateur avec un facteur d'amortissement élevé a généralement quel effet pratique sur le comportement du haut-parleur, notamment dans le grave ?",
     choix: ["Un meilleur contrôle du mouvement du cône, limitant les oscillations résiduelles après l'arrêt du signal", "Une augmentation automatique de la puissance RMS délivrée", "Une réduction systématique de l'impédance de l'enceinte", "Une diminution du rapport signal/bruit de l'ensemble"],
     correct: 0,
@@ -4315,7 +4302,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-137", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Spécificités", niveau: "confirme",
+    id: "b-137", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Spécificités",
     question: "Un amplificateur annoncé pour 500 W RMS sous 8 ohms délivre typiquement une puissance d'environ combien de watts sous 4 ohms, si sa capacité de courant le permet (doublement théorique) ?",
     choix: ["Environ 1000 W", "Environ 250 W", "Environ 500 W, exactement identique", "Environ 2000 W"],
     correct: 0,
@@ -4324,7 +4311,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-138", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Spécificités", niveau: "confirme",
+    id: "b-138", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Spécificités",
     question: "Pourquoi deux amplificateurs annonçant la même puissance RMS peuvent-ils sonner différemment en pratique ?",
     choix: ["Parce que d'autres spécifications comme le facteur d'amortissement, le rapport signal/bruit ou la réserve de courant diffèrent entre eux", "Parce que la puissance RMS est une mesure totalement aléatoire sans rapport avec le son", "Parce qu'un amplificateur ne peut avoir qu'une seule spécification pertinente à la fois", "Parce que la puissance RMS change automatiquement selon le câble utilisé"],
     correct: 0,
@@ -4333,7 +4320,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-139", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Spécificités", niveau: "confirme",
+    id: "b-139", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Spécificités",
     question: "Dans une fiche technique d'amplificateur, pourquoi la puissance est-elle souvent indiquée pour plusieurs valeurs d'impédance (ex. 8 ohms, 4 ohms, 2 ohms) ?",
     choix: ["Parce que la puissance délivrable par un amplificateur dépend de l'impédance de la charge connectée", "Parce que la puissance RMS est fixe et indépendante de la charge, l'indication est redondante", "Parce que chaque valeur correspond à un format de fichier audio différent", "Parce que l'impédance détermine uniquement le rapport signal/bruit affiché"],
     correct: 0,
@@ -4342,7 +4329,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-140", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Spécificités", niveau: "confirme",
+    id: "b-140", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Spécificités",
     question: "Pourquoi un rapport signal/bruit élevé (en valeur absolue, par exemple supérieur à 100 dB) est-il recherché pour un amplificateur de qualité ?",
     choix: ["Parce qu'il indique un bruit de fond résiduel très faible par rapport au signal utile, gage de clarté sonore", "Parce qu'il indique une puissance RMS automatiquement plus élevée", "Parce qu'il remplace la nécessité de connaître l'impédance de charge", "Parce qu'il mesure la fréquence d'échantillonnage de l'amplificateur"],
     correct: 0,
@@ -4351,7 +4338,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-141", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Classes d'ampli", niveau: "confirme",
+    id: "b-141", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Classes d'ampli",
     question: "Quelle est la caractéristique principale de la classe A pour un étage de puissance audio ?",
     choix: ["Les transistors de sortie conduisent en permanence, offrant une excellente linéarité mais un rendement énergétique très faible et beaucoup de chaleur", "Les transistors ne conduisent que par commutation rapide à haute fréquence", "C'est la classe la plus économe en énergie de toutes", "Elle n'existe que pour les amplificateurs numériques"],
     correct: 0,
@@ -4360,7 +4347,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-142", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Classes d'ampli", niveau: "confirme",
+    id: "b-142", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Classes d'ampli",
     question: "Quel est le principal compromis apporté par la classe AB par rapport à la classe A ?",
     choix: ["Un meilleur rendement énergétique que la classe A, avec une linéarité encore très bonne même si légèrement inférieure", "Une linéarité parfaite supérieure à toutes les autres classes sans aucun compromis", "Un rendement plus faible que la classe A", "L'absence totale de dissipation thermique"],
     correct: 0,
@@ -4369,7 +4356,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-143", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Classes d'ampli", niveau: "confirme",
+    id: "b-143", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Classes d'ampli",
     question: "Comment fonctionne un amplificateur de classe D sur le principe de base ?",
     choix: ["Les transistors de sortie fonctionnent en commutation (tout ou rien), le signal étant encodé par exemple en largeur d'impulsion puis filtré", "Les transistors conduisent en permanence comme en classe A", "Il n'utilise aucun composant actif, uniquement des résistances", "Il convertit directement le signal numérique en fichier MP3"],
     correct: 0,
@@ -4378,7 +4365,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-144", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Classes d'ampli", niveau: "confirme",
+    id: "b-144", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Classes d'ampli",
     question: "Quel est l'avantage principal recherché dans les amplificateurs de classe D pour les applications portables ou de forte puissance ?",
     choix: ["Un rendement énergétique élevé entraînant moins de chaleur à dissiper et des alimentations plus compactes", "Une linéarité intrinsèque toujours supérieure à toutes les autres classes", "L'absence totale de filtre de sortie nécessaire", "Une impédance de charge toujours plus élevée que les autres classes"],
     correct: 0,
@@ -4387,7 +4374,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-145", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Classes d'ampli", niveau: "confirme",
+    id: "b-145", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Classes d'ampli",
     question: "Pourquoi un amplificateur de classe D nécessite-t-il un filtre de sortie après l'étage de commutation ?",
     choix: ["Pour lisser le signal commuté à haute fréquence et restituer un signal analogique propre au haut-parleur", "Pour convertir le signal en numérique avant la sortie", "Pour augmenter artificiellement la puissance RMS annoncée", "Pour remplacer le besoin d'alimentation électrique"],
     correct: 0,
@@ -4396,7 +4383,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-146", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Classes d'ampli", niveau: "confirme",
+    id: "b-146", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Classes d'ampli",
     question: "En termes de rendement énergétique, comment se classent globalement les classes A, AB et D les unes par rapport aux autres ?",
     choix: ["La classe D est la plus efficace, suivie de la classe AB, la classe A étant la moins efficace", "La classe A est toujours la plus efficace des trois", "Les trois classes ont rigoureusement le même rendement", "La classe AB est toujours la moins efficace des trois"],
     correct: 0,
@@ -4405,7 +4392,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-147", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Classes d'ampli", niveau: "confirme",
+    id: "b-147", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Classes d'ampli",
     question: "Pourquoi la classe A, malgré sa très bonne linéarité, est-elle peu utilisée pour les amplificateurs de forte puissance destinés à la sonorisation ?",
     choix: ["Parce que son faible rendement entraîne une dissipation thermique importante et une consommation électrique élevée, peu pratiques à forte puissance", "Parce qu'elle ne peut fonctionner qu'en dessous de 1 watt", "Parce qu'elle est incompatible avec tout type de haut-parleur", "Parce qu'elle nécessite obligatoirement un signal numérique en entrée"],
     correct: 0,
@@ -4414,7 +4401,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-148", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Classes d'ampli", niveau: "confirme",
+    id: "b-148", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Classes d'ampli",
     question: "Les amplificateurs de classe AB restent très répandus en sonorisation professionnelle : pour quelle raison principale ?",
     choix: ["Ils offrent un bon compromis entre linéarité, qualité sonore et rendement énergétique raisonnable", "Ils sont les seuls capables de fonctionner avec des enceintes passives", "Ils n'ont absolument aucune dissipation thermique", "Ils fonctionnent uniquement en numérique contrairement aux autres classes"],
     correct: 0,
@@ -4423,7 +4410,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-149", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Classes d'ampli", niveau: "confirme",
+    id: "b-149", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Classes d'ampli",
     question: "Qu'est-ce qui distingue fondamentalement le principe de fonctionnement de la classe D de celui des classes A et AB ?",
     choix: ["La classe D fait fonctionner les transistors en commutation rapide (on/off) alors que les classes A et AB les font conduire de façon continue ou quasi continue", "La classe D n'utilise aucun transistor contrairement aux autres classes", "La classe D fonctionne uniquement sans aucune alimentation électrique", "Les classes A et AB utilisent exclusivement la commutation comme la classe D"],
     correct: 0,
@@ -4432,7 +4419,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-150", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Classes d'ampli", niveau: "confirme",
+    id: "b-150", matiere: "technologie", chapitre: "Amplification", sousChapitre: "Classes d'ampli",
     question: "Pourquoi les amplificateurs de classe D sont-ils aujourd'hui largement utilisés dans les enceintes actives et les systèmes line-array modernes ?",
     choix: ["Pour leur excellent rapport puissance/poids/encombrement grâce à leur rendement élevé, tout en atteignant une qualité sonore désormais très satisfaisante", "Parce qu'ils sont les seuls capables de produire du son à des fréquences supérieures à 20 kHz", "Parce qu'ils n'ont besoin d'aucun filtre de sortie contrairement aux autres classes", "Parce qu'ils ne peuvent fonctionner qu'avec des enceintes passives de classe A"],
     correct: 0,
@@ -4441,7 +4428,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-151", matiere: "technologie", chapitre: "Casques", sousChapitre: "Choisir son casque", niveau: "debutant",
+    id: "b-151", matiere: "technologie", chapitre: "Casques", sousChapitre: "Choisir son casque",
     question: "Quel est l'un des critères principaux à prendre en compte pour choisir un casque audio ?",
     choix: ["L'usage prévu (monitoring, mixage, scène, écoute loisir...)", "La couleur du câble uniquement", "Le nombre de haut-parleurs dans la salle d'écoute", "Le format de fichier audio écouté exclusivement"],
     correct: 0,
@@ -4450,7 +4437,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-152", matiere: "technologie", chapitre: "Casques", sousChapitre: "Choisir son casque", niveau: "debutant",
+    id: "b-152", matiere: "technologie", chapitre: "Casques", sousChapitre: "Choisir son casque",
     question: "Qu'est-ce qu'un casque dit « fermé » ?",
     choix: ["Un casque dont les coques sont closes, isolant davantage l'oreille du bruit extérieur et limitant les fuites sonores vers l'extérieur", "Un casque sans aucun transducteur", "Un casque qui ne peut être utilisé qu'en extérieur", "Un casque dont le câble est obligatoirement sans fil"],
     correct: 0,
@@ -4459,7 +4446,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-153", matiere: "technologie", chapitre: "Casques", sousChapitre: "Choisir son casque", niveau: "debutant",
+    id: "b-153", matiere: "technologie", chapitre: "Casques", sousChapitre: "Choisir son casque",
     question: "Qu'est-ce qu'un casque dit « ouvert » ?",
     choix: ["Un casque dont les coques laissent passer l'air et le son, offrant un rendu souvent plus naturel mais peu d'isolation", "Un casque totalement étanche à l'eau", "Un casque qui amplifie électriquement le son ambiant", "Un casque réservé exclusivement à la diffusion publique"],
     correct: 0,
@@ -4468,7 +4455,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-154", matiere: "technologie", chapitre: "Casques", sousChapitre: "Choisir son casque", niveau: "debutant",
+    id: "b-154", matiere: "technologie", chapitre: "Casques", sousChapitre: "Choisir son casque",
     question: "Pourquoi un technicien de scène (in-ear ou retour de monitoring) privilégie-t-il généralement un casque fermé plutôt qu'ouvert ?",
     choix: ["Pour limiter les fuites sonores captées par les micros et obtenir une meilleure isolation du bruit ambiant de la scène", "Parce que le casque fermé a toujours un meilleur rendu dans l'aigu", "Parce que le casque ouvert ne peut pas être branché sur une console", "Parce que seuls les casques fermés existent en version filaire"],
     correct: 0,
@@ -4477,7 +4464,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-155", matiere: "technologie", chapitre: "Casques", sousChapitre: "Choisir son casque", niveau: "debutant",
+    id: "b-155", matiere: "technologie", chapitre: "Casques", sousChapitre: "Choisir son casque",
     question: "Pour le mixage en studio, pourquoi privilégie-t-on souvent un casque avec une réponse en fréquence la plus linéaire (plate) possible ?",
     choix: ["Pour éviter de masquer ou d'exagérer certaines fréquences et prendre des décisions de mixage fiables", "Parce qu'une réponse en fréquence linéaire rend le casque automatiquement sans fil", "Parce qu'une réponse plate augmente systématiquement le volume maximal", "Parce que la réponse en fréquence n'a aucune influence sur le mixage"],
     correct: 0,
@@ -4486,7 +4473,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-156", matiere: "technologie", chapitre: "Casques", sousChapitre: "Choisir son casque", niveau: "debutant",
+    id: "b-156", matiere: "technologie", chapitre: "Casques", sousChapitre: "Choisir son casque",
     question: "Qu'est-ce qu'un casque semi-ouvert (ou semi-fermé) ?",
     choix: ["Un compromis entre casque ouvert et fermé, offrant une isolation et un rendu intermédiaires", "Un casque qui ne fonctionne qu'à moitié de sa puissance maximale", "Un casque sans coussinets auriculaires", "Un casque exclusivement destiné à la diffusion publique en extérieur"],
     correct: 0,
@@ -4495,7 +4482,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-157", matiere: "technologie", chapitre: "Casques", sousChapitre: "Choisir son casque", niveau: "debutant",
+    id: "b-157", matiere: "technologie", chapitre: "Casques", sousChapitre: "Choisir son casque",
     question: "Pourquoi le confort (poids, pression sur les oreilles, matière des coussinets) est-il un critère important dans le choix d'un casque professionnel ?",
     choix: ["Parce qu'il est souvent porté pendant de longues sessions de travail, ce qui peut causer fatigue ou douleur si le casque est inadapté", "Parce que le confort modifie directement la réponse en fréquence du casque", "Parce que le confort est le seul critère technique pertinent", "Parce qu'un casque inconfortable ne peut physiquement pas produire de son"],
     correct: 0,
@@ -4504,7 +4491,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-158", matiere: "technologie", chapitre: "Casques", sousChapitre: "Choisir son casque", niveau: "debutant",
+    id: "b-158", matiere: "technologie", chapitre: "Casques", sousChapitre: "Choisir son casque",
     question: "Pour un casque destiné à être utilisé sur scène proche d'enceintes puissantes, quel type privilégier pour éviter les fuites captées par les micros ?",
     choix: ["Un casque fermé", "Un casque ouvert", "Un casque semi-ouvert", "N'importe quel casque, le type n'a pas d'importance"],
     correct: 0,
@@ -4513,7 +4500,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-159", matiere: "technologie", chapitre: "Casques", sousChapitre: "Choisir son casque", niveau: "debutant",
+    id: "b-159", matiere: "technologie", chapitre: "Casques", sousChapitre: "Choisir son casque",
     question: "Pourquoi un casque destiné au monitoring en cabine de diffusion (écoute critique longue durée) doit-il aussi être choisi pour son confort autant que pour sa réponse en fréquence ?",
     choix: ["Parce que l'écoute critique peut durer plusieurs heures, et la fatigue physique dégrade la qualité de l'écoute et du jugement", "Parce que le confort remplace entièrement le besoin d'une bonne réponse en fréquence", "Parce que la réponse en fréquence d'un casque change avec le temps d'utilisation", "Parce que le confort est imposé par la réglementation sur la diffusion sonore"],
     correct: 0,
@@ -4522,7 +4509,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-160", matiere: "technologie", chapitre: "Casques", sousChapitre: "Choisir son casque", niveau: "debutant",
+    id: "b-160", matiere: "technologie", chapitre: "Casques", sousChapitre: "Choisir son casque",
     question: "En résumé, quels sont les trois grands critères cités pour choisir un casque adapté à une tâche donnée ?",
     choix: ["L'usage visé, la construction (ouvert/fermé/semi-ouvert) et la réponse en fréquence", "La couleur, la marque et le prix uniquement", "Le format de fichier lu, le débit binaire et le conteneur audio", "Le nombre de micros utilisés et la taille de la salle de concert"],
     correct: 0,
@@ -4531,7 +4518,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-161", matiere: "technologie", chapitre: "Casques", sousChapitre: "Ampli casque et impédance", niveau: "confirme",
+    id: "b-161", matiere: "technologie", chapitre: "Casques", sousChapitre: "Ampli casque et impédance",
     question: "Quelle est la fonction d'un amplificateur casque ?",
     choix: ["Délivrer la tension et le courant nécessaires pour piloter correctement les transducteurs d'un casque à un niveau d'écoute satisfaisant", "Convertir le signal numérique en fichier MP3", "Égaliser automatiquement la réponse en fréquence du casque", "Remplacer la carte son pour l'enregistrement"],
     correct: 0,
@@ -4540,7 +4527,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-162", matiere: "technologie", chapitre: "Casques", sousChapitre: "Ampli casque et impédance", niveau: "confirme",
+    id: "b-162", matiere: "technologie", chapitre: "Casques", sousChapitre: "Ampli casque et impédance",
     question: "Pourquoi un casque à forte impédance (ex. 250 ou 600 ohms) nécessite-t-il généralement plus de tension pour atteindre un volume d'écoute donné qu'un casque à faible impédance ?",
     choix: ["Parce qu'à puissance équivalente, une impédance plus élevée nécessite une tension plus élevée pour obtenir le même courant et donc le même niveau sonore", "Parce qu'une forte impédance réduit automatiquement la qualité du son quelle que soit la tension appliquée", "Parce que l'impédance n'a aucune influence sur la tension nécessaire", "Parce que les casques à forte impédance ne peuvent fonctionner qu'en numérique"],
     correct: 0,
@@ -4549,7 +4536,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-163", matiere: "technologie", chapitre: "Casques", sousChapitre: "Ampli casque et impédance", niveau: "confirme",
+    id: "b-163", matiere: "technologie", chapitre: "Casques", sousChapitre: "Ampli casque et impédance",
     question: "Qu'est-ce que l'impédance d'un casque, techniquement ?",
     choix: ["La résistance (globalement) que présente le casque au passage du courant alternatif délivré par l'amplificateur, exprimée en ohms", "Le nombre de bits de résolution du casque", "La fréquence d'échantillonnage maximale supportée par le casque", "Le poids du casque exprimé en grammes"],
     correct: 0,
@@ -4558,7 +4545,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-164", matiere: "technologie", chapitre: "Casques", sousChapitre: "Ampli casque et impédance", niveau: "confirme",
+    id: "b-164", matiere: "technologie", chapitre: "Casques", sousChapitre: "Ampli casque et impédance",
     question: "Pourquoi certains amplificateurs casque de smartphones ou d'ordinateurs portables ont-ils du mal à bien piloter un casque professionnel à forte impédance ?",
     choix: ["Parce qu'ils ne sont souvent pas conçus pour délivrer une tension suffisante pour ces impédances élevées, limitant le volume et la dynamique obtenus", "Parce que les casques à forte impédance ne peuvent physiquement pas être branchés sur une prise jack", "Parce que l'impédance élevée empêche tout passage de courant", "Parce que ces appareils ne peuvent lire que des fichiers compressés avec perte"],
     correct: 0,
@@ -4567,7 +4554,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-165", matiere: "technologie", chapitre: "Casques", sousChapitre: "Ampli casque et impédance", niveau: "confirme",
+    id: "b-165", matiere: "technologie", chapitre: "Casques", sousChapitre: "Ampli casque et impédance",
     question: "À l'inverse, quel paramètre devient plus critique pour bien piloter un casque à très faible impédance (ex. 16 ohms) ?",
     choix: ["La capacité de l'amplificateur à fournir suffisamment de courant sans distorsion, plutôt que la tension", "La fréquence d'échantillonnage du fichier source", "Le format de conteneur du fichier audio lu", "Le nombre de bits du convertisseur numérique-analogique uniquement"],
     correct: 0,
@@ -4576,7 +4563,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-166", matiere: "technologie", chapitre: "Casques", sousChapitre: "Ampli casque et impédance", niveau: "confirme",
+    id: "b-166", matiere: "technologie", chapitre: "Casques", sousChapitre: "Ampli casque et impédance",
     question: "Si un casque professionnel de 250 ohms nécessite une tension V pour atteindre un niveau donné, un casque de même sensibilité mais de 62,5 ohms (quatre fois moins d'impédance) nécessitera approximativement quelle tension pour le même niveau sonore (à puissance égale) ?",
     choix: ["Environ V/2 (la moitié)", "Environ V × 4", "Exactement la même tension V", "Environ V/4"],
     correct: 0,
@@ -4585,7 +4572,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-167", matiere: "technologie", chapitre: "Casques", sousChapitre: "Ampli casque et impédance", niveau: "confirme",
+    id: "b-167", matiere: "technologie", chapitre: "Casques", sousChapitre: "Ampli casque et impédance",
     question: "Pourquoi les fabricants indiquent-ils parfois la « sensibilité » d'un casque en plus de son impédance ?",
     choix: ["Parce qu'elle indique le niveau sonore produit pour une tension ou une puissance donnée, complétant l'impédance pour évaluer la facilité à piloter le casque", "Parce que la sensibilité remplace entièrement la notion d'impédance", "Parce que la sensibilité détermine uniquement la couleur du casque", "Parce que la sensibilité ne concerne que les casques sans fil"],
     correct: 0,
@@ -4594,7 +4581,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-168", matiere: "technologie", chapitre: "Casques", sousChapitre: "Ampli casque et impédance", niveau: "confirme",
+    id: "b-168", matiere: "technologie", chapitre: "Casques", sousChapitre: "Ampli casque et impédance",
     question: "Qu'est-ce qui peut arriver si l'on branche un casque à très faible impédance sur un amplificateur casque mal adapté, conçu pour des impédances plus élevées ?",
     choix: ["Un risque de distorsion, de surchauffe de l'étage de sortie ou de volume insuffisant selon la conception de l'amplificateur", "Aucun risque, l'impédance du casque n'a jamais d'influence sur l'amplificateur", "Le casque se transforme automatiquement en casque à forte impédance", "Le signal devient automatiquement numérique"],
     correct: 0,
@@ -4603,7 +4590,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-169", matiere: "technologie", chapitre: "Casques", sousChapitre: "Ampli casque et impédance", niveau: "confirme",
+    id: "b-169", matiere: "technologie", chapitre: "Casques", sousChapitre: "Ampli casque et impédance",
     question: "Pourquoi le choix d'un ampli casque est-il particulièrement important en studio de mastering, où plusieurs casques de impédances différentes peuvent être utilisés ?",
     choix: ["Pour garantir un niveau d'écoute cohérent et une bonne qualité de restitution quelle que soit l'impédance du casque branché", "Parce que le mastering impose l'utilisation exclusive de casques à très forte impédance", "Parce que l'ampli casque remplace entièrement la nécessité d'une carte son", "Parce que l'impédance du casque change le format de fichier exporté"],
     correct: 0,
@@ -4612,7 +4599,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "b-170", matiere: "technologie", chapitre: "Casques", sousChapitre: "Ampli casque et impédance", niveau: "confirme",
+    id: "b-170", matiere: "technologie", chapitre: "Casques", sousChapitre: "Ampli casque et impédance",
     question: "En résumé, quelle relation relie tension, courant et impédance d'un casque, selon la loi d'Ohm appliquée à l'audio ?",
     choix: ["Pour une puissance donnée, plus l'impédance est élevée, plus la tension nécessaire est grande et le courant nécessaire est faible", "L'impédance n'a aucun lien avec la tension ou le courant nécessaires", "Plus l'impédance est élevée, plus le courant nécessaire est grand et la tension nécessaire est faible", "La tension nécessaire est toujours indépendante de l'impédance du casque"],
     correct: 0,
@@ -4621,7 +4608,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-1", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Technologies et fonctionnement", niveau: "debutant",
+    id: "c2-1", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Technologies et fonctionnement",
     question: "Qu'est-ce qui transforme le courant électrique en mouvement mécanique dans un haut-parleur électrodynamique ?",
     choix: ["La bobine mobile placée dans le champ magnétique de l'aimant", "La membrane elle-même", "Le saladier métallique", "Le filtre répartiteur"],
     correct: 0,
@@ -4630,7 +4617,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-2", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Technologies et fonctionnement", niveau: "debutant",
+    id: "c2-2", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Technologies et fonctionnement",
     question: "Quel composant crée le champ magnétique permanent nécessaire au fonctionnement du haut-parleur ?",
     choix: ["L'aimant permanent", "La bobine mobile", "La suspension (spider)", "Le dôme de protection"],
     correct: 0,
@@ -4639,7 +4626,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-3", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Technologies et fonctionnement", niveau: "debutant",
+    id: "c2-3", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Technologies et fonctionnement",
     question: "Quel est le rôle de la membrane (diaphragme) d'un haut-parleur ?",
     choix: ["Déplacer l'air pour produire l'onde sonore", "Guider le courant vers la bobine", "Dissiper la chaleur de l'aimant", "Fixer le haut-parleur au baffle"],
     correct: 0,
@@ -4648,7 +4635,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-4", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Technologies et fonctionnement", niveau: "debutant",
+    id: "c2-4", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Technologies et fonctionnement",
     question: "Quelle force physique est à l'origine du mouvement de la bobine dans l'entrefer ?",
     choix: ["La force de Laplace (interaction courant-champ magnétique)", "La force de Coriolis", "La force centrifuge", "La pression acoustique seule"],
     correct: 0,
@@ -4657,7 +4644,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-5", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Technologies et fonctionnement", niveau: "debutant",
+    id: "c2-5", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Technologies et fonctionnement",
     question: "Quel est le rôle de la suspension (spider) et du saut (surround) ?",
     choix: ["Centrer la bobine et guider le mouvement linéaire de la membrane", "Amplifier le signal électrique", "Créer le champ magnétique", "Filtrer les basses fréquences"],
     correct: 0,
@@ -4666,7 +4653,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-6", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Technologies et fonctionnement", niveau: "debutant",
+    id: "c2-6", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Technologies et fonctionnement",
     question: "Un haut-parleur électrodynamique fonctionne à l'inverse d'un microphone électrodynamique. Que fait ce dernier ?",
     choix: ["Il transforme un mouvement mécanique en signal électrique", "Il transforme le son en lumière", "Il amplifie directement le son", "Il filtre les fréquences aiguës"],
     correct: 0,
@@ -4675,7 +4662,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-7", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Technologies et fonctionnement", niveau: "debutant",
+    id: "c2-7", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Technologies et fonctionnement",
     question: "Quel signal électrique doit recevoir la bobine pour que la membrane oscille et produise du son ?",
     choix: ["Un signal alternatif (variable dans le temps)", "Un signal continu constant", "Une tension nulle", "Un signal uniquement en courant continu positif"],
     correct: 0,
@@ -4684,7 +4671,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-8", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Technologies et fonctionnement", niveau: "debutant",
+    id: "c2-8", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Technologies et fonctionnement",
     question: "Quel est le rôle du saladier (châssis) d'un haut-parleur ?",
     choix: ["Supporter et maintenir l'ensemble des éléments mécaniques du transducteur", "Produire le champ magnétique", "Amplifier le son", "Convertir le courant en chaleur"],
     correct: 0,
@@ -4693,7 +4680,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-9", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Technologies et fonctionnement", niveau: "debutant",
+    id: "c2-9", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Technologies et fonctionnement",
     question: "Dans l'entrefer d'un haut-parleur, qu'est-ce qui se déplace lorsqu'un courant circule dans la bobine ?",
     choix: ["La bobine elle-même, entraînant la membrane", "L'aimant permanent", "Le saladier", "Le dôme central"],
     correct: 0,
@@ -4702,7 +4689,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-10", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Technologies et fonctionnement", niveau: "debutant",
+    id: "c2-10", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Technologies et fonctionnement",
     question: "Quelle famille de haut-parleur utilise une bobine mobile dans un champ magnétique, par opposition à une membrane chargée électriquement ?",
     choix: ["Le haut-parleur électrodynamique", "Le haut-parleur électrostatique", "Le haut-parleur piézoélectrique", "Le haut-parleur à ruban uniquement"],
     correct: 0,
@@ -4711,7 +4698,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-11", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Charges", niveau: "debutant",
+    id: "c2-11", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Charges",
     question: "Qu'appelle-t-on la « charge » d'une enceinte acoustique ?",
     choix: ["Le type de caisson qui entoure le haut-parleur et influence son comportement en basses fréquences", "Le poids total de l'enceinte", "La puissance électrique appliquée au haut-parleur", "Le matériau de la membrane"],
     correct: 0,
@@ -4720,7 +4707,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-12", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Charges", niveau: "debutant",
+    id: "c2-12", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Charges",
     question: "Pourquoi un haut-parleur nu (sans charge) a-t-il un rendu de basses fréquences très faible ?",
     choix: ["Les ondes avant et arrière s'annulent mutuellement (court-circuit acoustique)", "Le courant électrique ne circule pas assez", "L'aimant est trop faible", "La membrane est trop petite"],
     correct: 0,
@@ -4729,7 +4716,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-13", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Charges", niveau: "debutant",
+    id: "c2-13", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Charges",
     question: "Quel est le principe d'une charge close ?",
     choix: ["Enfermer hermétiquement l'arrière du haut-parleur dans un volume scellé", "Ajouter un évent accordé à l'arrière", "Charger le haut-parleur avec un pavillon", "Retirer complètement le caisson"],
     correct: 0,
@@ -4738,7 +4725,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-14", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Charges", niveau: "debutant",
+    id: "c2-14", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Charges",
     question: "Quel est le principe d'une charge bass-reflex ?",
     choix: ["Utiliser un évent accordé qui remet en phase une partie de l'énergie arrière", "Sceller complètement le volume arrière", "Supprimer la membrane", "Ajouter un second aimant"],
     correct: 0,
@@ -4747,7 +4734,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-15", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Charges", niveau: "debutant",
+    id: "c2-15", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Charges",
     question: "Quel est le principe d'une charge à pavillon ?",
     choix: ["Utiliser un conduit évasé qui adapte l'impédance acoustique pour augmenter le rendement", "Enfermer le haut-parleur dans un volume scellé étanche", "Monter deux haut-parleurs en parallèle", "Retirer toute enceinte autour du haut-parleur"],
     correct: 0,
@@ -4756,7 +4743,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-16", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Charges", niveau: "debutant",
+    id: "c2-16", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Charges",
     question: "Parmi ces trois types de charges, laquelle offre généralement le meilleur rendement (efficacité) ?",
     choix: ["La charge à pavillon", "La charge close", "La charge bass-reflex", "Aucune charge n'améliore le rendement"],
     correct: 0,
@@ -4765,7 +4752,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-17", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Charges", niveau: "debutant",
+    id: "c2-17", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Charges",
     question: "Quel type de charge est réputé donner les basses les plus précises et contrôlées (meilleur amortissement) ?",
     choix: ["La charge close", "La charge bass-reflex", "La charge à pavillon", "L'absence de charge"],
     correct: 0,
@@ -4774,7 +4761,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-18", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Charges", niveau: "debutant",
+    id: "c2-18", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Charges",
     question: "Quel élément caractérise visuellement une enceinte bass-reflex par rapport à une enceinte close ?",
     choix: ["La présence d'un évent (tube ou ouverture) sur la face du caisson", "L'absence totale de haut-parleur visible", "Un volume toujours plus petit que la charge close", "Un aimant de plus grande taille"],
     correct: 0,
@@ -4783,7 +4770,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-19", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Charges", niveau: "debutant",
+    id: "c2-19", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Charges",
     question: "Le choix de la charge d'une enceinte influence principalement :",
     choix: ["Le comportement en basses fréquences (extension, précision, rendement)", "La couleur de la membrane", "La fréquence du secteur électrique", "Le type de câble utilisé"],
     correct: 0,
@@ -4792,7 +4779,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-20", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Charges", niveau: "debutant",
+    id: "c2-20", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Charges",
     question: "Pourquoi utilise-t-on une charge plutôt que de laisser le haut-parleur sans aucune enceinte ?",
     choix: ["Pour éviter l'annulation des ondes avant/arrière et exploiter correctement les basses fréquences", "Pour réduire le poids total du système", "Pour augmenter la température de la bobine", "Pour simplifier le câblage électrique"],
     correct: 0,
@@ -4801,7 +4788,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-21", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Caissons populaires", niveau: "debutant",
+    id: "c2-21", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Caissons populaires",
     question: "Quels principes de charge sont le plus souvent utilisés dans les caissons de basses grand public ?",
     choix: ["Les charges closes et bass-reflex", "Les charges à pavillon exponentiel uniquement", "Les charges à labyrinthe uniquement", "Aucune charge, haut-parleur nu"],
     correct: 0,
@@ -4810,7 +4797,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-22", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Caissons populaires", niveau: "debutant",
+    id: "c2-22", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Caissons populaires",
     question: "Pourquoi les pavillons sont-ils rarement utilisés dans les caissons grand public ?",
     choix: ["Parce qu'ils nécessitent un volume et un encombrement importants, peu compatibles avec le coût et la taille visés", "Parce qu'ils sont interdits par la loi", "Parce qu'ils ne produisent aucun son grave", "Parce qu'ils consomment plus d'électricité"],
     correct: 0,
@@ -4819,7 +4806,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-23", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Caissons populaires", niveau: "debutant",
+    id: "c2-23", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Caissons populaires",
     question: "Quel est l'avantage principal du bass-reflex pour un caisson grand public à coût limité ?",
     choix: ["Un meilleur rendement en basses pour un volume de caisson donné", "Une suppression totale de la distorsion", "Un poids toujours plus faible qu'une charge close", "Une directivité plus large automatiquement"],
     correct: 0,
@@ -4828,7 +4815,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-24", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Caissons populaires", niveau: "debutant",
+    id: "c2-24", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Caissons populaires",
     question: "Quelle contrainte guide principalement la conception des caissons de basses grand public ?",
     choix: ["Le compromis entre coût, encombrement et performance acoustique", "La nécessité d'utiliser exclusivement des matériaux nobles", "L'absence de toute contrainte de taille", "La suppression du haut-parleur"],
     correct: 0,
@@ -4837,7 +4824,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-25", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Caissons populaires", niveau: "debutant",
+    id: "c2-25", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Caissons populaires",
     question: "Dans un caisson bass-reflex grand public, à quoi sert l'évent accordé ?",
     choix: ["À étendre la réponse en basses fréquences en remettant en phase une partie de l'énergie arrière", "À refroidir la bobine du haut-parleur", "À fixer le haut-parleur au mur", "À amplifier électriquement le signal"],
     correct: 0,
@@ -4846,7 +4833,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-26", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Caissons populaires", niveau: "debutant",
+    id: "c2-26", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Caissons populaires",
     question: "Pourquoi un caisson clos grand public est-il parfois préféré malgré un rendement moindre ?",
     choix: ["Pour sa précision et son contrôle des basses dans un volume compact", "Parce qu'il coûte systématiquement plus cher", "Parce qu'il nécessite obligatoirement un amplificateur externe", "Parce qu'il n'a pas besoin de haut-parleur"],
     correct: 0,
@@ -4855,7 +4842,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-27", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Caissons populaires", niveau: "debutant",
+    id: "c2-27", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Caissons populaires",
     question: "Quel compromis les fabricants grand public doivent-ils gérer en priorité ?",
     choix: ["Taille du caisson, coût de fabrication et performance en basses fréquences", "Couleur de la façade et poids de la télécommande", "Nombre de prises USB et Wifi", "Type de peinture extérieure"],
     correct: 0,
@@ -4864,7 +4851,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-28", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Caissons populaires", niveau: "debutant",
+    id: "c2-28", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Caissons populaires",
     question: "Qu'est-ce qui distingue principalement un caisson de basses « grand public » d'un caisson professionnel de sonorisation ?",
     choix: ["Des contraintes de coût et d'encombrement plus fortes, souvent au détriment du rendement maximal", "L'absence totale de haut-parleur", "L'utilisation exclusive de pavillons", "Une puissance toujours supérieure"],
     correct: 0,
@@ -4873,7 +4860,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-29", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Caissons populaires", niveau: "debutant",
+    id: "c2-29", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Caissons populaires",
     question: "Un caisson bass-reflex mal accordé (évent inadapté) dans un produit grand public peut entraîner :",
     choix: ["Une réponse en basses irrégulière ou un son « bruyant » et imprécis", "Une augmentation de l'impédance à l'infini", "La disparition totale du son aigu", "Une amélioration automatique du rendement"],
     correct: 0,
@@ -4882,7 +4869,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-30", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Caissons populaires", niveau: "debutant",
+    id: "c2-30", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Caissons populaires",
     question: "Pourquoi le volume du caisson grand public est-il souvent un facteur limitant dans le choix de la charge ?",
     choix: ["Parce qu'un petit volume limite l'extension dans le grave, quelle que soit la charge choisie", "Parce que le volume n'a aucune influence acoustique", "Parce que la charge n'existe que pour les grands volumes", "Parce que la taille du caisson détermine la couleur du son uniquement"],
     correct: 0,
@@ -4891,7 +4878,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-31", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Propriétés et spécifications", niveau: "confirme",
+    id: "c2-31", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Propriétés et spécifications",
     question: "Que mesure la sensibilité d'un haut-parleur, exprimée en dB SPL (1W/1m) ?",
     choix: ["Le niveau de pression acoustique produit pour une puissance électrique de 1 watt à 1 mètre", "La puissance maximale admissible avant destruction", "La fréquence de résonance du haut-parleur", "L'impédance nominale de la bobine"],
     correct: 0,
@@ -4900,7 +4887,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-32", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Propriétés et spécifications", niveau: "confirme",
+    id: "c2-32", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Propriétés et spécifications",
     question: "Un haut-parleur a une sensibilité de 94 dB SPL/W/m. Quel SPL produit-il approximativement avec 2 W ?",
     choix: ["97 dB SPL", "100 dB SPL", "94 dB SPL", "91 dB SPL"],
     correct: 0,
@@ -4909,7 +4896,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-33", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Propriétés et spécifications", niveau: "confirme",
+    id: "c2-33", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Propriétés et spécifications",
     question: "Quelle grandeur l'impédance nominale d'un haut-parleur caractérise-t-elle ?",
     choix: ["La résistance apparente que présente le haut-parleur au courant alternatif de l'amplificateur", "La puissance acoustique rayonnée", "La fréquence de coupure haute", "L'angle de directivité"],
     correct: 0,
@@ -4918,7 +4905,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-34", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Propriétés et spécifications", niveau: "confirme",
+    id: "c2-34", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Propriétés et spécifications",
     question: "Qu'est-ce que la bande passante d'un haut-parleur ?",
     choix: ["La plage de fréquences qu'il peut restituer avec un niveau sonore relativement constant", "La puissance maximale qu'il peut encaisser", "La distance maximale d'écoute", "La tension d'alimentation nominale"],
     correct: 0,
@@ -4927,7 +4914,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-35", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Propriétés et spécifications", niveau: "confirme",
+    id: "c2-35", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Propriétés et spécifications",
     question: "Que décrit la directivité d'un haut-parleur ?",
     choix: ["La façon dont le niveau sonore varie selon l'angle par rapport à l'axe du haut-parleur", "La puissance électrique consommée", "La résistance de la bobine au repos", "La fréquence de résonance mécanique"],
     correct: 0,
@@ -4936,7 +4923,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-36", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Propriétés et spécifications", niveau: "confirme",
+    id: "c2-36", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Propriétés et spécifications",
     question: "Qu'indique la puissance admissible (ou puissance nominale) d'un haut-parleur ?",
     choix: ["La puissance électrique maximale qu'il peut recevoir en continu sans dommage", "Le niveau sonore maximal perçu à 1 mètre", "La fréquence la plus basse qu'il peut reproduire", "Le poids maximal supporté par le châssis"],
     correct: 0,
@@ -4945,7 +4932,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-37", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Propriétés et spécifications", niveau: "confirme",
+    id: "c2-37", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Propriétés et spécifications",
     question: "Un haut-parleur de sensibilité 100 dB SPL/W/m reçoit 4 W. Quel SPL approximatif obtient-on ?",
     choix: ["106 dB SPL", "103 dB SPL", "100 dB SPL", "112 dB SPL"],
     correct: 0,
@@ -4954,7 +4941,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-38", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Propriétés et spécifications", niveau: "confirme",
+    id: "c2-38", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Propriétés et spécifications",
     question: "Pourquoi la directivité devient-elle généralement plus étroite (plus directive) quand la fréquence augmente, pour un haut-parleur de diamètre donné ?",
     choix: ["Parce que la taille de la membrane devient grande par rapport à la longueur d'onde reproduite", "Parce que l'impédance diminue systématiquement en haute fréquence", "Parce que la sensibilité baisse toujours en haute fréquence", "Parce que la puissance admissible augmente avec la fréquence"],
     correct: 0,
@@ -4963,7 +4950,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-39", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Propriétés et spécifications", niveau: "confirme",
+    id: "c2-39", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Propriétés et spécifications",
     question: "En sonorisation, pourquoi privilégie-t-on des haut-parleurs à forte sensibilité pour une puissance d'amplificateur donnée ?",
     choix: ["Pour obtenir un niveau sonore (SPL) plus élevé avec moins de puissance électrique", "Pour réduire la bande passante utile", "Pour diminuer l'impédance nominale", "Pour augmenter uniquement le poids du système"],
     correct: 0,
@@ -4972,7 +4959,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-40", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Propriétés et spécifications", niveau: "confirme",
+    id: "c2-40", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Propriétés et spécifications",
     question: "Deux haut-parleurs identiques de sensibilité 97 dB SPL/W/m sont alimentés chacun par 1 W (doublement du nombre de sources). Quel est approximativement le SPL combiné à l'écoute, toutes choses égales par ailleurs ?",
     choix: ["100 dB SPL", "97 dB SPL", "103 dB SPL", "194 dB SPL"],
     correct: 0,
@@ -4981,7 +4968,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-41", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Thiele et Small", niveau: "confirme",
+    id: "c2-41", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Thiele et Small",
     question: "Que décrivent les paramètres de Thiele et Small d'un haut-parleur ?",
     choix: ["Son comportement électromécanique (résonance, souplesse, volume d'air équivalent) utile au calcul d'enceinte", "Uniquement sa couleur et son esthétique", "La tension d'alimentation du secteur", "Le type de câble à utiliser"],
     correct: 0,
@@ -4990,7 +4977,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-42", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Thiele et Small", niveau: "confirme",
+    id: "c2-42", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Thiele et Small",
     question: "Que représente la fréquence de résonance Fs d'un haut-parleur ?",
     choix: ["La fréquence à laquelle le haut-parleur monté à l'air libre vibre le plus facilement (naturellement)", "La fréquence maximale qu'il peut reproduire", "La fréquence du secteur électrique", "La fréquence de coupure du filtre répartiteur"],
     correct: 0,
@@ -4999,7 +4986,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-43", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Thiele et Small", niveau: "confirme",
+    id: "c2-43", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Thiele et Small",
     question: "Que représente le paramètre Vas (volume d'air équivalent) ?",
     choix: ["Le volume d'air dont la souplesse équivaut à celle de la suspension du haut-parleur", "Le volume exact du caisson à construire obligatoirement", "La puissance admissible du haut-parleur", "La surface de la membrane"],
     correct: 0,
@@ -5008,7 +4995,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-44", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Thiele et Small", niveau: "confirme",
+    id: "c2-44", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Thiele et Small",
     question: "Qu'indique un facteur de qualité total Qts élevé chez un haut-parleur ?",
     choix: ["Un amortissement mécanique et électrique relativement faible autour de la résonance", "Une impédance nominale très élevée", "Une sensibilité obligatoirement faible", "Une bande passante infinie"],
     correct: 0,
@@ -5017,7 +5004,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-45", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Thiele et Small", niveau: "confirme",
+    id: "c2-45", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Thiele et Small",
     question: "Pourquoi un haut-parleur monté dans une charge close voit-il sa fréquence de résonance augmenter par rapport à l'air libre ?",
     choix: ["Parce que l'air comprimé dans le volume clos ajoute une raideur supplémentaire à la suspension", "Parce que l'aimant perd de sa force dans un volume clos", "Parce que la bobine change de diamètre", "Parce que la masse de la membrane diminue"],
     correct: 0,
@@ -5026,7 +5013,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-46", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Thiele et Small", niveau: "confirme",
+    id: "c2-46", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Thiele et Small",
     question: "Qualitativement, que se passe-t-il si le volume d'une charge close est très petit par rapport au Vas du haut-parleur ?",
     choix: ["La fréquence de résonance du système augmente fortement et l'extension dans le grave diminue", "La fréquence de résonance diminue fortement", "Le rendement en basses augmente fortement", "Aucun effet, Vas n'intervient pas dans une charge close"],
     correct: 0,
@@ -5035,7 +5022,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-47", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Thiele et Small", niveau: "confirme",
+    id: "c2-47", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Thiele et Small",
     question: "Pourquoi les paramètres de Thiele et Small sont-ils essentiels pour concevoir un caisson bass-reflex ?",
     choix: ["Ils permettent de calculer le volume du caisson et la fréquence d'accord de l'évent adaptés au haut-parleur", "Ils déterminent uniquement la couleur de la membrane", "Ils fixent la tension du secteur électrique", "Ils ne servent qu'au calcul de l'impédance nominale du câble HP"],
     correct: 0,
@@ -5044,7 +5031,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-48", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Thiele et Small", niveau: "confirme",
+    id: "c2-48", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Thiele et Small",
     question: "Un haut-parleur avec un Qts faible (très amorti) convient plutôt à quel type de charge ?",
     choix: ["Une charge bass-reflex", "Aucune charge n'est compatible", "Un pavillon exponentiel géant uniquement", "Une ligne 100V"],
     correct: 0,
@@ -5053,7 +5040,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-49", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Thiele et Small", niveau: "confirme",
+    id: "c2-49", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Thiele et Small",
     question: "Qu'indique un Qts élevé (peu amorti) pour le choix de charge recommandé ?",
     choix: ["Il convient plutôt à une charge close", "Il convient exclusivement à une ligne 100V", "Il interdit toute mise en caisson", "Il impose un pavillon de très grand volume"],
     correct: 0,
@@ -5062,7 +5049,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-50", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Thiele et Small", niveau: "confirme",
+    id: "c2-50", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Thiele et Small",
     question: "Pourquoi deux haut-parleurs apparemment similaires (même diamètre) peuvent nécessiter des volumes de caisson très différents ?",
     choix: ["Parce que leurs paramètres de Thiele et Small (Vas, Qts, Fs) diffèrent selon leur conception", "Parce que leur couleur de membrane change le volume nécessaire", "Parce que le diamètre impose toujours le même volume", "Parce que seule la puissance admissible compte"],
     correct: 0,
@@ -5071,7 +5058,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-51", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Charge close", niveau: "confirme",
+    id: "c2-51", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Charge close",
     question: "Quel est le principe fondamental d'une charge close ?",
     choix: ["Enfermer hermétiquement l'arrière du haut-parleur dans un volume scellé sans aucune fuite d'air", "Ajouter un évent accordé à l'arrière du caisson", "Utiliser un pavillon exponentiel à l'arrière", "Laisser le haut-parleur complètement à l'air libre"],
     correct: 0,
@@ -5080,7 +5067,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-52", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Charge close", niveau: "confirme",
+    id: "c2-52", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Charge close",
     question: "Pourquoi une charge close offre-t-elle généralement un meilleur amortissement et une réponse en basses plus précise ?",
     choix: ["L'air comprimé dans le volume scellé agit comme un ressort supplémentaire qui contrôle le mouvement de la membrane", "L'évent accordé annule les résonances parasites", "Le pavillon amplifie uniquement les basses fréquences", "L'absence de volume supprime toute résonance"],
     correct: 0,
@@ -5089,7 +5076,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-53", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Charge close", niveau: "confirme",
+    id: "c2-53", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Charge close",
     question: "Quel est l'inconvénient principal d'une charge close par rapport à un bass-reflex de même volume ?",
     choix: ["Un rendement (efficacité) moindre et une extension dans le grave souvent plus limitée", "Une distorsion harmonique systématiquement plus élevée", "Une impossibilité totale de reproduire les basses", "Un poids toujours plus important"],
     correct: 0,
@@ -5098,7 +5085,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-54", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Charge close", niveau: "confirme",
+    id: "c2-54", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Charge close",
     question: "Que se passe-t-il pour la fréquence de résonance du haut-parleur lorsqu'il est monté en charge close ?",
     choix: ["Elle augmente par rapport à sa valeur en air libre (Fs)", "Elle diminue systématiquement", "Elle reste strictement identique à Fs", "Elle devient nulle"],
     correct: 0,
@@ -5107,7 +5094,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-55", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Charge close", niveau: "confirme",
+    id: "c2-55", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Charge close",
     question: "Pourquoi l'étanchéité du caisson est-elle particulièrement critique dans une charge close ?",
     choix: ["Toute fuite d'air modifie le comportement acoustique prévu et peut dégrader la réponse en basses", "L'étanchéité n'a aucune influence sur le son", "Elle sert uniquement à protéger le haut-parleur de la poussière", "Elle est nécessaire seulement pour l'esthétique"],
     correct: 0,
@@ -5116,7 +5103,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-56", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Charge close", niveau: "confirme",
+    id: "c2-56", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Charge close",
     question: "Dans une charge close, quel paramètre de Thiele-Small influence fortement le choix du volume du caisson ?",
     choix: ["Le Vas (volume d'air équivalent) du haut-parleur", "Le poids total du haut-parleur uniquement", "La couleur de la membrane", "Le diamètre du câble de raccordement"],
     correct: 0,
@@ -5125,7 +5112,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-57", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Charge close", niveau: "confirme",
+    id: "c2-57", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Charge close",
     question: "Un volume de charge close plus petit que le Vas du haut-parleur entraîne généralement :",
     choix: ["Un amortissement accru et une fréquence de résonance du système plus élevée", "Une extension automatique dans l'extrême grave", "Une diminution de la fréquence de résonance du système", "Aucun changement du tout"],
     correct: 0,
@@ -5134,7 +5121,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-58", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Charge close", niveau: "confirme",
+    id: "c2-58", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Charge close",
     question: "Pourquoi la charge close est-elle souvent choisie pour des applications nécessitant une grande précision transitoire (ex. sonorisation de studio) ?",
     choix: ["Son bon amortissement limite les résonances parasites et donne une restitution des basses plus contrôlée", "Elle produit toujours le niveau sonore le plus élevé possible", "Elle élimine totalement le besoin d'amplificateur", "Elle ne nécessite aucun caisson"],
     correct: 0,
@@ -5143,7 +5130,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-59", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Charge close", niveau: "confirme",
+    id: "c2-59", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Charge close",
     question: "Comparée à un pavillon, la charge close est généralement :",
     choix: ["Plus compacte mais moins efficace (rendement plus faible)", "Plus volumineuse et plus efficace", "Identique en tous points", "Incapable de produire des basses fréquences"],
     correct: 0,
@@ -5152,7 +5139,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-60", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Charge close", niveau: "confirme",
+    id: "c2-60", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Charge close",
     question: "Quel matériau et quelle construction sont recommandés pour un caisson de charge close ?",
     choix: ["Des parois rigides et parfaitement étanches pour éviter fuites et vibrations parasites", "Des parois fines et perforées pour laisser circuler l'air", "Un matériau souple et élastique uniquement", "Une absence totale de parois"],
     correct: 0,
@@ -5161,7 +5148,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-61", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Bass-reflex", niveau: "confirme",
+    id: "c2-61", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Bass-reflex",
     question: "Quel est le principe de fonctionnement d'un caisson bass-reflex ?",
     choix: ["Un évent accordé remet en phase une partie de l'énergie acoustique arrière du haut-parleur pour renforcer les basses", "Le volume est totalement scellé sans aucune ouverture", "Un pavillon exponentiel remplace le haut-parleur direct", "Le haut-parleur est monté sans aucun caisson"],
     correct: 0,
@@ -5170,7 +5157,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-62", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Bass-reflex", niveau: "confirme",
+    id: "c2-62", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Bass-reflex",
     question: "Qu'est-ce que la fréquence d'accord d'un bass-reflex ?",
     choix: ["La fréquence pour laquelle le volume d'air du caisson et l'évent résonent ensemble, renforçant le grave à cette fréquence", "La fréquence maximale de la bande passante du haut-parleur", "La fréquence du secteur électrique", "La fréquence de coupure du filtre répartiteur uniquement"],
     correct: 0,
@@ -5179,7 +5166,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-63", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Bass-reflex", niveau: "confirme",
+    id: "c2-63", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Bass-reflex",
     question: "Par rapport à une charge close de même volume, un bass-reflex bien conçu offre généralement :",
     choix: ["Une extension dans le grave plus importante et/ou un meilleur rendement", "Un amortissement systématiquement meilleur", "Une précision transitoire toujours supérieure", "Un volume de caisson toujours plus petit pour le même résultat"],
     correct: 0,
@@ -5188,7 +5175,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-64", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Bass-reflex", niveau: "confirme",
+    id: "c2-64", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Bass-reflex",
     question: "Quel est le principal risque d'un bass-reflex mal accordé (évent trop petit ou mal dimensionné) ?",
     choix: ["Un bruit de sifflement d'air (chuintement) ou une réponse en basses irrégulière", "Une augmentation automatique de la sensibilité", "La disparition totale des aigus", "Une impédance nulle"],
     correct: 0,
@@ -5197,7 +5184,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-65", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Bass-reflex", niveau: "confirme",
+    id: "c2-65", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Bass-reflex",
     question: "Qu'est-ce qui détermine principalement la fréquence d'accord d'un évent bass-reflex ?",
     choix: ["La longueur et la section de l'évent combinées au volume du caisson", "La couleur du caisson", "La puissance de l'amplificateur utilisé", "Le type de connecteur du câble HP"],
     correct: 0,
@@ -5206,7 +5193,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-66", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Bass-reflex", niveau: "confirme",
+    id: "c2-66", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Bass-reflex",
     question: "En dessous de la fréquence d'accord, comment se comporte généralement un bass-reflex par rapport à une charge close équivalente ?",
     choix: ["Sa réponse chute plus rapidement (pente plus abrupte)", "Sa réponse remonte fortement", "Il n'y a aucune différence de comportement", "Le haut-parleur cesse de fonctionner"],
     correct: 0,
@@ -5215,7 +5202,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-67", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Bass-reflex", niveau: "confirme",
+    id: "c2-67", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Bass-reflex",
     question: "Pourquoi le choix du haut-parleur est-il important pour un bass-reflex (lié au Qts) ?",
     choix: ["Un haut-parleur avec un Qts adapté (plutôt faible) exploite mieux les avantages du bass-reflex", "N'importe quel haut-parleur donne un résultat strictement identique", "Seul le diamètre du haut-parleur compte, jamais le Qts", "Le Qts n'a aucun rapport avec le bass-reflex"],
     correct: 0,
@@ -5224,7 +5211,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-68", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Bass-reflex", niveau: "confirme",
+    id: "c2-68", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Bass-reflex",
     question: "Quel phénomène acoustique explique le gain en rendement du bass-reflex autour de sa fréquence d'accord ?",
     choix: ["La mise en phase de l'onde émise par l'évent avec celle de la membrane", "L'annulation totale du son émis par la membrane", "Une augmentation de la puissance électrique fournie", "Le changement de polarité du haut-parleur"],
     correct: 0,
@@ -5233,7 +5220,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-69", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Bass-reflex", niveau: "confirme",
+    id: "c2-69", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Bass-reflex",
     question: "Un bruit de vent ou de chuintement audible dans l'évent d'un bass-reflex à fort niveau indique généralement :",
     choix: ["Une vitesse d'air trop élevée dans l'évent (section insuffisante ou volume excessif de déplacement d'air)", "Un haut-parleur de trop faible puissance admissible", "Une impédance trop élevée du haut-parleur", "Un défaut du filtre répartiteur uniquement"],
     correct: 0,
@@ -5242,7 +5229,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-70", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Bass-reflex", niveau: "confirme",
+    id: "c2-70", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Bass-reflex",
     question: "Dans quel contexte le bass-reflex est-il particulièrement privilégié en sonorisation ?",
     choix: ["Lorsqu'on recherche un bon rendement en basses pour un volume de caisson raisonnable", "Lorsqu'on recherche la plus grande précision transitoire possible avant tout", "Lorsqu'on veut éliminer totalement les basses fréquences", "Lorsqu'aucun haut-parleur n'est disponible"],
     correct: 0,
@@ -5251,7 +5238,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-71", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Pavillon de compression", niveau: "confirme",
+    id: "c2-71", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Pavillon de compression",
     question: "Quel est le rôle principal d'un pavillon de compression ?",
     choix: ["Adapter l'impédance acoustique entre le moteur à chambre de compression et l'air ambiant pour augmenter le rendement", "Refroidir la bobine du moteur à compression", "Convertir le signal électrique en signal numérique", "Réduire la puissance admissible du moteur"],
     correct: 0,
@@ -5260,7 +5247,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-72", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Pavillon de compression", niveau: "confirme",
+    id: "c2-72", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Pavillon de compression",
     question: "Qu'est-ce qu'un moteur à chambre de compression ?",
     choix: ["Un petit transducteur à membrane rigide couplé à une chambre qui concentre la pression acoustique avant le pavillon", "Un haut-parleur de grave de très grand diamètre", "Un amplificateur électronique intégré", "Un microphone de mesure"],
     correct: 0,
@@ -5269,7 +5256,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-73", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Pavillon de compression", niveau: "confirme",
+    id: "c2-73", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Pavillon de compression",
     question: "Pourquoi un système à pavillon de compression offre-t-il un rendement supérieur à un haut-parleur direct équivalent ?",
     choix: ["Le pavillon adapte l'impédance acoustique, ce qui transfère plus efficacement l'énergie mécanique vers l'air", "Il consomme davantage de puissance électrique", "Il augmente artificiellement la tension d'alimentation", "Il réduit la bande passante utile à zéro"],
     correct: 0,
@@ -5278,7 +5265,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-74", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Pavillon de compression", niveau: "confirme",
+    id: "c2-74", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Pavillon de compression",
     question: "Quelle autre fonction importante assure la forme du pavillon, en plus du rendement ?",
     choix: ["Le contrôle de la directivité de l'émission sonore", "La régulation de la température ambiante", "La conversion du signal en 100V", "La protection contre l'humidité uniquement"],
     correct: 0,
@@ -5287,7 +5274,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-75", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Pavillon de compression", niveau: "confirme",
+    id: "c2-75", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Pavillon de compression",
     question: "Pour quelle plage de fréquences les pavillons de compression sont-ils le plus couramment utilisés en sonorisation ?",
     choix: ["Le médium et l'aigu", "Exclusivement les infrabasses", "Uniquement les fréquences supérieures à 100 kHz", "Uniquement le courant continu"],
     correct: 0,
@@ -5296,7 +5283,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-76", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Pavillon de compression", niveau: "confirme",
+    id: "c2-76", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Pavillon de compression",
     question: "Pourquoi n'utilise-t-on généralement pas de pavillon de compression pour les très basses fréquences en sonorisation portable ?",
     choix: ["La taille du pavillon nécessaire deviendrait excessivement grande et peu pratique", "Les basses fréquences ne peuvent physiquement pas traverser un pavillon", "Le pavillon détruit systématiquement les graves", "Les pavillons sont interdits par la réglementation sur les basses fréquences"],
     correct: 0,
@@ -5305,7 +5292,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-77", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Pavillon de compression", niveau: "confirme",
+    id: "c2-77", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Pavillon de compression",
     question: "Quel est l'intérêt de contrôler la directivité avec un pavillon dans une salle de concert ?",
     choix: ["Concentrer le son vers le public et limiter la projection vers les surfaces réfléchissantes indésirables", "Supprimer totalement les réflexions dans la salle", "Augmenter l'écho artificiellement", "Réduire la puissance électrique consommée"],
     correct: 0,
@@ -5314,7 +5301,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-78", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Pavillon de compression", niveau: "confirme",
+    id: "c2-78", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Pavillon de compression",
     question: "Qu'appelle-t-on l'angle de couverture (horizontal/vertical) d'un pavillon ?",
     choix: ["La zone angulaire dans laquelle le niveau sonore reste relativement homogène", "La puissance électrique maximale admissible", "La fréquence de résonance du moteur", "Le volume interne du moteur à compression"],
     correct: 0,
@@ -5323,7 +5310,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-79", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Pavillon de compression", niveau: "confirme",
+    id: "c2-79", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Pavillon de compression",
     question: "Pourquoi le dimensionnement du pavillon (longueur, évasement) est-il crucial pour les basses fréquences du médium ?",
     choix: ["Un pavillon trop court ne charge pas correctement les basses fréquences de sa bande de fonctionnement", "La longueur du pavillon n'a aucune influence acoustique", "Plus le pavillon est court, meilleure est l'extension dans le grave", "Le pavillon n'influence que l'aigu, jamais le bas du spectre médium"],
     correct: 0,
@@ -5332,7 +5319,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-80", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Pavillon de compression", niveau: "confirme",
+    id: "c2-80", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Pavillon de compression",
     question: "En sonorisation de type line array, quel rôle jouent souvent les moteurs à pavillon de compression ?",
     choix: ["Ils assurent la restitution du médium-aigu avec un bon rendement et une directivité contrôlée", "Ils remplacent entièrement les caissons de basses", "Ils servent uniquement à l'alimentation électrique du système", "Ils n'ont aucune utilité dans un line array"],
     correct: 0,
@@ -5341,7 +5328,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-81", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Construction enceinte 3 voies", niveau: "confirme",
+    id: "c2-81", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Construction enceinte 3 voies",
     question: "Pourquoi une enceinte 3 voies utilise-t-elle trois transducteurs distincts (boomer, médium, tweeter) ?",
     choix: ["Pour que chaque transducteur reproduise une plage de fréquences réduite, limitant sa distorsion et élargissant la bande passante globale", "Pour réduire le coût total de fabrication", "Parce qu'un seul haut-parleur ne peut jamais produire de son", "Pour supprimer le besoin d'un filtre répartiteur"],
     correct: 0,
@@ -5350,7 +5337,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-82", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Construction enceinte 3 voies", niveau: "confirme",
+    id: "c2-82", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Construction enceinte 3 voies",
     question: "Quel est le rôle du filtre répartiteur (crossover) dans une enceinte 3 voies ?",
     choix: ["Diriger chaque plage de fréquences vers le transducteur approprié", "Amplifier le signal avant les haut-parleurs", "Convertir le signal audio en signal HF radio", "Augmenter la puissance admissible de chaque haut-parleur"],
     correct: 0,
@@ -5359,7 +5346,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-83", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Construction enceinte 3 voies", niveau: "confirme",
+    id: "c2-83", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Construction enceinte 3 voies",
     question: "Pourquoi utilise-t-on un médium séparé plutôt que de laisser le boomer couvrir jusqu'à l'aigu ?",
     choix: ["Un grand diaphragme perd en contrôle et en directivité à mesure que la fréquence augmente, d'où l'intérêt d'un transducteur dédié au médium", "Le médium n'a aucune utilité acoustique réelle", "Pour économiser sur le nombre de câbles", "Parce que le boomer ne peut jamais recevoir de courant électrique"],
     correct: 0,
@@ -5368,7 +5355,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-84", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Construction enceinte 3 voies", niveau: "confirme",
+    id: "c2-84", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Construction enceinte 3 voies",
     question: "Quelles sont les fréquences de coupure (crossover) dans une enceinte 3 voies ?",
     choix: ["Les fréquences auxquelles le filtre répartiteur bascule le signal d'un transducteur à l'autre", "Les fréquences où l'enceinte cesse totalement de fonctionner", "La fréquence unique de résonance de l'enceinte complète", "La fréquence du secteur électrique uniquement"],
     correct: 0,
@@ -5377,7 +5364,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-85", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Construction enceinte 3 voies", niveau: "confirme",
+    id: "c2-85", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Construction enceinte 3 voies",
     question: "Pourquoi l'alignement temporel (ou physique) des transducteurs est-il important dans une enceinte 3 voies ?",
     choix: ["Pour que les sons émis par chaque transducteur arrivent en phase à l'auditeur et éviter des creux dans la réponse", "Pour réduire le poids total de l'enceinte", "Pour simplifier uniquement le câblage électrique", "Cela n'a aucune incidence sur le rendu sonore"],
     correct: 0,
@@ -5386,7 +5373,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-86", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Construction enceinte 3 voies", niveau: "confirme",
+    id: "c2-86", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Construction enceinte 3 voies",
     question: "Quel est l'avantage d'un filtre répartiteur actif (électronique, avant amplification) par rapport à un filtre passif ?",
     choix: ["Un contrôle plus précis et plus flexible des fréquences de coupure, sans pertes dans des composants passifs de forte puissance", "Il ne nécessite aucune source d'alimentation électrique", "Il supprime totalement le besoin d'amplificateurs", "Il fonctionne uniquement en haute tension 100V"],
     correct: 0,
@@ -5395,7 +5382,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-87", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Construction enceinte 3 voies", niveau: "confirme",
+    id: "c2-87", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Construction enceinte 3 voies",
     question: "Pourquoi répartir la puissance électrique sur trois transducteurs plutôt qu'un seul réduit-il la distorsion ?",
     choix: ["Chaque transducteur travaille dans sa plage optimale, limitant les excursions excessives et les non-linéarités", "Parce que la puissance totale fournie diminue automatiquement", "Parce que trois haut-parleurs consomment toujours moins qu'un seul", "Cela n'a aucun effet sur la distorsion"],
     correct: 0,
@@ -5404,7 +5391,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-88", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Construction enceinte 3 voies", niveau: "confirme",
+    id: "c2-88", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Construction enceinte 3 voies",
     question: "Dans une enceinte 3 voies, quel transducteur est généralement responsable des basses fréquences ?",
     choix: ["Le boomer (woofer)", "Le tweeter", "Le médium uniquement", "Le filtre répartiteur"],
     correct: 0,
@@ -5413,7 +5400,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-89", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Construction enceinte 3 voies", niveau: "confirme",
+    id: "c2-89", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Construction enceinte 3 voies",
     question: "Pourquoi la pente (ordre) du filtre répartiteur est-elle un paramètre important à choisir ?",
     choix: ["Elle détermine la rapidité de l'atténuation hors de la bande passante de chaque transducteur, influençant la protection et la qualité de la transition", "Elle fixe uniquement la couleur de la façade de l'enceinte", "Elle n'a aucune influence sur la protection des transducteurs", "Elle détermine la tension du secteur électrique"],
     correct: 0,
@@ -5422,7 +5409,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-90", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Construction enceinte 3 voies", niveau: "confirme",
+    id: "c2-90", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Construction enceinte 3 voies",
     question: "Quel est un inconvénient potentiel d'une construction 3 voies par rapport à une 2 voies ?",
     choix: ["Une complexité et un coût de fabrication accrus, avec un risque supplémentaire de désalignement entre voies", "Une impossibilité totale de reproduire les basses fréquences", "Une bande passante systématiquement plus étroite", "Un rendement toujours inférieur à une 2 voies"],
     correct: 0,
@@ -5431,7 +5418,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-91", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Line array", niveau: "confirme",
+    id: "c2-91", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Line array",
     question: "Quel est le principe géométrique d'un line array vertical ?",
     choix: ["Aligner verticalement plusieurs haut-parleurs identiques pour créer un front d'onde quasi cylindrique", "Disposer les haut-parleurs en cercle autour du public", "Empiler des haut-parleurs de diamètres tous différents aléatoirement", "Utiliser un seul très grand haut-parleur unique"],
     correct: 0,
@@ -5440,7 +5427,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-92", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Line array", niveau: "confirme",
+    id: "c2-92", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Line array",
     question: "Pourquoi un front d'onde cylindrique décroît-il moins vite avec la distance qu'un front d'onde sphérique ?",
     choix: ["Parce que son niveau décroît théoriquement de 3 dB par doublement de distance, contre 6 dB pour une source ponctuelle", "Parce qu'il ne décroît jamais, quelle que soit la distance", "Parce qu'il décroît deux fois plus vite qu'une source ponctuelle", "Parce que la distance n'a aucune influence sur un front cylindrique"],
     correct: 0,
@@ -5449,7 +5436,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-93", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Line array", niveau: "confirme",
+    id: "c2-93", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Line array",
     question: "Pour qu'un line array se comporte comme une vraie source cylindrique, quelle condition géométrique doit-il respecter ?",
     choix: ["Sa longueur doit être grande par rapport à la distance d'écoute considérée et à la longueur d'onde reproduite", "Il doit être composé d'un seul haut-parleur isolé", "Il doit être enroulé en cercle complet", "Il ne doit comporter que des tweeters"],
     correct: 0,
@@ -5458,7 +5445,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-94", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Line array", niveau: "confirme",
+    id: "c2-94", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Line array",
     question: "Un auditeur passe de 10 m à 20 m d'un line array se comportant en régime cylindrique. De combien de dB le niveau diminue-t-il approximativement ?",
     choix: ["3 dB", "6 dB", "0 dB", "10 dB"],
     correct: 0,
@@ -5467,7 +5454,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-95", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Line array", niveau: "confirme",
+    id: "c2-95", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Line array",
     question: "Qu'est-ce que le « couplage » entre haut-parleurs adjacents d'un line array, recherché aux basses et bas-médiums ?",
     choix: ["Une addition cohérente des ondes émises par chaque haut-parleur qui renforce la pression sonore", "Une annulation systématique du son entre haut-parleurs", "Un court-circuit électrique entre les bobines", "Une désynchronisation volontaire du signal"],
     correct: 0,
@@ -5476,7 +5463,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-96", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Line array", niveau: "confirme",
+    id: "c2-96", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Line array",
     question: "Pourquoi le comportement en front d'onde cylindrique d'un line array ne se maintient-il que jusqu'à une certaine distance (« distance de transition ») ?",
     choix: ["Au-delà de cette distance, l'onde redevient progressivement sphérique et la décroissance se rapproche de 6 dB par doublement de distance", "Le line array cesse totalement d'émettre du son au-delà de cette distance", "La fréquence du signal change automatiquement au-delà de cette distance", "L'impédance du système devient infinie au-delà de cette distance"],
     correct: 0,
@@ -5485,7 +5472,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-97", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Line array", niveau: "confirme",
+    id: "c2-97", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Line array",
     question: "Quel est l'intérêt principal d'un line array par rapport à des enceintes traditionnelles empilées sans étude de couverture, pour couvrir un public étendu en profondeur ?",
     choix: ["Un meilleur contrôle de la couverture verticale et une décroissance du niveau plus homogène sur la profondeur du public", "Une consommation électrique systématiquement nulle", "Une suppression totale du besoin d'amplificateurs", "Une impossibilité de régler la directivité"],
     correct: 0,
@@ -5494,7 +5481,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-98", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Line array", niveau: "confirme",
+    id: "c2-98", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Line array",
     question: "Pourquoi la courbure (angle progressif) appliquée à certains line arrays (« J-array ») est-elle utilisée ?",
     choix: ["Pour adapter la couverture verticale à la forme du public (proche et lointain) et homogénéiser le niveau sonore", "Pour réduire uniquement le poids total du système", "Pour transformer le line array en source ponctuelle unique", "Parce que la courbure est purement esthétique"],
     correct: 0,
@@ -5503,7 +5490,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-99", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Line array", niveau: "confirme",
+    id: "c2-99", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Line array",
     question: "Dans la zone en champ cylindrique, si l'on double encore la distance (de 20 m à 40 m), quelle perte de niveau additionnelle attend-on approximativement ?",
     choix: ["Encore environ 3 dB", "Encore environ 6 dB", "0 dB supplémentaire", "12 dB supplémentaire"],
     correct: 0,
@@ -5512,7 +5499,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-100", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Line array", niveau: "confirme",
+    id: "c2-100", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Line array",
     question: "Pourquoi espace-t-on régulièrement et rapproche-t-on les haut-parleurs d'un line array (faible distance entre eux) ?",
     choix: ["Pour limiter les interférences destructives (lobes) et favoriser un couplage cohérent sur une large plage de fréquences", "Pour réduire le coût total du câblage uniquement", "Pour qu'ils ne reçoivent jamais le même signal", "Parce que l'espacement n'a aucune influence acoustique"],
     correct: 0,
@@ -5521,7 +5508,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-101", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Ligne 100V", niveau: "confirme",
+    id: "c2-101", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Ligne 100V",
     question: "Quel est le principe d'une diffusion en ligne 100V ?",
     choix: ["Transporter le signal audio à haute tension (jusqu'à 100 V) et faible courant vers de nombreux haut-parleurs équipés de transformateurs", "Alimenter chaque haut-parleur en basse tension continue de 12V", "Transmettre le signal exclusivement par voie radio HF", "Supprimer tout besoin d'amplificateur central"],
     correct: 0,
@@ -5530,7 +5517,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-102", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Ligne 100V", niveau: "confirme",
+    id: "c2-102", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Ligne 100V",
     question: "Pourquoi la ligne 100V permet-elle de limiter les pertes sur de longues distances de câble, par rapport à une distribution classique basse impédance ?",
     choix: ["Pour une puissance donnée, une tension plus élevée implique un courant plus faible, donc moins de pertes résistives dans le câble", "Parce que le câble utilisé est toujours supraconducteur", "Parce que la tension de 100V élimine toute résistance du câble", "Parce que la fréquence du signal est modifiée à 100 Hz"],
     correct: 0,
@@ -5539,7 +5526,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-103", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Ligne 100V", niveau: "confirme",
+    id: "c2-103", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Ligne 100V",
     question: "Quel composant équipe chaque haut-parleur raccordé à une ligne 100V ?",
     choix: ["Un transformateur adaptateur d'impédance avec des prises de puissance réglables", "Un microphone HF intégré", "Un pavillon de compression obligatoire", "Une batterie autonome"],
     correct: 0,
@@ -5548,7 +5535,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-104", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Ligne 100V", niveau: "confirme",
+    id: "c2-104", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Ligne 100V",
     question: "Comment règle-t-on la puissance délivrée à un haut-parleur sur une ligne 100V ?",
     choix: ["En sélectionnant une prise (tap) de puissance sur son transformateur", "En changeant uniquement la longueur du câble", "En modifiant la fréquence du secteur électrique", "En changeant la couleur du câble"],
     correct: 0,
@@ -5557,7 +5544,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-105", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Ligne 100V", niveau: "confirme",
+    id: "c2-105", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Ligne 100V",
     question: "Un ampli 100V délivre 240 W. Si l'on raccorde des haut-parleurs réglés chacun sur une prise 10 W, combien peut-on en connecter au maximum sans dépasser la capacité de l'ampli ?",
     choix: ["24 haut-parleurs", "10 haut-parleurs", "240 haut-parleurs", "2,4 haut-parleurs"],
     correct: 0,
@@ -5566,7 +5553,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-106", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Ligne 100V", niveau: "confirme",
+    id: "c2-106", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Ligne 100V",
     question: "Dans quel contexte la diffusion en ligne 100V est-elle particulièrement adaptée ?",
     choix: ["La sonorisation de fond (messages, musique d'ambiance) sur de nombreux points d'écoute répartis sur de grandes distances (ex. magasins, gares)", "La sonorisation d'un concert de rock en avant-scène", "La liaison HF entre micro et récepteur", "Le raccordement direct d'un micro à un casque"],
     correct: 0,
@@ -5575,7 +5562,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-107", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Ligne 100V", niveau: "confirme",
+    id: "c2-107", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Ligne 100V",
     question: "Quel est l'avantage de pouvoir mettre plusieurs haut-parleurs en parallèle sur une même ligne 100V, contrairement à une ligne basse impédance classique ?",
     choix: ["L'impédance globale vue par l'amplificateur reste maîtrisée grâce aux transformateurs, même avec de nombreux haut-parleurs", "Chaque haut-parleur doit obligatoirement avoir sa propre ligne dédiée", "Le nombre de haut-parleurs connectés n'a jamais de limite physique", "Cela supprime totalement le besoin de calculer une puissance totale"],
     correct: 0,
@@ -5584,7 +5571,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-108", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Ligne 100V", niveau: "confirme",
+    id: "c2-108", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Ligne 100V",
     question: "Que se passe-t-il si la puissance totale réglée sur l'ensemble des transformateurs dépasse la puissance de l'amplificateur 100V ?",
     choix: ["L'amplificateur risque la saturation ou la protection en limitant le niveau, les haut-parleurs ne recevant pas toute la puissance réglée", "Rien, la puissance supplémentaire est créée automatiquement", "Le système passe automatiquement en HF radio", "La tension de ligne double automatiquement"],
     correct: 0,
@@ -5593,7 +5580,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-109", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Ligne 100V", niveau: "confirme",
+    id: "c2-109", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Ligne 100V",
     question: "Pourquoi dit-on que la ligne 100V est une distribution « à tension constante » ?",
     choix: ["La tension en sortie d'ampli reste nominale (100V) quel que soit le nombre de haut-parleurs connectés, dans la limite de la puissance disponible", "La tension change constamment en fonction de la musique diffusée", "Elle est identique à une alimentation secteur basse tension de 12V", "Elle ne peut piloter qu'un seul haut-parleur à la fois"],
     correct: 0,
@@ -5602,7 +5589,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-110", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Ligne 100V", niveau: "confirme",
+    id: "c2-110", matiere: "technologie", chapitre: "Haut-parleurs", sousChapitre: "Ligne 100V",
     question: "Quelle précaution faut-il prendre lors du dimensionnement d'une installation ligne 100V ?",
     choix: ["Vérifier que la somme des puissances réglées sur les transformateurs ne dépasse pas la puissance nominale de l'amplificateur", "Vérifier uniquement la couleur des câbles utilisés", "S'assurer que chaque haut-parleur reçoit exactement 230V", "Ignorer la puissance de l'amplificateur, seule la longueur du câble compte"],
     correct: 0,
@@ -5611,7 +5598,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-111", matiere: "technologie", chapitre: "Haute fréquence (HF)", sousChapitre: "Les modulations", niveau: "confirme",
+    id: "c2-111", matiere: "technologie", chapitre: "Haute fréquence (HF)", sousChapitre: "Les modulations",
     question: "Qu'est-ce que la modulation d'amplitude (AM) pour transporter un signal audio sur une porteuse HF ?",
     choix: ["Faire varier l'amplitude de la porteuse radio en fonction du signal audio", "Faire varier la fréquence de la porteuse en fonction du signal audio", "Supprimer totalement la porteuse", "Transformer le signal audio en signal numérique binaire"],
     correct: 0,
@@ -5620,7 +5607,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-112", matiere: "technologie", chapitre: "Haute fréquence (HF)", sousChapitre: "Les modulations", niveau: "confirme",
+    id: "c2-112", matiere: "technologie", chapitre: "Haute fréquence (HF)", sousChapitre: "Les modulations",
     question: "Qu'est-ce que la modulation de fréquence (FM) ?",
     choix: ["Faire varier la fréquence instantanée de la porteuse en fonction du signal audio", "Faire varier uniquement l'amplitude de la porteuse", "Couper la porteuse à intervalles réguliers", "Transmettre le signal uniquement en courant continu"],
     correct: 0,
@@ -5629,7 +5616,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-113", matiere: "technologie", chapitre: "Haute fréquence (HF)", sousChapitre: "Les modulations", niveau: "confirme",
+    id: "c2-113", matiere: "technologie", chapitre: "Haute fréquence (HF)", sousChapitre: "Les modulations",
     question: "Pourquoi la FM est-elle généralement préférée à l'AM pour les liaisons HF audio professionnelles (micros, in-ear) ?",
     choix: ["Elle est plus résistante aux parasites et interférences d'amplitude, offrant un meilleur rapport signal/bruit", "Elle consomme systématiquement moins de batterie", "Elle ne nécessite aucune antenne", "Elle fonctionne uniquement en basse fréquence audio"],
     correct: 0,
@@ -5638,7 +5625,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-114", matiere: "technologie", chapitre: "Haute fréquence (HF)", sousChapitre: "Les modulations", niveau: "confirme",
+    id: "c2-114", matiere: "technologie", chapitre: "Haute fréquence (HF)", sousChapitre: "Les modulations",
     question: "Qu'appelle-t-on la « porteuse » dans un système de modulation HF ?",
     choix: ["L'onde radio de fréquence élevée et stable qui transporte l'information audio", "Le signal audio basse fréquence lui-même avant modulation", "Le câble reliant le micro à l'émetteur", "La batterie de l'émetteur"],
     correct: 0,
@@ -5647,7 +5634,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-115", matiere: "technologie", chapitre: "Haute fréquence (HF)", sousChapitre: "Les modulations", niveau: "confirme",
+    id: "c2-115", matiere: "technologie", chapitre: "Haute fréquence (HF)", sousChapitre: "Les modulations",
     question: "Dans un récepteur FM, comment le signal audio original est-il reconstitué ?",
     choix: ["Par démodulation, en extrayant les variations de fréquence de la porteuse reçue", "En amplifiant simplement l'amplitude reçue sans traitement", "En convertissant directement la porteuse en lumière", "En supprimant la porteuse sans aucun traitement"],
     correct: 0,
@@ -5656,7 +5643,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-116", matiere: "technologie", chapitre: "Haute fréquence (HF)", sousChapitre: "Les modulations", niveau: "confirme",
+    id: "c2-116", matiere: "technologie", chapitre: "Haute fréquence (HF)", sousChapitre: "Les modulations",
     question: "Pourquoi l'AM est-elle plus sensible aux parasites électriques (orages, moteurs) que la FM ?",
     choix: ["Les parasites perturbent principalement l'amplitude du signal, information directement porteuse du son en AM", "Les parasites n'affectent jamais les ondes radio AM", "L'AM n'utilise aucune porteuse, contrairement à la FM", "La FM est plus sensible aux parasites que l'AM"],
     correct: 0,
@@ -5665,7 +5652,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-117", matiere: "technologie", chapitre: "Haute fréquence (HF)", sousChapitre: "Les modulations", niveau: "confirme",
+    id: "c2-117", matiere: "technologie", chapitre: "Haute fréquence (HF)", sousChapitre: "Les modulations",
     question: "Quel paramètre caractérise l'étendue de variation de fréquence autour de la porteuse en modulation FM ?",
     choix: ["L'excursion (ou déviation) de fréquence", "La tension d'alimentation de l'émetteur", "L'impédance du haut-parleur récepteur", "Le volume du caisson de l'enceinte"],
     correct: 0,
@@ -5674,7 +5661,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-118", matiere: "technologie", chapitre: "Haute fréquence (HF)", sousChapitre: "Les modulations", niveau: "confirme",
+    id: "c2-118", matiere: "technologie", chapitre: "Haute fréquence (HF)", sousChapitre: "Les modulations",
     question: "Pourquoi les systèmes HF professionnels (micros sans fil, in-ear) utilisent-ils presque exclusivement la modulation FM plutôt que l'AM ?",
     choix: ["La FM offre une meilleure immunité au bruit et une qualité audio plus stable, essentielle en conditions de scène", "L'AM est interdite dans tous les pays du monde", "La FM ne nécessite aucun récepteur dédié", "L'AM transporte une bande passante audio plus large que la FM"],
     correct: 0,
@@ -5683,7 +5670,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-119", matiere: "technologie", chapitre: "Haute fréquence (HF)", sousChapitre: "Les modulations", niveau: "confirme",
+    id: "c2-119", matiere: "technologie", chapitre: "Haute fréquence (HF)", sousChapitre: "Les modulations",
     question: "Que risque-t-on si deux émetteurs HF voisins utilisent une porteuse à fréquence trop proche ?",
     choix: ["Des interférences mutuelles (brouillage) dégradant la réception", "Une amélioration automatique de la portée des deux émetteurs", "Aucune conséquence, les porteuses s'additionnent toujours sans problème", "Une augmentation automatique de la puissance de la batterie"],
     correct: 0,
@@ -5692,7 +5679,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-120", matiere: "technologie", chapitre: "Haute fréquence (HF)", sousChapitre: "Les modulations", niveau: "confirme",
+    id: "c2-120", matiere: "technologie", chapitre: "Haute fréquence (HF)", sousChapitre: "Les modulations",
     question: "Pourquoi la modulation (AM ou FM) est-elle nécessaire pour transmettre un son par voie radio, plutôt que d'émettre directement le signal audio basse fréquence ?",
     choix: ["Le signal audio basse fréquence n'est pas adapté à une propagation radio efficace ; il doit être transposé sur une porteuse haute fréquence", "La modulation sert uniquement à amplifier le volume du son", "La modulation permet de supprimer totalement le besoin d'antenne", "Le signal audio ne peut jamais être transporté par aucune porteuse"],
     correct: 0,
@@ -5701,7 +5688,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-121", matiere: "technologie", chapitre: "Haute fréquence (HF)", sousChapitre: "La HF", niveau: "confirme",
+    id: "c2-121", matiere: "technologie", chapitre: "Haute fréquence (HF)", sousChapitre: "La HF",
     question: "Pourquoi les liaisons HF (micros et in-ear sans fil) utilisent-elles des bandes de fréquences réglementées ?",
     choix: ["Pour organiser le partage du spectre radio et limiter les interférences entre utilisateurs", "Parce que la réglementation n'a aucune influence sur la qualité audio", "Pour obliger tous les systèmes à fonctionner uniquement en 100V", "Parce que ces bandes n'ont aucune limite légale"],
     correct: 0,
@@ -5710,7 +5697,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-122", matiere: "technologie", chapitre: "Haute fréquence (HF)", sousChapitre: "La HF", niveau: "confirme",
+    id: "c2-122", matiere: "technologie", chapitre: "Haute fréquence (HF)", sousChapitre: "La HF",
     question: "Que doit vérifier un technicien son avant d'utiliser une liaison HF dans un pays donné ?",
     choix: ["Que la bande de fréquences utilisée est autorisée par la législation locale", "Uniquement la couleur du boîtier de l'émetteur", "Que la tension secteur est de 100V", "Que le haut-parleur a un Qts élevé"],
     correct: 0,
@@ -5719,7 +5706,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-123", matiere: "technologie", chapitre: "Haute fréquence (HF)", sousChapitre: "La HF", niveau: "confirme",
+    id: "c2-123", matiere: "technologie", chapitre: "Haute fréquence (HF)", sousChapitre: "La HF",
     question: "Quel risque principal existe si plusieurs systèmes HF utilisent des fréquences trop proches dans le même lieu ?",
     choix: ["Des interférences mutuelles pouvant provoquer coupures, parasites ou brouillage du signal", "Une amélioration automatique de la portée de tous les systèmes", "Aucun risque, les fréquences proches se complètent toujours", "Une augmentation de la puissance admissible du haut-parleur"],
     correct: 0,
@@ -5728,7 +5715,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-124", matiere: "technologie", chapitre: "Haute fréquence (HF)", sousChapitre: "La HF", niveau: "confirme",
+    id: "c2-124", matiere: "technologie", chapitre: "Haute fréquence (HF)", sousChapitre: "La HF",
     question: "Pourquoi certaines bandes de fréquences HF historiquement utilisées pour les micros sans fil ont-elles pu devenir indisponibles ?",
     choix: ["Parce qu'elles ont été réaffectées à d'autres usages (ex. télévision numérique, téléphonie mobile) par la réglementation", "Parce que les micros HF ne fonctionnent plus du tout depuis leur invention", "Parce que la réglementation interdit tout usage de la HF", "Parce que ces bandes ont été remplacées par la ligne 100V"],
     correct: 0,
@@ -5737,7 +5724,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-125", matiere: "technologie", chapitre: "Haute fréquence (HF)", sousChapitre: "La HF", niveau: "confirme",
+    id: "c2-125", matiere: "technologie", chapitre: "Haute fréquence (HF)", sousChapitre: "La HF",
     question: "Qu'est-ce qu'un scan de fréquences, réalisé avant un événement utilisant de nombreux systèmes HF ?",
     choix: ["Une analyse du spectre radio local pour identifier les fréquences libres et éviter les interférences", "Un réglage de la puissance admissible du haut-parleur", "Une mesure de l'impédance de la ligne 100V", "Un calcul du volume optimal d'un caisson bass-reflex"],
     correct: 0,
@@ -5746,7 +5733,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-126", matiere: "technologie", chapitre: "Haute fréquence (HF)", sousChapitre: "La HF", niveau: "confirme",
+    id: "c2-126", matiere: "technologie", chapitre: "Haute fréquence (HF)", sousChapitre: "La HF",
     question: "Pourquoi la coordination de fréquences est-elle indispensable lorsqu'on utilise un grand nombre de liaisons HF simultanément (ex. théâtre, festival) ?",
     choix: ["Pour attribuer à chaque système une fréquence sans conflit avec les autres émetteurs présents", "Pour réduire uniquement le poids des émetteurs", "Parce que la coordination améliore automatiquement la sensibilité des haut-parleurs", "Parce que chaque émetteur doit obligatoirement utiliser la même fréquence que les autres"],
     correct: 0,
@@ -5755,7 +5742,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-127", matiere: "technologie", chapitre: "Haute fréquence (HF)", sousChapitre: "La HF", niveau: "confirme",
+    id: "c2-127", matiere: "technologie", chapitre: "Haute fréquence (HF)", sousChapitre: "La HF",
     question: "Quel organisme ou autorité définit généralement les bandes de fréquences HF autorisées dans un pays ?",
     choix: ["L'autorité nationale de régulation des fréquences (ex. ARCEP en France)", "Le fabricant du haut-parleur", "L'enseignant d'acoustique de l'établissement", "Le constructeur de câbles audio"],
     correct: 0,
@@ -5764,7 +5751,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-128", matiere: "technologie", chapitre: "Haute fréquence (HF)", sousChapitre: "La HF", niveau: "confirme",
+    id: "c2-128", matiere: "technologie", chapitre: "Haute fréquence (HF)", sousChapitre: "La HF",
     question: "Pourquoi un même matériel HF acheté dans un pays peut-il être illégal à utiliser dans un autre pays ?",
     choix: ["Les bandes de fréquences autorisées pour les liaisons HF diffèrent selon la réglementation de chaque pays", "Le matériel HF fonctionne de manière identique et légale partout dans le monde", "Parce que la tension secteur change uniquement la couleur du son", "Parce que les micros HF n'ont pas besoin d'autorisation nulle part"],
     correct: 0,
@@ -5773,7 +5760,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-129", matiere: "technologie", chapitre: "Haute fréquence (HF)", sousChapitre: "La HF", niveau: "confirme",
+    id: "c2-129", matiere: "technologie", chapitre: "Haute fréquence (HF)", sousChapitre: "La HF",
     question: "Quel est l'intérêt de respecter des zones de garde (espacement) entre les fréquences attribuées à plusieurs émetteurs HF proches ?",
     choix: ["Réduire le risque de produits d'intermodulation et d'interférences entre émetteurs", "Augmenter artificiellement la puissance de chaque émetteur", "Diminuer la qualité audio volontairement", "Permettre l'utilisation de la modulation AM uniquement"],
     correct: 0,
@@ -5782,7 +5769,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "c2-130", matiere: "technologie", chapitre: "Haute fréquence (HF)", sousChapitre: "La HF", niveau: "confirme",
+    id: "c2-130", matiere: "technologie", chapitre: "Haute fréquence (HF)", sousChapitre: "La HF",
     question: "Pourquoi un technicien son doit-il rester vigilant sur l'évolution de la réglementation des fréquences HF ?",
     choix: ["Parce que certaines bandes peuvent être réattribuées ou restreintes avec le temps, rendant certains équipements non conformes", "Parce que la réglementation ne change jamais une fois fixée", "Parce que cela ne concerne que la ligne 100V", "Parce que la réglementation ne s'applique qu'aux haut-parleurs filaires"],
     correct: 0,
@@ -5791,7 +5778,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-1", matiere: "technologie", chapitre: "Supports", sousChapitre: "Bande magnétique", niveau: "debutant",
+    id: "d2-1", matiere: "technologie", chapitre: "Supports", sousChapitre: "Bande magnétique",
     question: "Comment le signal audio est-il stocké sur une bande magnétique ?",
     choix: ["Par magnétisation rémanente d'une couche d'oxyde", "Par gravure d'un sillon mécanique", "Par micro-cavités lues par laser", "Par charge électrostatique de la bande"],
     correct: 0,
@@ -5800,7 +5787,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-2", matiere: "technologie", chapitre: "Supports", sousChapitre: "Bande magnétique", niveau: "debutant",
+    id: "d2-2", matiere: "technologie", chapitre: "Supports", sousChapitre: "Bande magnétique",
     question: "Quel élément permet de lire les informations enregistrées sur une bande magnétique ?",
     choix: ["Une tête de lecture à induction", "Une cellule piézoélectrique", "Un faisceau laser", "Un capteur capacitif"],
     correct: 0,
@@ -5809,7 +5796,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-3", matiere: "technologie", chapitre: "Supports", sousChapitre: "Bande magnétique", niveau: "debutant",
+    id: "d2-3", matiere: "technologie", chapitre: "Supports", sousChapitre: "Bande magnétique",
     question: "Quel phénomène physique est à la base de l'enregistrement magnétique ?",
     choix: ["L'aimantation rémanente des particules d'oxyde", "La diffraction de la lumière", "La polarisation électrique du support", "La résonance mécanique du support"],
     correct: 0,
@@ -5818,7 +5805,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-4", matiere: "technologie", chapitre: "Supports", sousChapitre: "Bande magnétique", niveau: "debutant",
+    id: "d2-4", matiere: "technologie", chapitre: "Supports", sousChapitre: "Bande magnétique",
     question: "Que se passe-t-il si la vitesse de défilement de la bande diminue à la lecture par rapport à l'enregistrement ?",
     choix: ["Le son est restitué plus grave et plus lent", "Le son est restitué plus aigu et plus rapide", "Le niveau sonore diminue sans changer la hauteur", "Aucun effet audible"],
     correct: 0,
@@ -5827,7 +5814,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-5", matiere: "technologie", chapitre: "Supports", sousChapitre: "Bande magnétique", niveau: "debutant",
+    id: "d2-5", matiere: "technologie", chapitre: "Supports", sousChapitre: "Bande magnétique",
     question: "Qu'est-ce que le « souffle » caractéristique des bandes magnétiques ?",
     choix: ["Un bruit de fond dû à la structure granulaire de l'oxyde magnétique", "Une distorsion harmonique due à la tête de lecture", "Un écho causé par la réflexion du signal", "Une saturation du signal numérique"],
     correct: 0,
@@ -5836,7 +5823,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-6", matiere: "technologie", chapitre: "Supports", sousChapitre: "Bande magnétique", niveau: "debutant",
+    id: "d2-6", matiere: "technologie", chapitre: "Supports", sousChapitre: "Bande magnétique",
     question: "Quel système a été développé pour réduire le bruit de fond des enregistrements analogiques sur bande ?",
     choix: ["Le système Dolby de réduction de bruit", "La correction RIAA", "Le codage EFM", "La modulation PCM"],
     correct: 0,
@@ -5845,7 +5832,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-7", matiere: "technologie", chapitre: "Supports", sousChapitre: "Bande magnétique", niveau: "debutant",
+    id: "d2-7", matiere: "technologie", chapitre: "Supports", sousChapitre: "Bande magnétique",
     question: "Qu'est-ce que le « print-through » (transfert magnétique) sur une bande ?",
     choix: ["Une légère aimantation parasite transférée entre deux couches adjacentes de bande enroulée", "Une usure mécanique du revêtement", "Une perte de synchronisation entre pistes", "Une saturation du signal lors de l'enregistrement"],
     correct: 0,
@@ -5854,7 +5841,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-8", matiere: "technologie", chapitre: "Supports", sousChapitre: "Bande magnétique", niveau: "debutant",
+    id: "d2-8", matiere: "technologie", chapitre: "Supports", sousChapitre: "Bande magnétique",
     question: "Quel paramètre influence directement la bande passante restituée par un enregistrement sur bande magnétique ?",
     choix: ["La vitesse de défilement de la bande", "La couleur du support", "La tension d'alimentation du moteur", "Le diamètre de la bobine"],
     correct: 0,
@@ -5863,7 +5850,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-9", matiere: "technologie", chapitre: "Supports", sousChapitre: "Bande magnétique", niveau: "debutant",
+    id: "d2-9", matiere: "technologie", chapitre: "Supports", sousChapitre: "Bande magnétique",
     question: "Sur un support multipiste analogique, à quoi correspond une « piste » ?",
     choix: ["Une zone longitudinale de la bande dédiée à un canal audio", "Une zone temporelle de quelques secondes", "Une fréquence particulière du spectre", "Un niveau de volume déterminé"],
     correct: 0,
@@ -5872,7 +5859,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-10", matiere: "technologie", chapitre: "Supports", sousChapitre: "Bande magnétique", niveau: "debutant",
+    id: "d2-10", matiere: "technologie", chapitre: "Supports", sousChapitre: "Bande magnétique",
     question: "Pourquoi une bande magnétique ancienne peut-elle perdre en qualité sonore avec le temps ?",
     choix: ["La démagnétisation progressive des particules d'oxyde réduit le signal enregistré", "Le format numérique devient obsolète", "La vitesse de lecture augmente naturellement", "Le laser de lecture s'use"],
     correct: 0,
@@ -5881,7 +5868,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-11", matiere: "technologie", chapitre: "Supports", sousChapitre: "Vinyle", niveau: "debutant",
+    id: "d2-11", matiere: "technologie", chapitre: "Supports", sousChapitre: "Vinyle",
     question: "Comment le signal audio est-il physiquement inscrit sur un disque vinyle ?",
     choix: ["Sous forme d'un sillon gravé modulé en amplitude et en fréquence", "Sous forme de micro-cavités numériques", "Par magnétisation d'une couche d'oxyde", "Par un réseau de trous perforés"],
     correct: 0,
@@ -5890,7 +5877,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-12", matiere: "technologie", chapitre: "Supports", sousChapitre: "Vinyle", niveau: "debutant",
+    id: "d2-12", matiere: "technologie", chapitre: "Supports", sousChapitre: "Vinyle",
     question: "Quel élément transforme les vibrations mécaniques de l'aiguille en signal électrique ?",
     choix: ["La cellule (cartouche) de lecture", "Le moteur du plateau", "Le bras de lecture seul", "Le pré-amplificateur phono uniquement"],
     correct: 0,
@@ -5899,7 +5886,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-13", matiere: "technologie", chapitre: "Supports", sousChapitre: "Vinyle", niveau: "debutant",
+    id: "d2-13", matiere: "technologie", chapitre: "Supports", sousChapitre: "Vinyle",
     question: "Quelles sont les vitesses de rotation standard d'un disque vinyle ?",
     choix: ["33, 45 et 78 tours par minute", "16, 32 et 64 tours par minute", "45, 60 et 90 tours par minute", "20, 40 et 80 tours par minute"],
     correct: 0,
@@ -5908,7 +5895,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-14", matiere: "technologie", chapitre: "Supports", sousChapitre: "Vinyle", niveau: "debutant",
+    id: "d2-14", matiere: "technologie", chapitre: "Supports", sousChapitre: "Vinyle",
     question: "Pourquoi applique-t-on la correction RIAA lors de la gravure et de la lecture d'un vinyle ?",
     choix: ["Pour limiter l'amplitude du sillon aux basses fréquences et réduire le bruit aux aiguës", "Pour augmenter artificiellement la durée du disque", "Pour synchroniser les deux canaux stéréo", "Pour convertir le signal analogique en numérique"],
     correct: 0,
@@ -5917,7 +5904,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-15", matiere: "technologie", chapitre: "Supports", sousChapitre: "Vinyle", niveau: "debutant",
+    id: "d2-15", matiere: "technologie", chapitre: "Supports", sousChapitre: "Vinyle",
     question: "Comment la stéréophonie est-elle encodée dans le sillon d'un disque vinyle ?",
     choix: ["Par la modulation de deux flancs du sillon inclinés à 45°", "Par deux sillons parallèles distincts", "Par alternance temporelle rapide des canaux", "Par deux fréquences porteuses différentes"],
     correct: 0,
@@ -5926,7 +5913,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-16", matiere: "technologie", chapitre: "Supports", sousChapitre: "Vinyle", niveau: "debutant",
+    id: "d2-16", matiere: "technologie", chapitre: "Supports", sousChapitre: "Vinyle",
     question: "Quel est l'effet principal de l'usure du sillon sur la qualité sonore d'un vinyle ?",
     choix: ["Une augmentation du bruit de surface et une perte de détail dans les aigus", "Une augmentation de la dynamique sonore", "Une meilleure séparation stéréo", "Une réduction du bruit de fond"],
     correct: 0,
@@ -5935,7 +5922,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-17", matiere: "technologie", chapitre: "Supports", sousChapitre: "Vinyle", niveau: "debutant",
+    id: "d2-17", matiere: "technologie", chapitre: "Supports", sousChapitre: "Vinyle",
     question: "Quel matériau compose généralement la pointe de lecture en contact avec le sillon ?",
     choix: ["Un diamant taillé", "Un acier inoxydable", "Un oxyde de fer", "Une céramique piézoélectrique uniquement"],
     correct: 0,
@@ -5944,7 +5931,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-18", matiere: "technologie", chapitre: "Supports", sousChapitre: "Vinyle", niveau: "debutant",
+    id: "d2-18", matiere: "technologie", chapitre: "Supports", sousChapitre: "Vinyle",
     question: "Pourquoi la dynamique sonore d'un disque vinyle est-elle limitée par rapport à un support numérique ?",
     choix: ["L'amplitude du sillon est contrainte par l'espacement nécessaire entre les spires", "Le vinyle ne peut pas restituer les basses fréquences", "La cellule de lecture limite la bande passante à 1 kHz", "Le moteur du plateau impose une limite de niveau"],
     correct: 0,
@@ -5953,7 +5940,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-19", matiere: "technologie", chapitre: "Supports", sousChapitre: "Vinyle", niveau: "debutant",
+    id: "d2-19", matiere: "technologie", chapitre: "Supports", sousChapitre: "Vinyle",
     question: "Qu'est-ce qui différencie une cellule magnétique (MM) d'une cellule à bobine mobile (MC) ?",
     choix: ["L'élément mobile porte soit un aimant, soit une bobine, modifiant le niveau de sortie et la sensibilité", "La cellule MC lit uniquement les disques mono", "La cellule MM nécessite un laser additionnel", "La cellule MC ne fonctionne qu'à 78 tours/min"],
     correct: 0,
@@ -5962,7 +5949,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-20", matiere: "technologie", chapitre: "Supports", sousChapitre: "Vinyle", niveau: "debutant",
+    id: "d2-20", matiere: "technologie", chapitre: "Supports", sousChapitre: "Vinyle",
     question: "Pourquoi un sillon vinyle gravé plus près du centre du disque pose-t-il un défi de qualité sonore ?",
     choix: ["La vitesse linéaire de lecture diminue, réduisant la résolution des hautes fréquences", "Le sillon devient plus large", "La cellule chauffe davantage", "Le niveau sonore augmente automatiquement"],
     correct: 0,
@@ -5971,7 +5958,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-21", matiere: "technologie", chapitre: "Supports", sousChapitre: "CD-ROM", niveau: "debutant",
+    id: "d2-21", matiere: "technologie", chapitre: "Supports", sousChapitre: "CD-ROM",
     question: "Quelle est la fréquence d'échantillonnage standard du CD audio ?",
     choix: ["44,1 kHz", "48 kHz", "96 kHz", "22,05 kHz"],
     correct: 0,
@@ -5980,7 +5967,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-22", matiere: "technologie", chapitre: "Supports", sousChapitre: "CD-ROM", niveau: "debutant",
+    id: "d2-22", matiere: "technologie", chapitre: "Supports", sousChapitre: "CD-ROM",
     question: "Quelle est la résolution (profondeur de bits) du CD audio standard ?",
     choix: ["16 bits", "24 bits", "8 bits", "32 bits"],
     correct: 0,
@@ -5989,7 +5976,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-23", matiere: "technologie", chapitre: "Supports", sousChapitre: "CD-ROM", niveau: "debutant",
+    id: "d2-23", matiere: "technologie", chapitre: "Supports", sousChapitre: "CD-ROM",
     question: "Comment l'information est-elle physiquement stockée sur un CD ?",
     choix: ["Sous forme de micro-cavités (pits) lues optiquement par un laser", "Sous forme d'un sillon mécanique modulé", "Par magnétisation d'une couche d'oxyde", "Par des charges électrostatiques"],
     correct: 0,
@@ -5998,7 +5985,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-24", matiere: "technologie", chapitre: "Supports", sousChapitre: "CD-ROM", niveau: "debutant",
+    id: "d2-24", matiere: "technologie", chapitre: "Supports", sousChapitre: "CD-ROM",
     question: "Quel composant du lecteur CD permet la lecture des données sans contact mécanique direct ?",
     choix: ["Un faisceau laser", "Une tête à induction", "Une cellule piézoélectrique", "Une pointe en diamant"],
     correct: 0,
@@ -6007,7 +5994,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-25", matiere: "technologie", chapitre: "Supports", sousChapitre: "CD-ROM", niveau: "debutant",
+    id: "d2-25", matiere: "technologie", chapitre: "Supports", sousChapitre: "CD-ROM",
     question: "Quel est le diamètre standard d'un CD audio ?",
     choix: ["12 centimètres", "8 centimètres", "15 centimètres", "20 centimètres"],
     correct: 0,
@@ -6016,7 +6003,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-26", matiere: "technologie", chapitre: "Supports", sousChapitre: "CD-ROM", niveau: "debutant",
+    id: "d2-26", matiere: "technologie", chapitre: "Supports", sousChapitre: "CD-ROM",
     question: "À quoi sert le codage de correction d'erreur CIRC utilisé sur le CD ?",
     choix: ["À détecter et corriger les erreurs de lecture dues aux rayures ou poussières", "À compresser le signal audio pour gagner de l'espace", "À synchroniser l'horloge du lecteur", "À ajouter des canaux audio supplémentaires"],
     correct: 0,
@@ -6025,7 +6012,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-27", matiere: "technologie", chapitre: "Supports", sousChapitre: "CD-ROM", niveau: "debutant",
+    id: "d2-27", matiere: "technologie", chapitre: "Supports", sousChapitre: "CD-ROM",
     question: "Quelle est la durée maximale approximative d'un CD audio standard ?",
     choix: ["Environ 74 à 80 minutes", "Environ 30 minutes", "Environ 120 minutes", "Environ 180 minutes"],
     correct: 0,
@@ -6034,7 +6021,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-28", matiere: "technologie", chapitre: "Supports", sousChapitre: "CD-ROM", niveau: "debutant",
+    id: "d2-28", matiere: "technologie", chapitre: "Supports", sousChapitre: "CD-ROM",
     question: "Pourquoi le CD audio n'est-il pas sujet à l'usure mécanique comme un vinyle ?",
     choix: ["La lecture se fait sans contact physique, par un faisceau laser", "Le CD est fabriqué dans un matériau indestructible", "La vitesse de lecture est très faible", "Le CD ne tourne pas pendant la lecture"],
     correct: 0,
@@ -6043,7 +6030,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-29", matiere: "technologie", chapitre: "Supports", sousChapitre: "CD-ROM", niveau: "debutant",
+    id: "d2-29", matiere: "technologie", chapitre: "Supports", sousChapitre: "CD-ROM",
     question: "Quel format audio sans perte correspond au standard du CD audio (Red Book) ?",
     choix: ["Un flux PCM linéaire non compressé", "Un flux MP3 à débit variable", "Un flux AAC compressé", "Un flux Dante sur IP"],
     correct: 0,
@@ -6052,7 +6039,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-30", matiere: "technologie", chapitre: "Supports", sousChapitre: "CD-ROM", niveau: "debutant",
+    id: "d2-30", matiere: "technologie", chapitre: "Supports", sousChapitre: "CD-ROM",
     question: "Pourquoi le choix de 44,1 kHz comme fréquence d'échantillonnage du CD est-il lié au théorème de Shannon-Nyquist ?",
     choix: ["Il permet de restituer fidèlement les fréquences audibles jusqu'à environ 20 kHz", "Il correspond exactement à la fréquence du secteur électrique", "Il minimise la taille des fichiers sans aucune perte d'information", "Il a été choisi uniquement pour des raisons de brevet"],
     correct: 0,
@@ -6061,7 +6048,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-31", matiere: "technologie", chapitre: "Supports", sousChapitre: "Streaming", niveau: "debutant",
+    id: "d2-31", matiere: "technologie", chapitre: "Supports", sousChapitre: "Streaming",
     question: "Comment l'audio est-il généralement transmis lors d'un streaming musical ?",
     choix: ["En flux continu via un réseau, avec adaptation dynamique au débit disponible", "Par téléchargement complet du fichier avant toute écoute", "Par transmission radio analogique", "Par gravure temporaire sur support physique"],
     correct: 0,
@@ -6070,7 +6057,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-32", matiere: "technologie", chapitre: "Supports", sousChapitre: "Streaming", niveau: "debutant",
+    id: "d2-32", matiere: "technologie", chapitre: "Supports", sousChapitre: "Streaming",
     question: "Quel type de codage est généralement utilisé pour le streaming audio grand public ?",
     choix: ["Un codage avec perte (lossy), comme AAC ou MP3", "Un codage sans perte uniquement, comme le PCM brut", "Un codage analogique modulé en fréquence", "Un codage identique à celui du CD"],
     correct: 0,
@@ -6079,7 +6066,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-33", matiere: "technologie", chapitre: "Supports", sousChapitre: "Streaming", niveau: "debutant",
+    id: "d2-33", matiere: "technologie", chapitre: "Supports", sousChapitre: "Streaming",
     question: "Qu'est-ce que le « débit adaptatif » (adaptive bitrate) en streaming ?",
     choix: ["Un ajustement automatique de la qualité audio selon la bande passante disponible", "Une augmentation continue et fixe de la qualité audio", "Une conversion automatique en format vinyle", "Un enregistrement local permanent du flux"],
     correct: 0,
@@ -6088,7 +6075,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-34", matiere: "technologie", chapitre: "Supports", sousChapitre: "Streaming", niveau: "debutant",
+    id: "d2-34", matiere: "technologie", chapitre: "Supports", sousChapitre: "Streaming",
     question: "Pourquoi un morceau en streaming peut-il subir des coupures ou du « buffering » ?",
     choix: ["Le débit du réseau est temporairement insuffisant pour alimenter la lecture en continu", "Le fichier audio est corrompu définitivement", "Le serveur convertit le signal en analogique", "La fréquence d'échantillonnage change en cours de lecture"],
     correct: 0,
@@ -6097,7 +6084,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-35", matiere: "technologie", chapitre: "Supports", sousChapitre: "Streaming", niveau: "debutant",
+    id: "d2-35", matiere: "technologie", chapitre: "Supports", sousChapitre: "Streaming",
     question: "Qu'est-ce qu'un DRM (gestion des droits numériques) dans le cadre du streaming ?",
     choix: ["Un mécanisme de protection limitant la copie ou l'usage non autorisé du contenu", "Un format de compression audio sans perte", "Un protocole de synchronisation d'horloge", "Un type de câble numérique"],
     correct: 0,
@@ -6106,7 +6093,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-36", matiere: "technologie", chapitre: "Supports", sousChapitre: "Streaming", niveau: "debutant",
+    id: "d2-36", matiere: "technologie", chapitre: "Supports", sousChapitre: "Streaming",
     question: "Quel est un avantage du streaming par rapport à un support physique comme le CD ?",
     choix: ["L'accès immédiat à un catalogue sans possession physique du média", "Une qualité audio systématiquement supérieure", "L'absence totale de besoin de connexion internet", "Une latence réseau nulle garantie"],
     correct: 0,
@@ -6115,7 +6102,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-37", matiere: "technologie", chapitre: "Supports", sousChapitre: "Streaming", niveau: "debutant",
+    id: "d2-37", matiere: "technologie", chapitre: "Supports", sousChapitre: "Streaming",
     question: "Qu'est-ce que la « mise en tampon » (buffer) en streaming audio ?",
     choix: ["Un stockage temporaire de données reçues en avance pour lisser la lecture", "Une sauvegarde permanente du morceau sur le serveur", "Une compression supplémentaire du signal", "Une synchronisation avec une horloge externe"],
     correct: 0,
@@ -6124,7 +6111,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-38", matiere: "technologie", chapitre: "Supports", sousChapitre: "Streaming", niveau: "debutant",
+    id: "d2-38", matiere: "technologie", chapitre: "Supports", sousChapitre: "Streaming",
     question: "Pourquoi le streaming utilise-t-il majoritairement des codecs avec perte plutôt que du PCM brut ?",
     choix: ["Pour réduire le débit nécessaire et s'adapter aux contraintes de bande passante", "Parce que le PCM brut n'existe pas en streaming", "Parce que les codecs avec perte offrent une meilleure fidélité", "Parce que cela élimine totalement le besoin de réseau"],
     correct: 0,
@@ -6133,7 +6120,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-39", matiere: "technologie", chapitre: "Supports", sousChapitre: "Streaming", niveau: "debutant",
+    id: "d2-39", matiere: "technologie", chapitre: "Supports", sousChapitre: "Streaming",
     question: "Quel protocole de transport réseau est couramment associé au streaming audio en temps réel ?",
     choix: ["Des protocoles basés sur HTTP ou des protocoles dédiés comme RTP", "Le MIDI", "L'AES/EBU", "Le S/PDIF"],
     correct: 0,
@@ -6142,7 +6129,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-40", matiere: "technologie", chapitre: "Supports", sousChapitre: "Streaming", niveau: "debutant",
+    id: "d2-40", matiere: "technologie", chapitre: "Supports", sousChapitre: "Streaming",
     question: "Quelle différence majeure existe entre le streaming et la lecture d'un fichier téléchargé localement ?",
     choix: ["Le streaming dépend en continu d'une connexion réseau active pendant l'écoute", "Le streaming n'utilise jamais de compression", "Le fichier téléchargé nécessite toujours une connexion internet", "Le streaming offre toujours une meilleure qualité audio"],
     correct: 0,
@@ -6151,7 +6138,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-41", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Câbles numériques", niveau: "debutant",
+    id: "d2-41", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Câbles numériques",
     question: "Qu'est-ce qui différencie fondamentalement un câble numérique audio d'un câble analogique ?",
     choix: ["Il transporte des trames de données binaires plutôt qu'un signal continu", "Il transporte uniquement du courant continu", "Il ne peut transmettre qu'un seul canal", "Il nécessite obligatoirement une fibre optique"],
     correct: 0,
@@ -6160,7 +6147,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-42", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Câbles numériques", niveau: "debutant",
+    id: "d2-42", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Câbles numériques",
     question: "Quel connecteur est typiquement utilisé pour une liaison AES/EBU ?",
     choix: ["Un connecteur XLR", "Un connecteur RCA", "Un connecteur Toslink", "Un connecteur BNC uniquement"],
     correct: 0,
@@ -6169,7 +6156,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-43", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Câbles numériques", niveau: "debutant",
+    id: "d2-43", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Câbles numériques",
     question: "Quels sont les deux supports physiques possibles pour une liaison S/PDIF ?",
     choix: ["Coaxial (RCA) ou optique (Toslink)", "XLR ou RJ45 uniquement", "Fibre optique ou ondes radio", "Jack 6,35 mm ou USB"],
     correct: 0,
@@ -6178,7 +6165,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-44", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Câbles numériques", niveau: "debutant",
+    id: "d2-44", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Câbles numériques",
     question: "Quelle est l'impédance caractéristique standard d'une liaison AES/EBU sur câble symétrique ?",
     choix: ["110 ohms", "50 ohms", "600 ohms", "8 ohms"],
     correct: 0,
@@ -6187,7 +6174,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-45", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Câbles numériques", niveau: "debutant",
+    id: "d2-45", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Câbles numériques",
     question: "Quelle est l'impédance caractéristique typique d'une liaison S/PDIF coaxiale ?",
     choix: ["75 ohms", "110 ohms", "300 ohms", "16 ohms"],
     correct: 0,
@@ -6196,7 +6183,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-46", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Câbles numériques", niveau: "debutant",
+    id: "d2-46", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Câbles numériques",
     question: "Quel type de connecteur et de câble est utilisé pour un réseau audio sur Ethernet ?",
     choix: ["Un connecteur RJ45 sur paires torsadées", "Un connecteur XLR sur câble symétrique", "Un connecteur RCA sur câble coaxial", "Un connecteur Toslink sur fibre plastique"],
     correct: 0,
@@ -6205,7 +6192,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-47", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Câbles numériques", niveau: "debutant",
+    id: "d2-47", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Câbles numériques",
     question: "Pourquoi un câble numérique optique (Toslink) est-il insensible aux interférences électromagnétiques ?",
     choix: ["Le signal est transmis sous forme de lumière et non de courant électrique", "Le câble est systématiquement blindé en métal", "Le signal y est toujours analogique", "La fibre optique conduit l'électricité différemment"],
     correct: 0,
@@ -6214,7 +6201,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-48", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Câbles numériques", niveau: "debutant",
+    id: "d2-48", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Câbles numériques",
     question: "Quel avantage offre une liaison symétrique comme l'AES/EBU par rapport à une liaison asymétrique ?",
     choix: ["Une meilleure immunité aux bruits parasites sur de longues distances", "Une bande passante audio illimitée", "Une compatibilité directe avec le MIDI", "Une suppression totale du besoin de synchronisation"],
     correct: 0,
@@ -6223,7 +6210,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-49", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Câbles numériques", niveau: "debutant",
+    id: "d2-49", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Câbles numériques",
     question: "Qu'est-ce qu'une « trame » dans le contexte d'une liaison numérique audio ?",
     choix: ["Un paquet structuré de bits regroupant les données audio et des informations de contrôle", "Un signal analogique continu modulé en amplitude", "Une onde sonore captée par un microphone", "Un câble physique unique"],
     correct: 0,
@@ -6232,7 +6219,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-50", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Câbles numériques", niveau: "debutant",
+    id: "d2-50", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Câbles numériques",
     question: "Pourquoi ne peut-on pas mélanger directement un signal AES/EBU et un signal S/PDIF sans adaptation ?",
     choix: ["Leurs niveaux électriques et impédances de ligne diffèrent", "Ils utilisent des fréquences d'échantillonnage incompatibles par nature", "L'un transporte de la vidéo et l'autre de l'audio", "Le S/PDIF ne transporte aucune donnée numérique"],
     correct: 0,
@@ -6241,7 +6228,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-51", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Protocoles audio", niveau: "debutant",
+    id: "d2-51", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Protocoles audio",
     question: "Que signifie le sigle MADI dans le contexte des protocoles audio ?",
     choix: ["Multichannel Audio Digital Interface", "Modular Audio Data Integration", "Multiple Analog Digital Interconnect", "Master Audio Device Interface"],
     correct: 0,
@@ -6250,7 +6237,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-52", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Protocoles audio", niveau: "debutant",
+    id: "d2-52", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Protocoles audio",
     question: "Combien de canaux audio le protocole MADI peut-il transporter au maximum ?",
     choix: ["64 canaux", "16 canaux", "128 canaux", "8 canaux"],
     correct: 0,
@@ -6259,7 +6246,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-53", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Protocoles audio", niveau: "debutant",
+    id: "d2-53", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Protocoles audio",
     question: "Sur quel support physique le protocole Dante transporte-t-il généralement l'audio ?",
     choix: ["Un réseau Ethernet standard", "Un câble coaxial dédié uniquement", "Une liaison radio sans fil", "Une fibre optique propriétaire exclusivement"],
     correct: 0,
@@ -6268,7 +6255,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-54", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Protocoles audio", niveau: "debutant",
+    id: "d2-54", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Protocoles audio",
     question: "Quel est l'un des principaux avantages du protocole AVB par rapport à un réseau Ethernet classique non géré ?",
     choix: ["Il garantit la bande passante et la synchronisation grâce à des mécanismes de qualité de service", "Il ne nécessite aucun switch réseau", "Il transporte uniquement un seul canal audio", "Il remplace totalement les connecteurs XLR"],
     correct: 0,
@@ -6277,7 +6264,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-55", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Protocoles audio", niveau: "debutant",
+    id: "d2-55", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Protocoles audio",
     question: "Quel protocole audio numérique est le plus ancien parmi AES/EBU, Dante et AVB ?",
     choix: ["AES/EBU", "Dante", "AVB", "AES67"],
     correct: 0,
@@ -6286,7 +6273,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-56", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Protocoles audio", niveau: "debutant",
+    id: "d2-56", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Protocoles audio",
     question: "Quel support physique peut être utilisé pour transporter le MADI ?",
     choix: ["Coaxial BNC 75 ohms ou fibre optique", "Uniquement RJ45", "Uniquement XLR", "Uniquement Toslink"],
     correct: 0,
@@ -6295,7 +6282,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-57", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Protocoles audio", niveau: "debutant",
+    id: "d2-57", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Protocoles audio",
     question: "Qu'est-ce qui distingue principalement Dante et AVB d'AES/EBU ou S/PDIF ?",
     choix: ["Ils transportent de nombreux canaux audio simultanément sur un réseau IP/Ethernet", "Ils ne transmettent qu'un seul canal à la fois", "Ils sont uniquement analogiques", "Ils nécessitent un câble coaxial dédié par canal"],
     correct: 0,
@@ -6304,7 +6291,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-58", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Protocoles audio", niveau: "debutant",
+    id: "d2-58", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Protocoles audio",
     question: "Quel protocole a été normalisé pour permettre l'interopérabilité de l'audio sur IP entre différents fabricants ?",
     choix: ["AES67", "MADI", "MIDI", "Toslink"],
     correct: 0,
@@ -6313,7 +6300,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-59", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Protocoles audio", niveau: "debutant",
+    id: "d2-59", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Protocoles audio",
     question: "Quel critère permet de comparer objectivement les protocoles audio numériques comme Dante, AVB et MADI ?",
     choix: ["Le nombre de canaux, la latence et le support physique utilisé", "La couleur des câbles utilisés", "Le fabricant exclusif de chaque protocole", "Le prix d'achat du microphone"],
     correct: 0,
@@ -6322,7 +6309,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-60", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Protocoles audio", niveau: "debutant",
+    id: "d2-60", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Protocoles audio",
     question: "Pourquoi la latence est-elle un critère important dans le choix d'un protocole audio numérique pour une prestation live ?",
     choix: ["Un délai trop important entre le son produit et le son restitué est perceptible et gênant", "Elle affecte uniquement la qualité des basses fréquences", "Elle n'a aucun impact en situation de concert", "Elle ne concerne que les enregistrements studio"],
     correct: 0,
@@ -6331,7 +6318,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-61", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Protocoles non audio", niveau: "debutant",
+    id: "d2-61", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Protocoles non audio",
     question: "Que transportent des protocoles comme Ethernet, OSC ou les bus de contrôle propriétaires dans une installation son ?",
     choix: ["Des données de commande ou de supervision, sans signal audio direct", "Uniquement le signal audio numérisé", "Uniquement de l'alimentation électrique", "Uniquement des signaux vidéo haute définition"],
     correct: 0,
@@ -6340,7 +6327,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-62", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Protocoles non audio", niveau: "debutant",
+    id: "d2-62", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Protocoles non audio",
     question: "Que signifie le sigle OSC utilisé pour la communication entre logiciels et contrôleurs ?",
     choix: ["Open Sound Control", "Optical Signal Converter", "Output Synchronization Clock", "Operational Sound Command"],
     correct: 0,
@@ -6349,7 +6336,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-63", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Protocoles non audio", niveau: "debutant",
+    id: "d2-63", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Protocoles non audio",
     question: "Sur quel type de réseau le protocole OSC est-il généralement transporté ?",
     choix: ["Un réseau IP, souvent via UDP", "Une liaison AES/EBU dédiée", "Un câble coaxial MADI", "Une fibre Toslink"],
     correct: 0,
@@ -6358,7 +6345,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-64", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Protocoles non audio", niveau: "debutant",
+    id: "d2-64", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Protocoles non audio",
     question: "Quel protocole de contrôle lumière est couramment utilisé en complément des protocoles audio sur un plateau ?",
     choix: ["Le DMX", "Le MADI", "L'AES67", "Le S/PDIF"],
     correct: 0,
@@ -6367,7 +6354,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-65", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Protocoles non audio", niveau: "debutant",
+    id: "d2-65", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Protocoles non audio",
     question: "Pourquoi utilise-t-on des protocoles de contrôle distincts des protocoles audio dans un système son ?",
     choix: ["Pour superviser et piloter les équipements sans surcharger les liaisons dédiées au signal audio", "Parce que l'audio ne peut jamais transiter sur un réseau IP", "Parce que les protocoles de contrôle remplacent entièrement l'audio", "Parce que cela supprime le besoin de synchronisation d'horloge"],
     correct: 0,
@@ -6376,7 +6363,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-66", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Protocoles non audio", niveau: "debutant",
+    id: "d2-66", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Protocoles non audio",
     question: "Quel avantage offre l'utilisation d'Ethernet pour transporter à la fois des données de contrôle et de l'audio sur un même réseau ?",
     choix: ["La mutualisation de l'infrastructure réseau et la simplification du câblage", "La suppression totale de toute latence", "L'impossibilité de toute interférence entre flux", "Une garantie automatique de qualité audio supérieure"],
     correct: 0,
@@ -6385,7 +6372,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-67", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Protocoles non audio", niveau: "debutant",
+    id: "d2-67", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Protocoles non audio",
     question: "Qu'est-ce qu'ArtNet dans le contexte des protocoles de contrôle sur un plateau ?",
     choix: ["Un protocole transportant des données DMX sur un réseau Ethernet/IP", "Un codec de compression audio", "Une norme de câblage AES/EBU", "Un protocole de synchronisation d'horloge audio"],
     correct: 0,
@@ -6394,7 +6381,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-68", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Protocoles non audio", niveau: "debutant",
+    id: "d2-68", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Protocoles non audio",
     question: "Pourquoi un bus de contrôle propriétaire peut-il poser un problème d'interopérabilité ?",
     choix: ["Il n'est compatible qu'avec le matériel d'un même fabricant", "Il ne peut transporter aucune donnée", "Il nécessite toujours une fibre optique", "Il remplace systématiquement l'audio numérique"],
     correct: 0,
@@ -6403,7 +6390,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-69", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Protocoles non audio", niveau: "debutant",
+    id: "d2-69", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Protocoles non audio",
     question: "Quel type de données transite typiquement sur un bus de supervision dans une régie son ?",
     choix: ["Des commandes de réglage et des informations d'état des équipements", "Le signal audio final destiné au public", "Le flux vidéo de la régie uniquement", "L'alimentation électrique des enceintes"],
     correct: 0,
@@ -6412,7 +6399,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-70", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Protocoles non audio", niveau: "debutant",
+    id: "d2-70", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Protocoles non audio",
     question: "En quoi un protocole de contrôle comme OSC se distingue-t-il du MIDI ?",
     choix: ["OSC transite sur IP avec une structure de messages plus flexible et un adressage par chaînes de texte", "OSC ne peut piloter que des synthétiseurs", "OSC transporte directement un signal audio", "OSC est strictement identique au MIDI dans sa structure"],
     correct: 0,
@@ -6421,7 +6408,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-71", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Généralités des liaisons numériques", niveau: "confirme",
+    id: "d2-71", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Généralités des liaisons numériques",
     question: "Pourquoi une liaison numérique nécessite-t-elle une horloge commune entre émetteur et récepteur ?",
     choix: ["Pour maintenir la synchronisation des trames binaires et éviter toute perte d'information", "Pour augmenter artificiellement le débit binaire", "Pour convertir le signal en analogique", "Pour réduire la consommation électrique des appareils"],
     correct: 0,
@@ -6430,7 +6417,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-72", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Généralités des liaisons numériques", niveau: "confirme",
+    id: "d2-72", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Généralités des liaisons numériques",
     question: "Que se passe-t-il en cas de dérive entre les horloges de l'émetteur et du récepteur sur une liaison numérique ?",
     choix: ["Des erreurs de synchronisation, des clics ou des pertes d'échantillons apparaissent", "Le débit binaire double automatiquement", "Le signal devient automatiquement analogique", "La qualité audio s'améliore légèrement"],
     correct: 0,
@@ -6439,7 +6426,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-73", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Généralités des liaisons numériques", niveau: "confirme",
+    id: "d2-73", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Généralités des liaisons numériques",
     question: "Comment se calcule le débit binaire brut d'un signal audio numérique mono non compressé ?",
     choix: ["En multipliant la fréquence d'échantillonnage par la résolution en bits", "En divisant la fréquence d'échantillonnage par la résolution en bits", "En additionnant la fréquence et la résolution", "En multipliant uniquement par le nombre de canaux"],
     correct: 0,
@@ -6448,7 +6435,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-74", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Généralités des liaisons numériques", niveau: "confirme",
+    id: "d2-74", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Généralités des liaisons numériques",
     question: "Quel est le débit binaire approximatif d'un signal audio PCM mono échantillonné à 48 kHz sur 24 bits ?",
     choix: ["Environ 1,152 Mbit/s", "Environ 0,048 Mbit/s", "Environ 24 Mbit/s", "Environ 576 kbit/s"],
     correct: 0,
@@ -6457,7 +6444,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-75", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Généralités des liaisons numériques", niveau: "confirme",
+    id: "d2-75", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Généralités des liaisons numériques",
     question: "Qu'appelle-t-on le « codage de ligne » dans une transmission numérique ?",
     choix: ["La méthode utilisée pour représenter les bits par des niveaux ou transitions électriques sur le support", "La compression du signal audio avant transmission", "La correction d'erreur appliquée après réception", "L'amplification du signal avant envoi"],
     correct: 0,
@@ -6466,7 +6453,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-76", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Généralités des liaisons numériques", niveau: "confirme",
+    id: "d2-76", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Généralités des liaisons numériques",
     question: "Quelle est la différence principale entre une transmission numérique série et parallèle ?",
     choix: ["La série transmet les bits successivement sur une seule ligne, la parallèle simultanément sur plusieurs lignes", "La série est toujours plus rapide que la parallèle", "La parallèle ne transporte que de l'audio analogique", "La série nécessite plus de fils que la parallèle"],
     correct: 0,
@@ -6475,7 +6462,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-77", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Généralités des liaisons numériques", niveau: "confirme",
+    id: "d2-77", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Généralités des liaisons numériques",
     question: "Pourquoi les liaisons numériques audio modernes privilégient-elles la transmission série ?",
     choix: ["Elle simplifie le câblage tout en atteignant des débits suffisants grâce à des fréquences d'horloge élevées", "Elle élimine totalement le besoin de synchronisation", "Elle ne nécessite jamais de câble blindé", "Elle est toujours moins chère sans aucune contrainte de débit"],
     correct: 0,
@@ -6484,7 +6471,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-78", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Généralités des liaisons numériques", niveau: "confirme",
+    id: "d2-78", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Généralités des liaisons numériques",
     question: "Qu'est-ce qu'une trame dans une transmission numérique synchronisée ?",
     choix: ["Une structure de bits organisée contenant les données et des informations de synchronisation", "Un signal analogique modulé en fréquence", "Une impulsion unique sans structure", "Un câble physique de transmission"],
     correct: 0,
@@ -6493,7 +6480,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-79", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Généralités des liaisons numériques", niveau: "confirme",
+    id: "d2-79", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Généralités des liaisons numériques",
     question: "Pour un flux audio numérique stéréo échantillonné à 96 kHz sur 24 bits, quel est approximativement le débit binaire brut total ?",
     choix: ["Environ 4,608 Mbit/s", "Environ 2,304 Mbit/s", "Environ 9,216 Mbit/s", "Environ 1,152 Mbit/s"],
     correct: 0,
@@ -6502,7 +6489,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-80", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Généralités des liaisons numériques", niveau: "confirme",
+    id: "d2-80", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Généralités des liaisons numériques",
     question: "Quel facteur limite la longueur maximale d'une liaison numérique série sans régénération du signal ?",
     choix: ["L'atténuation et la distorsion du signal qui dégradent la lecture des bits par le récepteur", "Le nombre de canaux audio transportés", "La couleur du câble utilisé", "La fréquence d'échantillonnage uniquement"],
     correct: 0,
@@ -6511,7 +6498,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-81", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Synchro", niveau: "confirme",
+    id: "d2-81", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Synchro",
     question: "Qu'est-ce que le « word clock » dans un système audio numérique ?",
     choix: ["Un signal d'horloge de référence définissant la fréquence d'échantillonnage commune aux appareils", "Un signal MIDI de synchronisation musicale", "Un protocole de contrôle lumière", "Un câble de transmission vidéo"],
     correct: 0,
@@ -6520,7 +6507,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-82", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Synchro", niveau: "confirme",
+    id: "d2-82", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Synchro",
     question: "Pourquoi plusieurs appareils numériques reliés entre eux doivent-ils partager une même horloge d'échantillonnage ?",
     choix: ["Pour éviter les clics, décrochages et erreurs liés à une dérive entre leurs horloges internes", "Pour augmenter automatiquement leur résolution en bits", "Pour réduire leur consommation électrique", "Pour permettre la lecture de supports analogiques"],
     correct: 0,
@@ -6529,7 +6516,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-83", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Synchro", niveau: "confirme",
+    id: "d2-83", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Synchro",
     question: "Dans une configuration word clock, quel appareil fournit la référence de temps aux autres ?",
     choix: ["L'appareil désigné comme « maître » (master)", "N'importe quel appareil esclave au hasard", "Le câble de liaison lui-même", "Le logiciel de montage uniquement"],
     correct: 0,
@@ -6538,7 +6525,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-84", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Synchro", niveau: "confirme",
+    id: "d2-84", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Synchro",
     question: "Quel connecteur est généralement utilisé pour distribuer un signal word clock ?",
     choix: ["Un connecteur BNC", "Un connecteur XLR", "Un connecteur Toslink", "Un connecteur RJ45 obligatoirement"],
     correct: 0,
@@ -6547,7 +6534,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-85", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Synchro", niveau: "confirme",
+    id: "d2-85", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Synchro",
     question: "Que peut provoquer une mauvaise synchronisation d'horloge entre une console numérique et un enregistreur externe ?",
     choix: ["Des clics audibles, des glitches ou des pertes ponctuelles de signal", "Une amélioration de la dynamique sonore", "Une augmentation automatique du nombre de canaux", "Une compatibilité accrue avec le MIDI"],
     correct: 0,
@@ -6556,7 +6543,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-86", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Synchro", niveau: "confirme",
+    id: "d2-86", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Synchro",
     question: "Dans le contexte vidéo, quel terme désigne un principe de synchronisation d'horloge comparable au word clock audio ?",
     choix: ["Le genlock", "Le Dolby NR", "Le RIAA", "L'EFM"],
     correct: 0,
@@ -6565,7 +6552,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-87", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Synchro", niveau: "confirme",
+    id: "d2-87", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Synchro",
     question: "Pourquoi la longueur des câbles de distribution de word clock doit-elle rester limitée ?",
     choix: ["Au-delà d'une certaine distance, l'atténuation et le jitter peuvent dégrader la synchronisation", "Parce que le câble BNC ne conduit pas l'électricité sur de longues distances", "Parce que cela change automatiquement la fréquence d'échantillonnage", "Parce que cela convertit le signal en analogique"],
     correct: 0,
@@ -6574,7 +6561,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-88", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Synchro", niveau: "confirme",
+    id: "d2-88", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Synchro",
     question: "Qu'est-ce que le « jitter » dans le contexte de la synchronisation numérique ?",
     choix: ["Une variation instable et indésirable du moment exact d'échantillonnage", "Une perte totale du signal audio", "Une augmentation volontaire de la résolution en bits", "Un type de câble numérique"],
     correct: 0,
@@ -6583,7 +6570,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-89", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Synchro", niveau: "confirme",
+    id: "d2-89", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Synchro",
     question: "Dans un studio avec plusieurs appareils numériques, pourquoi évite-t-on généralement de chaîner le word clock de façon arbitraire entre esclaves ?",
     choix: ["Cela peut accumuler du jitter et complexifier la distribution fiable de l'horloge", "Cela est strictement interdit par la norme AES/EBU", "Cela empêche tout fonctionnement des appareils", "Cela double automatiquement le débit binaire"],
     correct: 0,
@@ -6592,7 +6579,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-90", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Synchro", niveau: "confirme",
+    id: "d2-90", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Synchro",
     question: "Quelle conséquence directe a une synchronisation d'horloge correcte entre appareils numériques reliés ?",
     choix: ["Un flux audio stable sans glitch ni décalage progressif", "Une réduction automatique du bruit de fond analogique", "Une augmentation de la vitesse de défilement d'une bande", "Une meilleure gravure du sillon vinyle"],
     correct: 0,
@@ -6601,7 +6588,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-91", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "MIDI", niveau: "confirme",
+    id: "d2-91", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "MIDI",
     question: "Que transporte le protocole MIDI entre instruments et logiciels ?",
     choix: ["Des messages de commande musicale, sans signal audio", "Un signal audio analogique", "Un signal audio numérique PCM", "Une alimentation électrique pour synthétiseurs"],
     correct: 0,
@@ -6610,7 +6597,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-92", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "MIDI", niveau: "confirme",
+    id: "d2-92", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "MIDI",
     question: "À quelle vitesse de transmission standard fonctionne une liaison MIDI classique (DIN 5 broches) ?",
     choix: ["31250 bauds", "9600 bauds", "44100 bauds", "115200 bauds"],
     correct: 0,
@@ -6619,7 +6606,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-93", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "MIDI", niveau: "confirme",
+    id: "d2-93", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "MIDI",
     question: "Quel type de connecteur est historiquement associé au MIDI 1.0 ?",
     choix: ["Un connecteur DIN à 5 broches", "Un connecteur XLR à 3 broches", "Un connecteur RJ45", "Un connecteur Toslink"],
     correct: 0,
@@ -6628,7 +6615,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-94", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "MIDI", niveau: "confirme",
+    id: "d2-94", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "MIDI",
     question: "Lequel de ces messages fait partie des messages MIDI standards ?",
     choix: ["Note On / Note Off", "Word Clock Sync", "AES Frame Sync", "CIRC Error Correction"],
     correct: 0,
@@ -6637,7 +6624,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-95", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "MIDI", niveau: "confirme",
+    id: "d2-95", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "MIDI",
     question: "Un message MIDI « Note On » typique est composé de combien d'octets ?",
     choix: ["3 octets (statut, note, vélocité)", "1 octet uniquement", "8 octets", "16 octets"],
     correct: 0,
@@ -6646,7 +6633,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-96", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "MIDI", niveau: "confirme",
+    id: "d2-96", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "MIDI",
     question: "En tenant compte des bits de start et de stop, combien de bits sont réellement transmis pour un octet MIDI sur la liaison série ?",
     choix: ["10 bits (1 start + 8 data + 1 stop)", "8 bits", "12 bits", "16 bits"],
     correct: 0,
@@ -6655,7 +6642,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-97", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "MIDI", niveau: "confirme",
+    id: "d2-97", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "MIDI",
     question: "À 31250 bauds, quel est approximativement le temps nécessaire pour transmettre un message MIDI complet de 3 octets (30 bits) ?",
     choix: ["Environ 1 milliseconde", "Environ 10 millisecondes", "Environ 0,1 milliseconde", "Environ 100 microsecondes"],
     correct: 0,
@@ -6664,7 +6651,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-98", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "MIDI", niveau: "confirme",
+    id: "d2-98", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "MIDI",
     question: "Qu'est-ce que le « MIDI Clock » permet de synchroniser entre plusieurs appareils ?",
     choix: ["Le tempo et la position temporelle de lecture entre séquenceurs", "La fréquence d'échantillonnage audio numérique", "Le niveau de sortie des microphones", "L'impédance des câbles audio"],
     correct: 0,
@@ -6673,7 +6660,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-99", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "MIDI", niveau: "confirme",
+    id: "d2-99", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "MIDI",
     question: "Pourquoi le MIDI ne peut-il pas être utilisé seul pour transmettre un signal audio enregistré ?",
     choix: ["Il ne transporte que des données de commande numériques, pas d'échantillons audio", "Parce que sa vitesse de transmission est trop élevée pour l'audio", "Parce qu'il nécessite un câble coaxial dédié", "Parce qu'il est incompatible avec l'informatique"],
     correct: 0,
@@ -6682,7 +6669,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-100", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "MIDI", niveau: "confirme",
+    id: "d2-100", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "MIDI",
     question: "Quelle évolution technologique récente permet de transporter du MIDI sur un réseau Ethernet/USB plutôt qu'en DIN 5 broches ?",
     choix: ["Le MIDI sur USB ou RTP-MIDI sur réseau IP", "Le MADI", "L'AES67 exclusivement", "Le S/PDIF"],
     correct: 0,
@@ -6691,7 +6678,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-101", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Théorie de la transmission numérique", niveau: "confirme",
+    id: "d2-101", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Théorie de la transmission numérique",
     question: "Comment la transmission numérique encode-t-elle l'information de base ?",
     choix: ["Sous forme de symboles binaires transmis à un débit donné", "Sous forme d'une onde sinusoïdale continue", "Sous forme d'une variation de couleur", "Sous forme d'une pression mécanique uniquement"],
     correct: 0,
@@ -6700,7 +6687,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-102", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Théorie de la transmission numérique", niveau: "confirme",
+    id: "d2-102", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Théorie de la transmission numérique",
     question: "De quoi dépend principalement la fiabilité d'une transmission numérique sur un canal donné ?",
     choix: ["Du rapport signal/bruit du canal et du codage de ligne utilisé", "Uniquement de la longueur du câble utilisé", "Uniquement de la couleur du connecteur", "Uniquement de la marque du matériel"],
     correct: 0,
@@ -6709,7 +6696,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-103", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Théorie de la transmission numérique", niveau: "confirme",
+    id: "d2-103", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Théorie de la transmission numérique",
     question: "Que mesure le taux d'erreur binaire (TEB) dans une transmission numérique ?",
     choix: ["La proportion de bits reçus de façon erronée par rapport au nombre total de bits transmis", "Le débit maximal théorique du canal", "Le temps de propagation du signal", "Le niveau sonore du signal audio"],
     correct: 0,
@@ -6718,7 +6705,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-104", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Théorie de la transmission numérique", niveau: "confirme",
+    id: "d2-104", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Théorie de la transmission numérique",
     question: "Selon le théorème de Shannon, quel facteur limite la capacité maximale théorique d'un canal de transmission ?",
     choix: ["La bande passante du canal et le rapport signal/bruit", "Uniquement la longueur du câble utilisé", "Uniquement la fréquence d'échantillonnage audio", "Uniquement le nombre de canaux audio"],
     correct: 0,
@@ -6727,7 +6714,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-105", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Théorie de la transmission numérique", niveau: "confirme",
+    id: "d2-105", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Théorie de la transmission numérique",
     question: "Qu'est-ce qu'un codage de ligne de type NRZ (Non-Retour à Zéro) ?",
     choix: ["Un codage où le niveau électrique reste constant pendant toute la durée du bit, sans repasser à zéro entre deux bits identiques", "Un codage qui compresse systématiquement le signal audio", "Un codage qui transforme le signal numérique en analogique", "Un codage réservé exclusivement au MIDI"],
     correct: 0,
@@ -6736,7 +6723,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-106", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Théorie de la transmission numérique", niveau: "confirme",
+    id: "d2-106", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Théorie de la transmission numérique",
     question: "Pourquoi certains codages de ligne comme le biphase (Manchester) sont-ils utilisés malgré une bande passante requise plus élevée ?",
     choix: ["Ils facilitent la récupération d'horloge en garantissant une transition à chaque bit", "Ils réduisent toujours la bande passante nécessaire", "Ils suppriment totalement le besoin de synchronisation", "Ils convertissent le signal en analogique"],
     correct: 0,
@@ -6745,7 +6732,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-107", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Théorie de la transmission numérique", niveau: "confirme",
+    id: "d2-107", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Théorie de la transmission numérique",
     question: "Si un canal de transmission a un débit binaire de 10 Mbit/s et transporte des trames de 1000 bits, combien de trames peut-il théoriquement transmettre par seconde ?",
     choix: ["10 000 trames par seconde", "1 000 trames par seconde", "100 000 trames par seconde", "10 trames par seconde"],
     correct: 0,
@@ -6754,7 +6741,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-108", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Théorie de la transmission numérique", niveau: "confirme",
+    id: "d2-108", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Théorie de la transmission numérique",
     question: "Qu'est-ce que le bruit de quantification dans une chaîne de transmission numérique audio ?",
     choix: ["L'erreur introduite par l'arrondi des valeurs d'échantillons lors de la conversion analogique-numérique", "Le bruit électrique capté par le câble de transmission", "Le souffle d'une bande magnétique", "Le crépitement d'un disque vinyle usé"],
     correct: 0,
@@ -6763,7 +6750,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-109", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Théorie de la transmission numérique", niveau: "confirme",
+    id: "d2-109", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Théorie de la transmission numérique",
     question: "Pourquoi augmenter la résolution en bits d'un signal numérique améliore-t-il son rapport signal/bruit ?",
     choix: ["Chaque bit supplémentaire réduit l'erreur de quantification et augmente la dynamique codable", "Cela augmente automatiquement la fréquence d'échantillonnage", "Cela élimine totalement le besoin de codage de ligne", "Cela réduit le débit binaire nécessaire"],
     correct: 0,
@@ -6772,7 +6759,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-110", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Théorie de la transmission numérique", niveau: "confirme",
+    id: "d2-110", matiere: "technologie", chapitre: "Liaisons numériques", sousChapitre: "Théorie de la transmission numérique",
     question: "Dans une transmission numérique, qu'appelle-t-on la « bande passante requise » du canal ?",
     choix: ["La plage de fréquences nécessaire pour transmettre fidèlement le signal codé", "Le nombre total de bits envoyés en une seconde uniquement", "La longueur physique maximale du câble", "Le nombre de canaux audio disponibles"],
     correct: 0,
@@ -6781,7 +6768,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-111", matiere: "technologie", chapitre: "Réseau", sousChapitre: "Généralités", niveau: "debutant",
+    id: "d2-111", matiere: "technologie", chapitre: "Réseau", sousChapitre: "Généralités",
     question: "Quel est l'avantage principal d'un réseau audio sur IP comme Dante ou AES67 par rapport à des liaisons point à point ?",
     choix: ["Il simplifie le câblage en transportant de nombreux canaux sur une infrastructure Ethernet standard", "Il élimine totalement le besoin de synchronisation d'horloge", "Il ne peut transporter qu'un seul canal à la fois", "Il remplace obligatoirement tous les microphones analogiques"],
     correct: 0,
@@ -6790,7 +6777,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-112", matiere: "technologie", chapitre: "Réseau", sousChapitre: "Généralités", niveau: "debutant",
+    id: "d2-112", matiere: "technologie", chapitre: "Réseau", sousChapitre: "Généralités",
     question: "Quel équipement réseau central permet d'interconnecter plusieurs appareils audio sur IP ?",
     choix: ["Un switch Ethernet", "Un préamplificateur micro", "Une table de mixage analogique", "Un diffuseur optique Toslink"],
     correct: 0,
@@ -6799,7 +6786,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-113", matiere: "technologie", chapitre: "Réseau", sousChapitre: "Généralités", niveau: "debutant",
+    id: "d2-113", matiere: "technologie", chapitre: "Réseau", sousChapitre: "Généralités",
     question: "Qu'est-ce que l'adressage IP permet de faire dans un réseau audio numérique ?",
     choix: ["Identifier et router les flux audio entre les différents appareils du réseau", "Augmenter automatiquement le débit audio", "Remplacer la nécessité d'une horloge commune", "Convertir l'audio numérique en analogique"],
     correct: 0,
@@ -6808,7 +6795,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-114", matiere: "technologie", chapitre: "Réseau", sousChapitre: "Généralités", niveau: "debutant",
+    id: "d2-114", matiere: "technologie", chapitre: "Réseau", sousChapitre: "Généralités",
     question: "Qu'est-ce qu'une transmission en « multicast » dans un réseau audio sur IP ?",
     choix: ["L'envoi simultané d'un même flux audio à plusieurs destinataires sur le réseau", "L'envoi d'un flux audio à un seul destinataire exclusif", "La conversion du signal en MIDI", "Un type de câble coaxial dédié"],
     correct: 0,
@@ -6817,7 +6804,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-115", matiere: "technologie", chapitre: "Réseau", sousChapitre: "Généralités", niveau: "debutant",
+    id: "d2-115", matiere: "technologie", chapitre: "Réseau", sousChapitre: "Généralités",
     question: "Pourquoi un réseau audio sur IP nécessite-t-il généralement des switches de qualité professionnelle ?",
     choix: ["Pour garantir une bande passante suffisante et une gestion fiable de la priorité des flux audio", "Pour permettre la lecture de disques vinyles", "Pour remplacer entièrement les câbles XLR", "Pour augmenter la résolution en bits du signal"],
     correct: 0,
@@ -6826,7 +6813,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-116", matiere: "technologie", chapitre: "Réseau", sousChapitre: "Généralités", niveau: "debutant",
+    id: "d2-116", matiere: "technologie", chapitre: "Réseau", sousChapitre: "Généralités",
     question: "Quel protocole a été normalisé pour assurer l'interopérabilité entre différents systèmes audio sur IP de fabricants différents ?",
     choix: ["AES67", "MADI", "MIDI", "S/PDIF"],
     correct: 0,
@@ -6835,7 +6822,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-117", matiere: "technologie", chapitre: "Réseau", sousChapitre: "Généralités", niveau: "debutant",
+    id: "d2-117", matiere: "technologie", chapitre: "Réseau", sousChapitre: "Généralités",
     question: "Quel est un inconvénient potentiel d'un réseau audio sur IP mal configuré par rapport à des liaisons point à point dédiées ?",
     choix: ["Une congestion du réseau peut provoquer des pertes ou des latences sur les flux audio", "Il ne peut jamais transporter plus de deux canaux", "Il est incompatible avec tout type de câble Ethernet", "Il nécessite obligatoirement un câble coaxial par canal"],
     correct: 0,
@@ -6844,7 +6831,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-118", matiere: "technologie", chapitre: "Réseau", sousChapitre: "Généralités", niveau: "debutant",
+    id: "d2-118", matiere: "technologie", chapitre: "Réseau", sousChapitre: "Généralités",
     question: "Pourquoi un réseau audio sur IP facilite-t-il l'ajout de nouveaux équipements dans une installation existante ?",
     choix: ["Il suffit de les raccorder au réseau Ethernet existant sans tirer de nouveaux câbles dédiés", "Chaque nouvel équipement nécessite un câble point à point supplémentaire", "L'ajout d'équipements nécessite de reconfigurer l'horloge analogique", "Le réseau IP ne permet pas d'ajouter de nouveaux appareils"],
     correct: 0,
@@ -6853,7 +6840,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-119", matiere: "technologie", chapitre: "Réseau", sousChapitre: "Généralités", niveau: "debutant",
+    id: "d2-119", matiere: "technologie", chapitre: "Réseau", sousChapitre: "Généralités",
     question: "Dans un réseau audio sur IP, qu'est-ce que la QoS (qualité de service) permet de garantir ?",
     choix: ["Une priorité de traitement pour les paquets audio sensibles à la latence", "Une augmentation automatique de la fréquence d'échantillonnage", "Une conversion automatique en signal analogique", "Une suppression totale du besoin de switch réseau"],
     correct: 0,
@@ -6862,7 +6849,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "d2-120", matiere: "technologie", chapitre: "Réseau", sousChapitre: "Généralités", niveau: "debutant",
+    id: "d2-120", matiere: "technologie", chapitre: "Réseau", sousChapitre: "Généralités",
     question: "Pourquoi la synchronisation d'horloge reste-t-elle nécessaire même dans un réseau audio sur IP comme AES67 ?",
     choix: ["Tous les appareils doivent partager une référence temporelle commune pour éviter glitches et dérives", "Parce que le réseau IP ne transporte pas nativement d'horloge", "Parce que cela remplace le besoin d'adressage IP", "Parce que cela n'a aucun impact sur la qualité audio"],
     correct: 0,
@@ -6871,7 +6858,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-1", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Loi d'Ohm", niveau: "confirme",
+    id: "e-1", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Loi d'Ohm",
     question: "Que relie la loi d'Ohm pour un dipôle résistif en régime continu ?",
     choix: ["La tension, la résistance et l'intensité (U = R × I)", "La puissance, la tension et le temps", "La fréquence, la résistance et la capacité", "La charge électrique et le temps"],
     correct: 0,
@@ -6880,7 +6867,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-2", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Loi d'Ohm", niveau: "confirme",
+    id: "e-2", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Loi d'Ohm",
     question: "Un dipôle résistif est soumis à une tension U = 24 V et possède une résistance R = 12 Ω. Quelle est l'intensité qui le traverse ?",
     choix: ["2 A", "0,5 A", "288 A", "36 A"],
     correct: 0,
@@ -6889,7 +6876,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-3", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Loi d'Ohm", niveau: "confirme",
+    id: "e-3", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Loi d'Ohm",
     question: "Une résistance R = 8 Ω est parcourue par un courant I = 5 A. Quelle est la tension à ses bornes ?",
     choix: ["40 V", "1,6 V", "0,625 V", "13 V"],
     correct: 0,
@@ -6898,7 +6885,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-4", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Loi d'Ohm", niveau: "confirme",
+    id: "e-4", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Loi d'Ohm",
     question: "Un dipôle résistif est soumis à U = 120 V et parcouru par I = 4 A. Quelle est sa résistance ?",
     choix: ["30 Ω", "480 Ω", "0,033 Ω", "124 Ω"],
     correct: 0,
@@ -6907,7 +6894,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-5", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Loi d'Ohm", niveau: "confirme",
+    id: "e-5", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Loi d'Ohm",
     question: "Une résistance R = 3 Ω est soumise à une tension U = 9 V. Quelle est l'intensité du courant qui la traverse ?",
     choix: ["3 A", "27 A", "0,33 A", "6 A"],
     correct: 0,
@@ -6916,7 +6903,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-6", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Loi d'Ohm", niveau: "confirme",
+    id: "e-6", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Loi d'Ohm",
     question: "Pour un dipôle résistif de résistance constante, si on double la tension U à ses bornes, que devient l'intensité I qui le traverse ?",
     choix: ["Elle double aussi", "Elle est divisée par deux", "Elle reste identique", "Elle quadruple"],
     correct: 0,
@@ -6925,7 +6912,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-7", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Loi d'Ohm", niveau: "confirme",
+    id: "e-7", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Loi d'Ohm",
     question: "Dans quelle unité s'exprime la résistance électrique R dans la loi d'Ohm (U = R × I) ?",
     choix: ["L'ohm (Ω)", "Le volt (V)", "L'ampère (A)", "Le watt (W)"],
     correct: 0,
@@ -6934,7 +6921,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-8", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Circuits", niveau: "confirme",
+    id: "e-8", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Circuits",
     question: "Dans un circuit série composé de plusieurs résistances, quelle affirmation est correcte ?",
     choix: ["Le courant est identique dans toute la branche et les résistances s'additionnent", "La tension est identique aux bornes de chaque résistance", "Les résistances se combinent comme en parallèle", "Le courant se divise entre les résistances"],
     correct: 0,
@@ -6943,7 +6930,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-9", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Circuits", niveau: "confirme",
+    id: "e-9", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Circuits",
     question: "Trois résistances R1 = 10 Ω, R2 = 20 Ω et R3 = 30 Ω sont montées en série. Quelle est la résistance totale du circuit ?",
     choix: ["60 Ω", "0,061 Ω", "6000 Ω", "20 Ω"],
     correct: 0,
@@ -6952,7 +6939,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-10", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Circuits", niveau: "confirme",
+    id: "e-10", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Circuits",
     question: "Un circuit série a une résistance totale de 12 Ω et est alimenté par une tension de 24 V. Quelle est l'intensité du courant dans le circuit ?",
     choix: ["2 A", "0,5 A", "288 A", "36 A"],
     correct: 0,
@@ -6961,7 +6948,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-11", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Circuits", niveau: "confirme",
+    id: "e-11", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Circuits",
     question: "Deux résistances de 10 Ω chacune sont montées en parallèle. Quelle est la résistance équivalente ?",
     choix: ["5 Ω", "20 Ω", "0,2 Ω", "100 Ω"],
     correct: 0,
@@ -6970,7 +6957,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-12", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Circuits", niveau: "confirme",
+    id: "e-12", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Circuits",
     question: "Une résistance de 6 Ω est montée en parallèle avec une résistance de 3 Ω. Quelle est la résistance équivalente ?",
     choix: ["2 Ω", "9 Ω", "18 Ω", "4,5 Ω"],
     correct: 0,
@@ -6979,7 +6966,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-13", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Circuits", niveau: "confirme",
+    id: "e-13", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Circuits",
     question: "Dans un circuit parallèle, quelle affirmation est correcte ?",
     choix: ["La tension est la même aux bornes de chaque branche et les conductances s'additionnent", "Le courant est identique dans chaque branche", "Les résistances s'additionnent directement", "La résistance équivalente est toujours supérieure à chaque résistance de la branche"],
     correct: 0,
@@ -6988,7 +6975,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-14", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Circuits", niveau: "confirme",
+    id: "e-14", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Circuits",
     question: "Un générateur de 12 V alimente deux résistances en parallèle, R1 = 6 Ω et R2 = 12 Ω. Quelle est l'intensité totale délivrée par le générateur ?",
     choix: ["3 A", "1,5 A", "0,25 A", "18 A"],
     correct: 0,
@@ -6997,7 +6984,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-15", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Circuits", niveau: "confirme",
+    id: "e-15", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Circuits",
     question: "Un diviseur de tension série est formé de R1 = 10 Ω et R2 = 20 Ω, alimenté par U = 30 V. Quelle est la tension aux bornes de R2 ?",
     choix: ["20 V", "10 V", "15 V", "30 V"],
     correct: 0,
@@ -7006,7 +6993,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-16", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Circuits", niveau: "confirme",
+    id: "e-16", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Circuits",
     question: "Que se passe-t-il lorsqu'on ajoute une résistance supplémentaire en parallèle à un groupement existant ?",
     choix: ["La résistance équivalente du groupement diminue", "La résistance équivalente du groupement augmente", "La résistance équivalente reste identique", "Le courant total diminue nécessairement"],
     correct: 0,
@@ -7015,7 +7002,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-17", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Circuits", niveau: "confirme",
+    id: "e-17", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Circuits",
     question: "Trois résistances identiques de 12 Ω sont montées en parallèle. Quelle est la résistance équivalente du groupement ?",
     choix: ["4 Ω", "36 Ω", "6 Ω", "0,25 Ω"],
     correct: 0,
@@ -7024,7 +7011,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-18", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "MET/MEN", niveau: "confirme",
+    id: "e-18", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "MET/MEN",
     question: "Que signifie le régime de neutre TT ?",
     choix: ["Neutre relié à la terre, masses reliées à une terre locale", "Neutre relié à la terre, masses reliées au neutre", "Neutre isolé de la terre, masses reliées à la terre", "Neutre et masses isolés de la terre"],
     correct: 0,
@@ -7033,7 +7020,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-19", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "MET/MEN", niveau: "confirme",
+    id: "e-19", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "MET/MEN",
     question: "Dans le régime de neutre TN, comment sont reliées les masses des équipements ?",
     choix: ["Les masses sont reliées au conducteur neutre (PEN ou PE)", "Les masses sont reliées à une terre locale indépendante", "Les masses sont isolées de toute liaison à la terre", "Les masses sont reliées directement à la phase"],
     correct: 0,
@@ -7042,7 +7029,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-20", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "MET/MEN", niveau: "confirme",
+    id: "e-20", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "MET/MEN",
     question: "Que caractérise le régime de neutre IT ?",
     choix: ["Le neutre est isolé de la terre (ou relié par une forte impédance)", "Le neutre est relié directement à la terre", "Les masses sont reliées au neutre", "Il n'existe pas de conducteur de protection"],
     correct: 0,
@@ -7051,7 +7038,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-21", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "MET/MEN", niveau: "confirme",
+    id: "e-21", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "MET/MEN",
     question: "Quel dispositif de protection est obligatoire dans le régime TT pour assurer la coupure en cas de défaut d'isolement ?",
     choix: ["Le dispositif différentiel résiduel (DDR)", "Le disjoncteur magnétothermique seul", "Le contrôleur permanent d'isolement (CPI)", "Le parafoudre"],
     correct: 0,
@@ -7060,7 +7047,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-22", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "MET/MEN", niveau: "confirme",
+    id: "e-22", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "MET/MEN",
     question: "Quel appareil spécifique est utilisé dans le régime IT pour surveiller en permanence l'isolement de l'installation ?",
     choix: ["Le contrôleur permanent d'isolement (CPI)", "Le dispositif différentiel résiduel (DDR)", "Le disjoncteur différentiel basse sensibilité", "Le relais thermique"],
     correct: 0,
@@ -7069,7 +7056,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-23", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "MET/MEN", niveau: "confirme",
+    id: "e-23", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "MET/MEN",
     question: "Dans le régime IT, que se passe-t-il lors d'un premier défaut d'isolement ?",
     choix: ["L'installation continue de fonctionner, le défaut est seulement signalé", "La coupure générale est immédiate", "Le neutre est automatiquement mis à la terre", "Tous les disjoncteurs différentiels déclenchent"],
     correct: 0,
@@ -7078,7 +7065,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-24", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "MET/MEN", niveau: "confirme",
+    id: "e-24", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "MET/MEN",
     question: "Dans un régime TT, une boucle de défaut présente une résistance totale de 100 Ω sous une tension de 230 V. Quelle est l'intensité du courant de défaut ?",
     choix: ["2,3 A", "23 A", "0,43 A", "230 A"],
     correct: 0,
@@ -7087,7 +7074,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-25", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "MET/MEN", niveau: "confirme",
+    id: "e-25", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "MET/MEN",
     question: "Quelle est la sensibilité typique d'un dispositif différentiel résiduel (DDR) utilisé pour la protection des personnes contre les contacts indirects dans une installation domestique ?",
     choix: ["30 mA", "300 mA", "3 A", "30 A"],
     correct: 0,
@@ -7096,7 +7083,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-26", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "MET/MEN", niveau: "confirme",
+    id: "e-26", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "MET/MEN",
     question: "Quel régime de neutre est privilégié lorsque la continuité de service est primordiale (ex. bloc opératoire, site industriel sensible) ?",
     choix: ["Le régime IT", "Le régime TT", "Le régime TN-C", "Aucune différence entre les régimes"],
     correct: 0,
@@ -7105,7 +7092,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-27", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "MET/MEN", niveau: "confirme",
+    id: "e-27", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "MET/MEN",
     question: "Quelle est la différence entre les schémas TN-C et TN-S ?",
     choix: ["En TN-C, le neutre et le conducteur de protection sont confondus (PEN) ; en TN-S, ils sont séparés", "En TN-C, les masses sont reliées à la terre locale ; en TN-S, au neutre", "En TN-C, il n'y a pas de protection différentielle ; en TN-S, si", "TN-C et TN-S sont deux noms pour le même schéma"],
     correct: 0,
@@ -7114,7 +7101,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-28", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Électromagnétisme", niveau: "confirme",
+    id: "e-28", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Électromagnétisme",
     question: "Que crée un courant électrique circulant dans un conducteur rectiligne, selon les lois de l'électromagnétisme ?",
     choix: ["Un champ magnétique circulaire autour du conducteur", "Un champ électrique statique uniquement", "Une onde sonore", "Aucun effet physique mesurable"],
     correct: 0,
@@ -7123,7 +7110,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-29", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Électromagnétisme", niveau: "confirme",
+    id: "e-29", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Électromagnétisme",
     question: "Que décrit la loi de Faraday en électromagnétisme ?",
     choix: ["Un champ magnétique variable induit une force électromotrice dans un conducteur", "Un courant continu ne crée jamais de champ magnétique", "La résistance d'un conducteur dépend du champ magnétique", "Le champ magnétique est toujours constant dans une bobine"],
     correct: 0,
@@ -7132,7 +7119,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-30", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Électromagnétisme", niveau: "confirme",
+    id: "e-30", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Électromagnétisme",
     question: "Selon la loi de Lenz, dans quel sens s'oppose la force électromotrice induite dans un circuit ?",
     choix: ["Elle s'oppose à la variation du flux magnétique qui lui a donné naissance", "Elle amplifie toujours la variation du flux magnétique", "Elle est indépendante du sens du flux", "Elle n'existe qu'en courant continu"],
     correct: 0,
@@ -7141,7 +7128,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-31", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Électromagnétisme", niveau: "confirme",
+    id: "e-31", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Électromagnétisme",
     question: "Une bobine de 100 spires voit le flux magnétique qui la traverse varier de 0,02 Wb en 0,1 s. Quelle est la force électromotrice moyenne induite ?",
     choix: ["20 V", "0,2 V", "2 V", "200 V"],
     correct: 0,
@@ -7150,7 +7137,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-32", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Électromagnétisme", niveau: "confirme",
+    id: "e-32", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Électromagnétisme",
     question: "Quelle grandeur détermine la tension aux bornes d'une bobine idéale soumise à un courant variable ?",
     choix: ["Son inductance L et la vitesse de variation du courant (u = L × di/dt)", "Sa résistance uniquement (loi d'Ohm classique)", "Sa capacité C", "Sa fréquence propre uniquement"],
     correct: 0,
@@ -7159,7 +7146,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-33", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Électromagnétisme", niveau: "confirme",
+    id: "e-33", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Électromagnétisme",
     question: "Une bobine d'inductance L = 0,5 H est parcourue par un courant dont l'intensité varie à raison de 4 A/s. Quelle est la tension à ses bornes ?",
     choix: ["2 V", "0,125 V", "8 V", "4,5 V"],
     correct: 0,
@@ -7168,7 +7155,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-34", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Électromagnétisme", niveau: "confirme",
+    id: "e-34", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Électromagnétisme",
     question: "Quelle force agit sur un conducteur parcouru par un courant et placé dans un champ magnétique, à la base du fonctionnement des moteurs électriques ?",
     choix: ["La force de Laplace (F = B × I × L)", "La force de Coulomb", "La force de Lorentz uniquement en l'absence de courant", "La force centrifuge"],
     correct: 0,
@@ -7177,7 +7164,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-35", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Électromagnétisme", niveau: "confirme",
+    id: "e-35", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Électromagnétisme",
     question: "Un conducteur de 0,5 m de longueur, parcouru par un courant de 5 A, est placé dans un champ magnétique uniforme de 0,2 T, perpendiculaire au conducteur. Quelle est l'intensité de la force de Laplace exercée sur lui ?",
     choix: ["0,5 N", "1 N", "0,1 N", "2,5 N"],
     correct: 0,
@@ -7186,7 +7173,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-36", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Électromagnétisme", niveau: "confirme",
+    id: "e-36", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Électromagnétisme",
     question: "Sur quel principe électromagnétique repose le fonctionnement d'un transformateur ?",
     choix: ["L'induction mutuelle entre deux bobinages couplés par un flux magnétique variable", "La conduction directe du courant entre les deux bobinages", "L'effet photoélectrique", "La résistance variable d'un matériau semi-conducteur"],
     correct: 0,
@@ -7195,7 +7182,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-37", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Électromagnétisme", niveau: "confirme",
+    id: "e-37", matiere: "electricite", chapitre: "L'électricité", sousChapitre: "Électromagnétisme",
     question: "Quel est le principe de conversion d'énergie mis en œuvre dans un moteur électrique classique ?",
     choix: ["La conversion d'énergie électrique en énergie mécanique par force de Laplace sur des conducteurs dans un champ magnétique", "La conversion directe de l'énergie chimique en énergie mécanique", "La conversion de l'énergie lumineuse en énergie électrique", "La conversion de l'énergie thermique en énergie électrique par effet Seebeck"],
     correct: 0,
@@ -7204,7 +7191,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-38", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Puissance complexe", niveau: "confirme",
+    id: "e-38", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Puissance complexe",
     question: "Quelle différence fondamentale existe entre puissance active et puissance réactive en régime alternatif ?",
     choix: ["La puissance active correspond au travail réellement consommé, la puissance réactive est échangée avec le champ sans être consommée", "Les deux représentent la même énergie consommée", "La puissance réactive est toujours supérieure à la puissance active", "La puissance active n'existe qu'en courant continu"],
     correct: 0,
@@ -7213,7 +7200,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-39", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Puissance complexe", niveau: "confirme",
+    id: "e-39", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Puissance complexe",
     question: "Comment définit-on le facteur de puissance d'une installation en régime alternatif monophasé ?",
     choix: ["Le rapport entre la puissance active et la puissance apparente (cos φ = P/S)", "Le rapport entre la puissance réactive et la puissance active", "Le produit de la tension et de l'intensité efficaces uniquement", "L'inverse de la puissance apparente"],
     correct: 0,
@@ -7222,7 +7209,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-40", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Puissance complexe", niveau: "confirme",
+    id: "e-40", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Puissance complexe",
     question: "Une installation a une puissance apparente de 1000 VA et une puissance active de 800 W. Quel est son facteur de puissance ?",
     choix: ["0,8", "1,25", "0,2", "80"],
     correct: 0,
@@ -7231,7 +7218,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-41", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Puissance complexe", niveau: "confirme",
+    id: "e-41", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Puissance complexe",
     question: "Une charge consomme une puissance active de 600 W et une puissance réactive de 800 var. Quelle est sa puissance apparente ?",
     choix: ["1000 VA", "1400 VA", "200 VA", "480000 VA"],
     correct: 0,
@@ -7240,7 +7227,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-42", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Puissance complexe", niveau: "confirme",
+    id: "e-42", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Puissance complexe",
     question: "Une installation a une puissance active de 900 W et une puissance apparente de 1500 VA. Quelle est sa puissance réactive ?",
     choix: ["1200 var", "600 var", "2400 var", "1350000 var"],
     correct: 0,
@@ -7249,7 +7236,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-43", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Puissance complexe", niveau: "confirme",
+    id: "e-43", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Puissance complexe",
     question: "Une installation a une puissance apparente de 2000 VA et un facteur de puissance de 0,9. Quelle est sa puissance active ?",
     choix: ["1800 W", "2222 W", "200 W", "1800 var"],
     correct: 0,
@@ -7258,7 +7245,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-44", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Puissance complexe", niveau: "confirme",
+    id: "e-44", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Puissance complexe",
     question: "Quelle conséquence a un facteur de puissance faible (proche de 0) sur une installation électrique ?",
     choix: ["Le courant appelé est plus élevé pour une même puissance active, augmentant les pertes en ligne", "La puissance active consommée augmente mécaniquement", "La tension du réseau diminue automatiquement", "Aucune conséquence, le facteur de puissance n'a pas d'effet"],
     correct: 0,
@@ -7267,7 +7254,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-45", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Puissance complexe", niveau: "confirme",
+    id: "e-45", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Puissance complexe",
     question: "Une installation monophasée a une puissance apparente de 3450 VA sous une tension de 230 V. Quelle est l'intensité efficace du courant ?",
     choix: ["15 A", "0,067 A", "793500 A", "7,5 A"],
     correct: 0,
@@ -7276,7 +7263,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-46", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Puissance complexe", niveau: "confirme",
+    id: "e-46", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Puissance complexe",
     question: "Dans le triangle des puissances, comment s'exprime la puissance réactive Q en fonction de la puissance apparente S et de l'angle φ ?",
     choix: ["Q = S × sin φ", "Q = S × cos φ", "Q = U × I", "Q = P × cos φ"],
     correct: 0,
@@ -7285,7 +7272,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-47", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Puissance complexe", niveau: "confirme",
+    id: "e-47", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Puissance complexe",
     question: "Quel composant est généralement ajouté en parallèle sur une installation pour relever son facteur de puissance (compensation d'énergie réactive) ?",
     choix: ["Un condensateur (batterie de condensateurs)", "Une bobine supplémentaire en série", "Une résistance shunt", "Un transformateur abaisseur"],
     correct: 0,
@@ -7294,7 +7281,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-48", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Transformateurs", niveau: "confirme",
+    id: "e-48", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Transformateurs",
     question: "Comment définit-on le rapport de transformation m d'un transformateur idéal ?",
     choix: ["m = U2/U1 = N2/N1, rapport entre tensions secondaire/primaire ou nombres de spires secondaire/primaire", "m = U1/U2 uniquement", "m = N1 × N2", "m = I1/U1"],
     correct: 0,
@@ -7303,7 +7290,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-49", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Transformateurs", niveau: "confirme",
+    id: "e-49", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Transformateurs",
     question: "Un transformateur a 1000 spires au primaire et 100 spires au secondaire. Il est alimenté par une tension primaire de 230 V. Quelle est la tension au secondaire ?",
     choix: ["23 V", "2300 V", "130 V", "2,3 V"],
     correct: 0,
@@ -7312,7 +7299,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-50", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Transformateurs", niveau: "confirme",
+    id: "e-50", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Transformateurs",
     question: "Un transformateur abaisseur a un rapport de transformation m = N2/N1 = 0,1. Le courant au secondaire est de 20 A. Quel est le courant au primaire (transformateur supposé parfait) ?",
     choix: ["2 A", "200 A", "20 A", "0,5 A"],
     correct: 0,
@@ -7321,7 +7308,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-51", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Transformateurs", niveau: "confirme",
+    id: "e-51", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Transformateurs",
     question: "Un transformateur idéal reçoit au primaire une tension de 400 V et un courant de 5 A. Sa tension secondaire est de 230 V. Quelle est l'intensité approximative du courant secondaire ?",
     choix: ["8,7 A", "5 A", "2,9 A", "2000 A"],
     correct: 0,
@@ -7330,7 +7317,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-52", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Transformateurs", niveau: "confirme",
+    id: "e-52", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Transformateurs",
     question: "Pourquoi un transformateur classique ne peut-il pas fonctionner correctement avec une tension continue constante au primaire ?",
     choix: ["Parce qu'il nécessite un flux magnétique variable pour induire une tension au secondaire, absent en continu constant", "Parce que le fer du noyau magnétique fond avec un courant continu", "Parce que la résistance du bobinage primaire devient infinie", "Parce que le secondaire se court-circuite automatiquement en continu"],
     correct: 0,
@@ -7339,7 +7326,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-53", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Transformateurs", niveau: "confirme",
+    id: "e-53", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Transformateurs",
     question: "Un transformateur a une puissance apparente nominale de 5 kVA et une tension secondaire de 230 V. Quelle est l'intensité maximale admissible au secondaire ?",
     choix: ["21,7 A", "5 A", "1150 A", "0,046 A"],
     correct: 0,
@@ -7348,7 +7335,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-54", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Transformateurs", niveau: "confirme",
+    id: "e-54", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Transformateurs",
     question: "Quelles sont les deux principales sources de pertes dans un transformateur réel ?",
     choix: ["Les pertes fer (hystérésis, courants de Foucault) et les pertes cuivre (effet Joule dans les bobinages)", "Les pertes par frottement mécanique uniquement", "Les pertes par rayonnement électromagnétique uniquement", "Les pertes dues à l'effet photoélectrique"],
     correct: 0,
@@ -7357,7 +7344,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-55", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Transformateurs", niveau: "confirme",
+    id: "e-55", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Transformateurs",
     question: "Un transformateur élévateur comporte 50 spires au primaire et 500 spires au secondaire, pour une tension primaire de 20 V. Quelle est la tension secondaire ?",
     choix: ["200 V", "2 V", "2000 V", "100 V"],
     correct: 0,
@@ -7366,7 +7353,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-56", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Transformateurs", niveau: "confirme",
+    id: "e-56", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Transformateurs",
     question: "Quelle est la différence entre un transformateur abaisseur et un transformateur élévateur ?",
     choix: ["L'abaisseur a une tension secondaire inférieure à la tension primaire, l'élévateur l'inverse", "L'abaisseur fonctionne en courant continu, l'élévateur en alternatif", "L'abaisseur n'a pas de noyau magnétique, l'élévateur en a un", "Il n'existe aucune différence fonctionnelle"],
     correct: 0,
@@ -7375,7 +7362,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-57", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Transformateurs", niveau: "confirme",
+    id: "e-57", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Transformateurs",
     question: "Un transformateur a 920 spires au primaire, une tension primaire de 230 V et une tension secondaire de 12 V. Combien de spires comporte le secondaire ?",
     choix: ["48 spires", "17625 spires", "908 spires", "60 spires"],
     correct: 0,
@@ -7384,7 +7371,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-58", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Batterie et photovoltaïque", niveau: "confirme",
+    id: "e-58", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Batterie et photovoltaïque",
     question: "Sous quelle forme une batterie stocke-t-elle l'énergie électrique ?",
     choix: ["Sous forme chimique, restituée ensuite en courant continu", "Sous forme de champ magnétique permanent", "Sous forme de chaleur uniquement", "Sous forme de courant alternatif stocké"],
     correct: 0,
@@ -7393,7 +7380,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-59", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Batterie et photovoltaïque", niveau: "confirme",
+    id: "e-59", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Batterie et photovoltaïque",
     question: "Quel phénomène physique permet à un panneau photovoltaïque de produire de l'électricité ?",
     choix: ["L'effet photoélectrique (photovoltaïque), qui libère des charges sous l'effet de la lumière", "L'effet Joule, qui transforme la lumière en chaleur puis en électricité", "L'induction électromagnétique, comme dans un alternateur", "L'effet thermoélectrique (effet Seebeck)"],
     correct: 0,
@@ -7402,7 +7389,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-60", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Batterie et photovoltaïque", niveau: "confirme",
+    id: "e-60", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Batterie et photovoltaïque",
     question: "Une batterie a une capacité de 100 Ah. Elle alimente une charge consommant un courant constant de 5 A. Quelle est son autonomie théorique ?",
     choix: ["20 h", "500 h", "0,05 h", "95 h"],
     correct: 0,
@@ -7411,7 +7398,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-61", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Batterie et photovoltaïque", niveau: "confirme",
+    id: "e-61", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Batterie et photovoltaïque",
     question: "Une batterie de 12 V a une capacité de 60 Ah. Quelle est l'énergie totale qu'elle peut théoriquement restituer ?",
     choix: ["720 Wh", "5 Wh", "72 Wh", "48 Wh"],
     correct: 0,
@@ -7420,7 +7407,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-62", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Batterie et photovoltaïque", niveau: "confirme",
+    id: "e-62", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Batterie et photovoltaïque",
     question: "Une batterie au plomb de 12 V est constituée de combien d'éléments (accumulateurs) de 2 V en série, approximativement ?",
     choix: ["6 éléments", "12 éléments", "2 éléments", "24 éléments"],
     correct: 0,
@@ -7429,7 +7416,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-63", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Batterie et photovoltaïque", niveau: "confirme",
+    id: "e-63", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Batterie et photovoltaïque",
     question: "Un panneau photovoltaïque a une puissance crête de 300 Wc. Sous un ensoleillement équivalent à 5 heures de pleine puissance par jour, quelle énergie produit-il en une journée ?",
     choix: ["1,5 kWh", "60 kWh", "0,06 kWh", "1500 kWh"],
     correct: 0,
@@ -7438,7 +7425,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-64", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Batterie et photovoltaïque", niveau: "confirme",
+    id: "e-64", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Batterie et photovoltaïque",
     question: "Quel est l'effet d'associer plusieurs batteries identiques en série ?",
     choix: ["La tension totale augmente (s'additionne), la capacité reste celle d'un élément", "La capacité totale augmente, la tension reste celle d'un élément", "La tension et la capacité restent inchangées", "La tension diminue"],
     correct: 0,
@@ -7447,7 +7434,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-65", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Batterie et photovoltaïque", niveau: "confirme",
+    id: "e-65", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Batterie et photovoltaïque",
     question: "Trois batteries identiques de 100 Ah sont associées en parallèle, à la même tension. Quelle est la capacité totale du groupement ?",
     choix: ["300 Ah", "100 Ah", "33,3 Ah", "0 Ah (court-circuit)"],
     correct: 0,
@@ -7456,7 +7443,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-66", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Batterie et photovoltaïque", niveau: "confirme",
+    id: "e-66", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Batterie et photovoltaïque",
     question: "Pourquoi un régulateur de charge est-il indispensable entre un panneau photovoltaïque et une batterie ?",
     choix: ["Pour éviter la surcharge et protéger la batterie en limitant tension et courant de charge", "Pour convertir le courant continu en courant alternatif", "Pour augmenter artificiellement la puissance crête du panneau", "Pour créer le champ magnétique nécessaire à la charge"],
     correct: 0,
@@ -7465,7 +7452,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-67", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Batterie et photovoltaïque", niveau: "confirme",
+    id: "e-67", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "Batterie et photovoltaïque",
     question: "Un panneau photovoltaïque produit 250 W en courant continu. L'onduleur associé a un rendement de 90 %. Quelle puissance utile obtient-on en sortie, en courant alternatif ?",
     choix: ["225 W", "277,8 W", "25 W", "250 W"],
     correct: 0,
@@ -7474,7 +7461,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-68", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "AC/DC", niveau: "confirme",
+    id: "e-68", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "AC/DC",
     question: "Quelle est la différence fondamentale entre courant alternatif (AC) et courant continu (DC) ?",
     choix: ["L'AC change périodiquement de sens, le DC conserve un sens constant", "L'AC a toujours une fréquence nulle, contrairement au DC", "Le DC varie sinusoïdalement, l'AC est constant", "Il n'y a aucune différence, seuls les noms changent"],
     correct: 0,
@@ -7483,7 +7470,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-69", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "AC/DC", niveau: "confirme",
+    id: "e-69", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "AC/DC",
     question: "Le réseau électrique domestique français fonctionne en alternatif à une fréquence de 50 Hz. Quelle est la période du signal ?",
     choix: ["20 ms", "50 ms", "0,02 Hz", "2 ms"],
     correct: 0,
@@ -7492,7 +7479,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-70", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "AC/DC", niveau: "confirme",
+    id: "e-70", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "AC/DC",
     question: "La tension efficace du réseau domestique est de 230 V en alternatif sinusoïdal. Quelle est la valeur de crête (maximale) de cette tension ?",
     choix: ["≈ 325 V", "230 V", "≈ 163 V", "460 V"],
     correct: 0,
@@ -7501,7 +7488,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-71", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "AC/DC", niveau: "confirme",
+    id: "e-71", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "AC/DC",
     question: "Quelle fonction assure un pont de diodes (redresseur) dans une alimentation ?",
     choix: ["Il convertit un courant alternatif en courant unidirectionnel (redressé)", "Il convertit un courant continu en courant alternatif", "Il augmente la fréquence du signal alternatif", "Il stocke l'énergie électrique comme une batterie"],
     correct: 0,
@@ -7510,7 +7497,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-72", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "AC/DC", niveau: "confirme",
+    id: "e-72", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "AC/DC",
     question: "Quelle est la fonction d'un onduleur dans une installation électrique ?",
     choix: ["Convertir un courant continu en courant alternatif", "Convertir un courant alternatif en courant continu", "Stabiliser uniquement la fréquence du réseau sans conversion", "Mesurer la puissance active consommée"],
     correct: 0,
@@ -7519,7 +7506,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-73", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "AC/DC", niveau: "confirme",
+    id: "e-73", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "AC/DC",
     question: "Une résistance de 50 Ω est parcourue par un courant alternatif d'intensité efficace 2 A. Quelle est la puissance moyenne dissipée ?",
     choix: ["200 W", "100 W", "25 W", "400 W"],
     correct: 0,
@@ -7528,7 +7515,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-74", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "AC/DC", niveau: "confirme",
+    id: "e-74", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "AC/DC",
     question: "Pourquoi le réseau électrique de transport et de distribution utilise-t-il majoritairement le courant alternatif plutôt que le courant continu ?",
     choix: ["Parce que l'alternatif permet d'élever et d'abaisser facilement la tension grâce aux transformateurs", "Parce que le courant continu ne peut pas transporter de puissance", "Parce que l'alternatif ne produit aucune perte en ligne", "Parce que les générateurs ne peuvent produire que de l'alternatif"],
     correct: 0,
@@ -7537,7 +7524,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-75", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "AC/DC", niveau: "confirme",
+    id: "e-75", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "AC/DC",
     question: "Pour un réseau alternatif de fréquence 50 Hz, quelle est la pulsation ω du signal (ω = 2πf) ?",
     choix: ["≈ 314 rad/s", "≈ 50 rad/s", "≈ 157 rad/s", "≈ 100 rad/s"],
     correct: 0,
@@ -7546,7 +7533,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-76", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "AC/DC", niveau: "confirme",
+    id: "e-76", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "AC/DC",
     question: "Dans quel contexte le courant continu (DC) est-il généralement utilisé plutôt que l'alternatif ?",
     choix: ["Dans les batteries, l'électronique et les panneaux photovoltaïques", "Dans la distribution domestique classique à 230 V", "Dans les moteurs asynchrones triphasés industriels", "Dans le transport longue distance à très haute tension (toujours)"],
     correct: 0,
@@ -7555,7 +7542,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "e-77", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "AC/DC", niveau: "confirme",
+    id: "e-77", matiere: "electricite", chapitre: "Électrotechnique", sousChapitre: "AC/DC",
     question: "Une lampe à incandescence de 60 W est alimentée sous une tension alternative efficace de 230 V. Quelle est sa résistance (supposée constante) ?",
     choix: ["≈ 881,7 Ω", "≈ 3,83 Ω", "≈ 13800 Ω", "≈ 60 Ω"],
     correct: 0,
@@ -7564,7 +7551,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-1", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Résistance", niveau: "confirme",
+    id: "f-1", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Résistance",
     question: "Que représente la résistance électrique d'un composant ?",
     choix: ["Sa capacité à s'opposer au passage du courant en dissipant de l'énergie sous forme de chaleur", "Sa capacité à stocker de l'énergie sous forme de champ électrique", "Sa capacité à stocker de l'énergie sous forme de champ magnétique", "Sa capacité à amplifier un signal électrique"],
     correct: 0,
@@ -7573,7 +7560,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-2", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Résistance", niveau: "confirme",
+    id: "f-2", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Résistance",
     question: "Une résistance de 100 Ω est traversée par un courant de 50 mA. Quelle est la tension à ses bornes (U = R×I) ?",
     choix: ["5 V", "0,5 V", "50 V", "500 V"],
     correct: 0,
@@ -7582,7 +7569,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-3", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Résistance", niveau: "confirme",
+    id: "f-3", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Résistance",
     question: "Quelle est l'unité de la résistance électrique et son symbole ?",
     choix: ["L'ohm, symbole Ω", "Le farad, symbole F", "Le henry, symbole H", "Le volt, symbole V"],
     correct: 0,
@@ -7591,7 +7578,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-4", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Résistance", niveau: "confirme",
+    id: "f-4", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Résistance",
     question: "Quelle puissance dissipe une résistance de 40 Ω soumise à une tension de 20 V (P = U²/R) ?",
     choix: ["10 W", "20 W", "5 W", "40 W"],
     correct: 0,
@@ -7600,7 +7587,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-5", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Résistance", niveau: "confirme",
+    id: "f-5", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Résistance",
     question: "Comment calcule-t-on la résistance équivalente de deux résistances montées en série ?",
     choix: ["On additionne leurs valeurs : Req = R1 + R2", "On fait l'inverse de la somme des inverses", "On multiplie leurs valeurs", "On prend la moyenne de leurs valeurs"],
     correct: 0,
@@ -7609,7 +7596,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-6", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Résistance", niveau: "confirme",
+    id: "f-6", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Résistance",
     question: "Deux résistances de 15 Ω et 25 Ω sont montées en série. Quelle est la résistance équivalente ?",
     choix: ["40 Ω", "9,375 Ω", "10 Ω", "375 Ω"],
     correct: 0,
@@ -7618,7 +7605,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-7", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Résistance", niveau: "confirme",
+    id: "f-7", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Résistance",
     question: "Quelle formule donne la résistance équivalente de deux résistances R1 et R2 montées en parallèle ?",
     choix: ["Req = (R1×R2)/(R1+R2)", "Req = R1 + R2", "Req = R1×R2", "Req = (R1+R2)/2"],
     correct: 0,
@@ -7627,7 +7614,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-8", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Résistance", niveau: "confirme",
+    id: "f-8", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Résistance",
     question: "Deux résistances de 20 Ω sont montées en parallèle. Quelle est la résistance équivalente ?",
     choix: ["10 Ω", "40 Ω", "20 Ω", "400 Ω"],
     correct: 0,
@@ -7636,7 +7623,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-9", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Résistance", niveau: "confirme",
+    id: "f-9", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Résistance",
     question: "Pourquoi la valeur d'une résistance réelle peut-elle varier avec la température ?",
     choix: ["Parce que la résistivité du matériau qui la constitue dépend de la température", "Parce que sa capacité augmente avec la chaleur", "Parce que son inductance diminue avec la chaleur", "Parce que la fréquence du signal modifie sa valeur"],
     correct: 0,
@@ -7645,7 +7632,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-10", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Résistance", niveau: "confirme",
+    id: "f-10", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Résistance",
     question: "Dans un diviseur de tension, R1 = 1 kΩ et R2 = 4 kΩ sont alimentés par Vin = 10 V, et Vout est pris aux bornes de R2 (Vout = Vin×R2/(R1+R2)). Quelle est la valeur de Vout ?",
     choix: ["8 V", "2 V", "5 V", "10 V"],
     correct: 0,
@@ -7654,7 +7641,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-11", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Condensateur", niveau: "confirme",
+    id: "f-11", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Condensateur",
     question: "Quel est le rôle fondamental d'un condensateur dans un circuit électrique ?",
     choix: ["Stocker de l'énergie électrique sous forme de charges accumulées entre deux armatures", "Stocker de l'énergie sous forme de champ magnétique", "Dissiper de l'énergie sous forme de chaleur", "Amplifier la tension d'un signal"],
     correct: 0,
@@ -7663,7 +7650,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-12", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Condensateur", niveau: "confirme",
+    id: "f-12", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Condensateur",
     question: "Quelle est l'impédance d'un condensateur de 1 µF à une fréquence de 1000 Hz (Zc = 1/(2πfC)) ?",
     choix: ["Environ 159 Ω", "Environ 6,28 Ω", "Environ 1590 Ω", "Environ 0,159 Ω"],
     correct: 0,
@@ -7672,7 +7659,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-13", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Condensateur", niveau: "confirme",
+    id: "f-13", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Condensateur",
     question: "Comment calcule-t-on la capacité équivalente de deux condensateurs montés en série ?",
     choix: ["Ceq = (C1×C2)/(C1+C2)", "Ceq = C1 + C2", "Ceq = C1×C2", "Ceq = (C1+C2)/2"],
     correct: 0,
@@ -7681,7 +7668,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-14", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Condensateur", niveau: "confirme",
+    id: "f-14", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Condensateur",
     question: "Deux condensateurs de 2 µF et 3 µF sont montés en parallèle. Quelle est la capacité équivalente ?",
     choix: ["5 µF", "1,2 µF", "6 µF", "0,83 µF"],
     correct: 0,
@@ -7690,7 +7677,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-15", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Condensateur", niveau: "confirme",
+    id: "f-15", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Condensateur",
     question: "Comment calcule-t-on la capacité équivalente de deux condensateurs montés en parallèle ?",
     choix: ["On additionne leurs valeurs : Ceq = C1 + C2", "On fait l'inverse de la somme des inverses", "On multiplie leurs valeurs", "On soustrait leurs valeurs"],
     correct: 0,
@@ -7699,7 +7686,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-16", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Condensateur", niveau: "confirme",
+    id: "f-16", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Condensateur",
     question: "Deux condensateurs de 4 µF chacun sont montés en série. Quelle est la capacité équivalente ?",
     choix: ["2 µF", "8 µF", "4 µF", "16 µF"],
     correct: 0,
@@ -7708,7 +7695,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-17", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Condensateur", niveau: "confirme",
+    id: "f-17", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Condensateur",
     question: "Quelle relation relie la charge Q stockée par un condensateur, sa capacité C et la tension U à ses bornes ?",
     choix: ["Q = C × U", "Q = C / U", "Q = U / C", "Q = C + U"],
     correct: 0,
@@ -7717,7 +7704,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-18", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Condensateur", niveau: "confirme",
+    id: "f-18", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Condensateur",
     question: "Un condensateur de 10 µF est chargé sous une tension de 5 V. Quelle charge stocke-t-il (Q = C×U) ?",
     choix: ["50 µC", "2 µC", "15 µC", "0,5 µC"],
     correct: 0,
@@ -7726,7 +7713,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-19", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Condensateur", niveau: "confirme",
+    id: "f-19", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Condensateur",
     question: "Comment évolue l'impédance d'un condensateur lorsque la fréquence du signal augmente ?",
     choix: ["Elle diminue : le condensateur laisse mieux passer les hautes fréquences", "Elle augmente : le condensateur bloque mieux les hautes fréquences", "Elle reste constante quelle que soit la fréquence", "Elle devient négative au-delà d'une certaine fréquence"],
     correct: 0,
@@ -7735,7 +7722,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-20", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Condensateur", niveau: "confirme",
+    id: "f-20", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Condensateur",
     question: "Quelle est l'impédance d'un condensateur de 100 µF à 50 Hz (Zc = 1/(2πfC)) ?",
     choix: ["Environ 31,8 Ω", "Environ 3,18 Ω", "Environ 318 Ω", "Environ 0,318 Ω"],
     correct: 0,
@@ -7744,7 +7731,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-21", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Bobine", niveau: "confirme",
+    id: "f-21", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Bobine",
     question: "Quel est le rôle fondamental d'une bobine (self) dans un circuit électrique ?",
     choix: ["Stocker de l'énergie sous forme de champ magnétique lorsqu'elle est traversée par un courant", "Stocker de l'énergie sous forme de charges électriques", "Dissiper de l'énergie sous forme de chaleur", "Redresser un signal alternatif"],
     correct: 0,
@@ -7753,7 +7740,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-22", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Bobine", niveau: "confirme",
+    id: "f-22", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Bobine",
     question: "Quelle est l'impédance d'une bobine de 0,1 H à 50 Hz (ZL = 2πfL) ?",
     choix: ["Environ 31,4 Ω", "Environ 15,7 Ω", "Environ 314 Ω", "Environ 3,14 Ω"],
     correct: 0,
@@ -7762,7 +7749,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-23", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Bobine", niveau: "confirme",
+    id: "f-23", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Bobine",
     question: "Comment calcule-t-on l'inductance équivalente de deux bobines montées en série (sans couplage) ?",
     choix: ["Leq = L1 + L2", "Leq = (L1×L2)/(L1+L2)", "Leq = L1×L2", "Leq = (L1+L2)/2"],
     correct: 0,
@@ -7771,7 +7758,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-24", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Bobine", niveau: "confirme",
+    id: "f-24", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Bobine",
     question: "Deux bobines de 2 H et 3 H sont montées en série. Quelle est l'inductance équivalente ?",
     choix: ["5 H", "1,2 H", "6 H", "0,83 H"],
     correct: 0,
@@ -7780,7 +7767,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-25", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Bobine", niveau: "confirme",
+    id: "f-25", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Bobine",
     question: "Comment calcule-t-on l'inductance équivalente de deux bobines montées en parallèle (sans couplage) ?",
     choix: ["Leq = (L1×L2)/(L1+L2)", "Leq = L1 + L2", "Leq = L1×L2", "Leq = (L1+L2)/2"],
     correct: 0,
@@ -7789,7 +7776,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-26", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Bobine", niveau: "confirme",
+    id: "f-26", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Bobine",
     question: "Deux bobines de 4 H chacune sont montées en parallèle. Quelle est l'inductance équivalente ?",
     choix: ["2 H", "8 H", "4 H", "16 H"],
     correct: 0,
@@ -7798,7 +7785,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-27", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Bobine", niveau: "confirme",
+    id: "f-27", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Bobine",
     question: "Quelle relation donne l'énergie stockée dans une bobine parcourue par un courant I ?",
     choix: ["E = ½ × L × I²", "E = L × I", "E = ½ × L × I", "E = L / I²"],
     correct: 0,
@@ -7807,7 +7794,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-28", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Bobine", niveau: "confirme",
+    id: "f-28", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Bobine",
     question: "Quelle énergie est stockée dans une bobine de 2 H parcourue par un courant de 3 A (E = ½LI²) ?",
     choix: ["9 J", "18 J", "6 J", "4,5 J"],
     correct: 0,
@@ -7816,7 +7803,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-29", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Bobine", niveau: "confirme",
+    id: "f-29", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Bobine",
     question: "Comment évolue l'impédance d'une bobine lorsque la fréquence du signal augmente ?",
     choix: ["Elle augmente : la bobine bloque mieux les hautes fréquences", "Elle diminue : la bobine laisse mieux passer les hautes fréquences", "Elle reste constante quelle que soit la fréquence", "Elle devient nulle au-delà d'une certaine fréquence"],
     correct: 0,
@@ -7825,7 +7812,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-30", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Bobine", niveau: "confirme",
+    id: "f-30", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Bobine",
     question: "Quelle est l'impédance d'une bobine de 0,01 H à 1000 Hz (ZL = 2πfL) ?",
     choix: ["Environ 62,8 Ω", "Environ 6,28 Ω", "Environ 628 Ω", "Environ 15,9 Ω"],
     correct: 0,
@@ -7834,7 +7821,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-31", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Impédance complexe", niveau: "confirme",
+    id: "f-31", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Impédance complexe",
     question: "Qu'est-ce que l'impédance complexe d'un circuit en régime alternatif ?",
     choix: ["Une grandeur combinant une partie résistive (réelle) et une partie réactive (imaginaire) dépendant de la fréquence", "Une grandeur purement résistive indépendante de la fréquence", "Une grandeur purement réactive sans partie résistive", "La somme simple de toutes les tensions du circuit"],
     correct: 0,
@@ -7843,7 +7830,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-32", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Impédance complexe", niveau: "confirme",
+    id: "f-32", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Impédance complexe",
     question: "Un circuit présente une résistance R = 3 Ω et une réactance X = 4 Ω. Quel est le module de l'impédance (|Z| = √(R²+X²)) ?",
     choix: ["5 Ω", "7 Ω", "12 Ω", "1 Ω"],
     correct: 0,
@@ -7852,7 +7839,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-33", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Impédance complexe", niveau: "confirme",
+    id: "f-33", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Impédance complexe",
     question: "Dans l'écriture Z = R + jX, que représentent respectivement R et X ?",
     choix: ["R est la partie résistive, X est la partie réactive (capacitive ou inductive)", "R est la partie réactive, X est la partie résistive", "R et X sont tous deux des parties résistives", "R est la fréquence, X est la résistance"],
     correct: 0,
@@ -7861,7 +7848,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-34", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Impédance complexe", niveau: "confirme",
+    id: "f-34", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Impédance complexe",
     question: "Un circuit RL série a une résistance de 6 Ω et une réactance inductive de 8 Ω. Quel est le module de l'impédance ?",
     choix: ["10 Ω", "14 Ω", "48 Ω", "2 Ω"],
     correct: 0,
@@ -7870,7 +7857,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-35", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Impédance complexe", niveau: "confirme",
+    id: "f-35", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Impédance complexe",
     question: "Dans un circuit à dominante inductive (XL > XC), comment le courant se situe-t-il par rapport à la tension ?",
     choix: ["Le courant est en retard de phase par rapport à la tension", "Le courant est en avance de phase par rapport à la tension", "Le courant est toujours en phase avec la tension", "Le courant est à 180° de la tension"],
     correct: 0,
@@ -7879,7 +7866,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-36", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Impédance complexe", niveau: "confirme",
+    id: "f-36", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Impédance complexe",
     question: "Un circuit a une résistance de 1 Ω et une réactance de 1 Ω. Quel est le déphasage entre tension et courant (φ = arctan(X/R)) ?",
     choix: ["45°", "90°", "0°", "30°"],
     correct: 0,
@@ -7888,7 +7875,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-37", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Impédance complexe", niveau: "confirme",
+    id: "f-37", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Impédance complexe",
     question: "Qu'appelle-t-on la résonance d'un circuit RLC série ?",
     choix: ["La fréquence pour laquelle la réactance inductive égale la réactance capacitive (XL = XC)", "La fréquence pour laquelle la résistance est nulle", "La fréquence pour laquelle le courant est nul", "La fréquence pour laquelle la capacité devient infinie"],
     correct: 0,
@@ -7897,7 +7884,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-38", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Impédance complexe", niveau: "confirme",
+    id: "f-38", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Impédance complexe",
     question: "Quelle est la fréquence de résonance d'un circuit RLC série avec L = 1 H et C = 1 µF (f0 = 1/(2π√(LC))) ?",
     choix: ["Environ 159 Hz", "Environ 1592 Hz", "Environ 15,9 Hz", "Environ 1 Hz"],
     correct: 0,
@@ -7906,7 +7893,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-39", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Impédance complexe", niveau: "confirme",
+    id: "f-39", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Impédance complexe",
     question: "Comment calcule-t-on l'impédance totale de plusieurs éléments montés en série en régime alternatif ?",
     choix: ["On additionne leurs impédances complexes (parties résistives entre elles, parties réactives entre elles)", "On additionne uniquement les modules des impédances", "On fait l'inverse de la somme des inverses", "On multiplie les impédances complexes entre elles"],
     correct: 0,
@@ -7915,7 +7902,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-40", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Impédance complexe", niveau: "confirme",
+    id: "f-40", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Impédance complexe",
     question: "Un circuit présente une résistance de 8 Ω et une réactance de 6 Ω. Quel est le module de l'impédance ?",
     choix: ["10 Ω", "14 Ω", "2 Ω", "48 Ω"],
     correct: 0,
@@ -7924,7 +7911,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-41", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Filtrage analogique passif", niveau: "confirme",
+    id: "f-41", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Filtrage analogique passif",
     question: "Quel est le rôle d'un filtre passe-bas RC ?",
     choix: ["Laisser passer les basses fréquences et atténuer les hautes fréquences", "Laisser passer les hautes fréquences et atténuer les basses fréquences", "Laisser passer uniquement une bande étroite de fréquences", "Amplifier toutes les fréquences de façon égale"],
     correct: 0,
@@ -7933,7 +7920,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-42", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Filtrage analogique passif", niveau: "confirme",
+    id: "f-42", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Filtrage analogique passif",
     question: "Quelle est la fréquence de coupure d'un filtre passe-bas RC avec R = 1 kΩ et C = 1 µF (fc = 1/(2πRC)) ?",
     choix: ["Environ 159 Hz", "Environ 1592 Hz", "Environ 15,9 Hz", "Environ 6,28 Hz"],
     correct: 0,
@@ -7942,7 +7929,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-43", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Filtrage analogique passif", niveau: "confirme",
+    id: "f-43", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Filtrage analogique passif",
     question: "Dans un filtre passe-haut RC, comment sont disposés le condensateur et la résistance par rapport à la sortie ?",
     choix: ["Le condensateur est en série avec l'entrée, la résistance est en parallèle sur la sortie", "La résistance est en série avec l'entrée, le condensateur est en parallèle sur la sortie", "Le condensateur et la résistance sont tous deux en série avec la sortie", "Il n'y a pas de condensateur dans un filtre passe-haut"],
     correct: 0,
@@ -7951,7 +7938,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-44", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Filtrage analogique passif", niveau: "confirme",
+    id: "f-44", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Filtrage analogique passif",
     question: "Quelle est la fréquence de coupure d'un filtre RC avec R = 10 kΩ et C = 100 nF (fc = 1/(2πRC)) ?",
     choix: ["Environ 159 Hz", "Environ 1,59 Hz", "Environ 1592 Hz", "Environ 15900 Hz"],
     correct: 0,
@@ -7960,7 +7947,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-45", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Filtrage analogique passif", niveau: "confirme",
+    id: "f-45", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Filtrage analogique passif",
     question: "Que représente la fréquence de coupure d'un filtre du premier ordre ?",
     choix: ["La fréquence où l'amplitude du signal est atténuée de 3 dB par rapport au maximum", "La fréquence où le signal est totalement supprimé", "La fréquence où le signal est amplifié au maximum", "La fréquence où la phase est nulle"],
     correct: 0,
@@ -7969,7 +7956,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-46", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Filtrage analogique passif", niveau: "confirme",
+    id: "f-46", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Filtrage analogique passif",
     question: "Un filtre passif du second ordre présente quelle pente d'atténuation typique en dehors de la bande passante ?",
     choix: ["-12 dB par octave", "-6 dB par octave", "-3 dB par octave", "-24 dB par octave"],
     correct: 0,
@@ -7978,7 +7965,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-47", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Filtrage analogique passif", niveau: "confirme",
+    id: "f-47", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Filtrage analogique passif",
     question: "Quel est le principe d'un filtre RLC passe-bande ?",
     choix: ["Il laisse passer une bande de fréquences autour de sa fréquence de résonance et atténue le reste", "Il atténue uniquement les basses fréquences", "Il atténue uniquement les hautes fréquences", "Il amplifie toutes les fréquences sauf la résonance"],
     correct: 0,
@@ -7987,7 +7974,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-48", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Filtrage analogique passif", niveau: "confirme",
+    id: "f-48", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Filtrage analogique passif",
     question: "Quelle est la fréquence de coupure d'un filtre RL avec R = 100 Ω et L = 0,1 H (fc = R/(2πL)) ?",
     choix: ["Environ 159 Hz", "Environ 15,9 Hz", "Environ 1592 Hz", "Environ 62,8 Hz"],
     correct: 0,
@@ -7996,7 +7983,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-49", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Filtrage analogique passif", niveau: "confirme",
+    id: "f-49", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Filtrage analogique passif",
     question: "Pourquoi un filtre analogique passif (RC, RL, RLC) ne peut-il pas amplifier un signal ?",
     choix: ["Parce qu'il n'est constitué que de composants passifs, qui ne fournissent aucune énergie supplémentaire au signal", "Parce qu'il contient un amplificateur opérationnel mal réglé", "Parce que la fréquence du signal est trop basse", "Parce que la résistance consomme toute l'énergie du signal"],
     correct: 0,
@@ -8005,7 +7992,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-50", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Filtrage analogique passif", niveau: "confirme",
+    id: "f-50", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Filtrage analogique passif",
     question: "Quelle est la fréquence de coupure d'un filtre passe-bas RC avec R = 47 kΩ et C = 10 nF (fc = 1/(2πRC)) ?",
     choix: ["Environ 339 Hz", "Environ 33,9 Hz", "Environ 3390 Hz", "Environ 678 Hz"],
     correct: 0,
@@ -8014,7 +8001,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-51", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Transistor", niveau: "confirme",
+    id: "f-51", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Transistor",
     question: "Comment un transistor bipolaire NPN permet-il de commander un courant important ?",
     choix: ["Un faible courant de base contrôle un courant collecteur-émetteur beaucoup plus important", "Un faible courant d'émetteur contrôle la tension de base", "La tension collecteur contrôle directement le courant de base", "Le transistor NPN ne peut fonctionner qu'en coupure"],
     correct: 0,
@@ -8023,7 +8010,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-52", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Transistor", niveau: "confirme",
+    id: "f-52", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Transistor",
     question: "Un transistor a un gain en courant β = 100 et un courant de base Ib = 0,01 mA. Quel est le courant de collecteur (Ic = β×Ib) ?",
     choix: ["1 mA", "0,1 mA", "10 mA", "100 mA"],
     correct: 0,
@@ -8032,7 +8019,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-53", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Transistor", niveau: "confirme",
+    id: "f-53", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Transistor",
     question: "Quelles sont les trois électrodes d'un transistor bipolaire ?",
     choix: ["Base, émetteur, collecteur", "Anode, cathode, grille", "Source, drain, grille", "Base, anode, cathode"],
     correct: 0,
@@ -8041,7 +8028,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-54", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Transistor", niveau: "confirme",
+    id: "f-54", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Transistor",
     question: "Un transistor a un courant de base Ib = 0,02 mA et un courant de collecteur Ic = 2 mA. Quel est le courant d'émetteur (Ie = Ib + Ic) ?",
     choix: ["2,02 mA", "1,98 mA", "2 mA", "0,02 mA"],
     correct: 0,
@@ -8050,7 +8037,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-55", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Transistor", niveau: "confirme",
+    id: "f-55", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Transistor",
     question: "Comment un transistor peut-il être utilisé comme un interrupteur commandé ?",
     choix: ["En le faisant fonctionner entre l'état saturé (passant) et l'état bloqué (non passant) selon le signal de commande", "En le faisant toujours fonctionner en régime linéaire", "En inversant systématiquement le sens du courant", "En supprimant toute tension de base"],
     correct: 0,
@@ -8059,7 +8046,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-56", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Transistor", niveau: "confirme",
+    id: "f-56", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Transistor",
     question: "Pour polariser la base d'un transistor avec Vcc = 5 V, Vbe = 0,7 V et un courant de base souhaité Ib = 1 mA, quelle résistance de base faut-il utiliser (Rb = (Vcc-Vbe)/Ib) ?",
     choix: ["4,3 kΩ", "5 kΩ", "0,7 kΩ", "430 Ω"],
     correct: 0,
@@ -8068,7 +8055,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-57", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Transistor", niveau: "confirme",
+    id: "f-57", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Transistor",
     question: "Quelle est une différence essentielle entre un transistor à effet de champ (FET) et un transistor bipolaire ?",
     choix: ["Le FET est commandé par une tension sur sa grille, quasiment sans courant d'entrée, contrairement au transistor bipolaire commandé par un courant de base", "Le FET ne possède que deux électrodes", "Le FET fonctionne uniquement en régime continu", "Le transistor bipolaire ne peut pas amplifier un signal"],
     correct: 0,
@@ -8077,7 +8064,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-58", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Transistor", niveau: "confirme",
+    id: "f-58", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Transistor",
     question: "Un transistor a une tension collecteur-émetteur Vce = 5 V et un courant de collecteur Ic = 2 mA. Quelle puissance dissipe-t-il (P = Vce×Ic) ?",
     choix: ["10 mW", "2,5 mW", "7 mW", "100 mW"],
     correct: 0,
@@ -8086,7 +8073,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-59", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Transistor", niveau: "confirme",
+    id: "f-59", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Transistor",
     question: "Dans quelle zone de fonctionnement un transistor bipolaire amplifie-t-il un signal de façon linéaire ?",
     choix: ["Dans la zone active (ou linéaire), entre la saturation et le blocage", "Dans la zone de saturation uniquement", "Dans la zone de blocage uniquement", "À la limite du claquage"],
     correct: 0,
@@ -8095,7 +8082,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-60", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Transistor", niveau: "confirme",
+    id: "f-60", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Transistor",
     question: "Un transistor présente un courant de collecteur Ic = 150 mA pour un courant de base Ib = 3 mA. Quel est son gain en courant β (β = Ic/Ib) ?",
     choix: ["50", "450", "0,02", "5"],
     correct: 0,
@@ -8104,7 +8091,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-61", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Lampe triode", niveau: "confirme",
+    id: "f-61", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Lampe triode",
     question: "Comment la cathode d'une lampe triode produit-elle des électrons libres ?",
     choix: ["Elle est chauffée par un filament, ce qui provoque une émission thermoïonique d'électrons", "Elle est refroidie pour piéger les électrons", "Elle est soumise à une tension négative qui repousse les électrons", "Elle absorbe la lumière ambiante pour libérer des électrons"],
     correct: 0,
@@ -8113,7 +8100,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-62", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Lampe triode", niveau: "confirme",
+    id: "f-62", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Lampe triode",
     question: "Quel est le rôle de la grille de commande dans une lampe triode ?",
     choix: ["Elle contrôle, par la tension qu'on lui applique, le flux d'électrons entre la cathode et l'anode", "Elle chauffe la cathode pour produire des électrons", "Elle collecte les électrons en fin de parcours", "Elle redresse le courant alternatif d'alimentation"],
     correct: 0,
@@ -8122,7 +8109,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-63", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Lampe triode", niveau: "confirme",
+    id: "f-63", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Lampe triode",
     question: "Quel est le rôle de l'anode (ou plaque) dans une lampe triode ?",
     choix: ["Elle collecte les électrons émis par la cathode, sous l'effet d'une haute tension positive", "Elle émet les électrons par chauffage", "Elle contrôle le flux d'électrons comme la grille", "Elle sert uniquement de support mécanique"],
     correct: 0,
@@ -8131,7 +8118,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-64", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Lampe triode", niveau: "confirme",
+    id: "f-64", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Lampe triode",
     question: "Une triode a un coefficient d'amplification statique μ = 20. Pour une variation de tension de grille ΔVg = 0,5 V (à courant anodique constant), quelle est la variation de tension anodique correspondante (ΔVa = μ×ΔVg) ?",
     choix: ["10 V", "0,025 V", "40 V", "2,5 V"],
     correct: 0,
@@ -8140,7 +8127,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-65", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Lampe triode", niveau: "confirme",
+    id: "f-65", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Lampe triode",
     question: "Pourquoi l'intérieur d'une lampe triode doit-il être sous vide ?",
     choix: ["Pour éviter que les électrons émis par la cathode entrent en collision avec des molécules de gaz", "Pour refroidir plus efficacement la cathode", "Pour augmenter la pression interne et accélérer les électrons", "Pour isoler électriquement la grille de l'anode"],
     correct: 0,
@@ -8149,7 +8136,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-66", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Lampe triode", niveau: "confirme",
+    id: "f-66", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Lampe triode",
     question: "Pourquoi les lampes triodes sont-elles encore utilisées dans certains amplificateurs audio (guitare, HiFi) ?",
     choix: ["Pour la coloration sonore liée à leur distorsion harmonique caractéristique, jugée agréable à l'écoute", "Parce qu'elles consomment moins d'énergie que les transistors", "Parce qu'elles sont moins chères à produire que les transistors", "Parce qu'elles n'introduisent aucune distorsion"],
     correct: 0,
@@ -8158,7 +8145,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-67", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Lampe triode", niveau: "confirme",
+    id: "f-67", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Lampe triode",
     question: "Une triode présente une variation de tension anodique ΔVa = 20 V pour une variation de courant anodique ΔIa = 2 mA (à tension de grille constante). Quelle est sa résistance interne (rp = ΔVa/ΔIa) ?",
     choix: ["10 kΩ", "40 kΩ", "0,1 kΩ", "2,5 kΩ"],
     correct: 0,
@@ -8167,7 +8154,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-68", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Lampe triode", niveau: "confirme",
+    id: "f-68", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Lampe triode",
     question: "Quel type de distorsion harmonique est généralement associé au son caractéristique des lampes triodes ?",
     choix: ["Une distorsion riche en harmoniques paires, perçue comme chaleureuse", "Une distorsion uniquement composée d'harmoniques impaires", "Une absence totale d'harmoniques", "Un bruit blanc large bande sans harmoniques"],
     correct: 0,
@@ -8176,7 +8163,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-69", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Lampe triode", niveau: "confirme",
+    id: "f-69", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Lampe triode",
     question: "Quelle est, typiquement, la tension de chauffage du filament d'une lampe triode classique ?",
     choix: ["De l'ordre de 6,3 V ou 12,6 V", "De l'ordre de 230 V", "De l'ordre de 1000 V", "De l'ordre de 1,5 V"],
     correct: 0,
@@ -8185,7 +8172,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-70", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Lampe triode", niveau: "confirme",
+    id: "f-70", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Lampe triode",
     question: "Quelle est la principale différence entre une triode et une pentode ?",
     choix: ["La pentode possède des grilles supplémentaires (écran et suppressrice) qui améliorent ses performances", "La triode possède plus d'électrodes que la pentode", "La pentode ne possède ni cathode ni anode", "La triode fonctionne sans vide contrairement à la pentode"],
     correct: 0,
@@ -8194,7 +8181,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-71", matiere: "electricite", chapitre: "Électronique", sousChapitre: "AOP", niveau: "confirme",
+    id: "f-71", matiere: "electricite", chapitre: "Électronique", sousChapitre: "AOP",
     question: "Quelles sont les caractéristiques d'un amplificateur opérationnel (AOP) idéal ?",
     choix: ["Impédance d'entrée infinie, impédance de sortie nulle et gain en boucle ouverte infini", "Impédance d'entrée nulle et gain en boucle ouverte nul", "Impédance de sortie infinie et bande passante nulle", "Gain fixe de 1 quelle que soit la configuration"],
     correct: 0,
@@ -8203,7 +8190,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-72", matiere: "electricite", chapitre: "Électronique", sousChapitre: "AOP", niveau: "confirme",
+    id: "f-72", matiere: "electricite", chapitre: "Électronique", sousChapitre: "AOP",
     question: "Un montage amplificateur inverseur à AOP utilise Rf = 100 kΩ et Rin = 10 kΩ. Quel est son gain en tension (G = -Rf/Rin) ?",
     choix: ["-10", "-0,1", "10", "-1000"],
     correct: 0,
@@ -8212,7 +8199,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-73", matiere: "electricite", chapitre: "Électronique", sousChapitre: "AOP", niveau: "confirme",
+    id: "f-73", matiere: "electricite", chapitre: "Électronique", sousChapitre: "AOP",
     question: "Quelle est la formule du gain d'un montage amplificateur non-inverseur à AOP avec une résistance Rf de contre-réaction et R1 à la masse ?",
     choix: ["G = 1 + Rf/R1", "G = -Rf/R1", "G = Rf/R1", "G = 1 - Rf/R1"],
     correct: 0,
@@ -8221,7 +8208,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-74", matiere: "electricite", chapitre: "Électronique", sousChapitre: "AOP", niveau: "confirme",
+    id: "f-74", matiere: "electricite", chapitre: "Électronique", sousChapitre: "AOP",
     question: "Un montage non-inverseur à AOP utilise Rf = 9 kΩ et R1 = 1 kΩ. Quel est son gain en tension (G = 1 + Rf/R1) ?",
     choix: ["10", "9", "1", "90"],
     correct: 0,
@@ -8230,7 +8217,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-75", matiere: "electricite", chapitre: "Électronique", sousChapitre: "AOP", niveau: "confirme",
+    id: "f-75", matiere: "electricite", chapitre: "Électronique", sousChapitre: "AOP",
     question: "Quelle est la particularité d'un montage suiveur (buffer) à AOP ?",
     choix: ["Son gain en tension vaut 1 : la tension de sortie est égale à la tension d'entrée", "Son gain en tension est infini", "Il inverse systématiquement le signal d'entrée", "Il ne fonctionne qu'en régime alternatif"],
     correct: 0,
@@ -8239,7 +8226,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-76", matiere: "electricite", chapitre: "Électronique", sousChapitre: "AOP", niveau: "confirme",
+    id: "f-76", matiere: "electricite", chapitre: "Électronique", sousChapitre: "AOP",
     question: "Un montage inverseur à AOP a Rf = 20 kΩ, Rin = 2 kΩ et reçoit une tension d'entrée Vin = 0,5 V. Quelle est la tension de sortie (Vout = -(Rf/Rin)×Vin) ?",
     choix: ["-5 V", "5 V", "-0,5 V", "-50 V"],
     correct: 0,
@@ -8248,7 +8235,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-77", matiere: "electricite", chapitre: "Électronique", sousChapitre: "AOP", niveau: "confirme",
+    id: "f-77", matiere: "electricite", chapitre: "Électronique", sousChapitre: "AOP",
     question: "Quel est l'effet principal de la contre-réaction négative dans un montage à AOP ?",
     choix: ["Elle stabilise et fixe précisément le gain du montage grâce aux composants externes", "Elle rend le gain totalement imprévisible", "Elle supprime toute possibilité d'amplification", "Elle augmente systématiquement le bruit en sortie"],
     correct: 0,
@@ -8257,7 +8244,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-78", matiere: "electricite", chapitre: "Électronique", sousChapitre: "AOP", niveau: "confirme",
+    id: "f-78", matiere: "electricite", chapitre: "Électronique", sousChapitre: "AOP",
     question: "Un montage sommateur inverseur à AOP (toutes les résistances égales) reçoit deux tensions V1 = 1 V et V2 = 2 V. Quelle est la tension de sortie (Vout = -(V1+V2)) ?",
     choix: ["-3 V", "3 V", "-1 V", "-2 V"],
     correct: 0,
@@ -8266,7 +8253,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-79", matiere: "electricite", chapitre: "Électronique", sousChapitre: "AOP", niveau: "confirme",
+    id: "f-79", matiere: "electricite", chapitre: "Électronique", sousChapitre: "AOP",
     question: "Que limite le slew rate (vitesse de balayage) d'un amplificateur opérationnel réel ?",
     choix: ["La vitesse maximale à laquelle la tension de sortie peut varier, limitant la réponse aux signaux rapides ou de forte amplitude", "Le gain en boucle ouverte à basse fréquence", "L'impédance d'entrée de l'AOP", "La tension d'alimentation maximale admissible"],
     correct: 0,
@@ -8275,7 +8262,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-80", matiere: "electricite", chapitre: "Électronique", sousChapitre: "AOP", niveau: "confirme",
+    id: "f-80", matiere: "electricite", chapitre: "Électronique", sousChapitre: "AOP",
     question: "Un montage non-inverseur à AOP utilise Rf = 15 kΩ et R1 = 5 kΩ. Quel est son gain en tension ?",
     choix: ["4", "3", "15", "1"],
     correct: 0,
@@ -8284,7 +8271,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-81", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Filtre actif", niveau: "confirme",
+    id: "f-81", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Filtre actif",
     question: "Quel est l'avantage principal d'un filtre actif par rapport à un filtre passif équivalent ?",
     choix: ["Il peut compenser les pertes d'insertion et même apporter du gain, grâce à l'amplificateur opérationnel", "Il ne nécessite aucune alimentation électrique", "Il ne contient aucun composant résistif", "Il fonctionne uniquement en très haute fréquence"],
     correct: 0,
@@ -8293,7 +8280,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-82", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Filtre actif", niveau: "confirme",
+    id: "f-82", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Filtre actif",
     question: "Un filtre passe-bas actif de type Sallen-Key utilise R = 10 kΩ et C = 1 nF. Quelle est sa fréquence de coupure (fc = 1/(2πRC)) ?",
     choix: ["Environ 15,9 kHz", "Environ 1,59 kHz", "Environ 159 kHz", "Environ 1,59 Hz"],
     correct: 0,
@@ -8302,7 +8289,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-83", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Filtre actif", niveau: "confirme",
+    id: "f-83", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Filtre actif",
     question: "Pourquoi un filtre actif nécessite-t-il obligatoirement une alimentation électrique ?",
     choix: ["Parce qu'il intègre un composant actif (amplificateur opérationnel) qui a besoin d'être alimenté pour fonctionner", "Parce que les résistances consomment plus d'énergie en filtre actif", "Parce que les condensateurs ne fonctionnent qu'avec une alimentation externe", "Parce que la fréquence de coupure dépend directement de la tension d'alimentation"],
     correct: 0,
@@ -8311,7 +8298,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-84", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Filtre actif", niveau: "confirme",
+    id: "f-84", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Filtre actif",
     question: "Un filtre passe-haut actif utilise R = 1 kΩ et C = 10 nF. Quelle est sa fréquence de coupure (fc = 1/(2πRC)) ?",
     choix: ["Environ 15,9 kHz", "Environ 1,59 kHz", "Environ 159 kHz", "Environ 159 Hz"],
     correct: 0,
@@ -8320,7 +8307,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-85", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Filtre actif", niveau: "confirme",
+    id: "f-85", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Filtre actif",
     question: "Comment évolue la pente d'atténuation d'un filtre (actif ou passif) lorsque son ordre augmente ?",
     choix: ["Elle augmente, typiquement de 6 dB par octave supplémentaire et par ordre", "Elle diminue avec l'ordre du filtre", "Elle reste strictement identique quel que soit l'ordre", "Elle devient nulle au-delà du second ordre"],
     correct: 0,
@@ -8329,7 +8316,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-86", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Filtre actif", niveau: "confirme",
+    id: "f-86", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Filtre actif",
     question: "Comment peut-on réaliser un filtre actif passe-bande à partir de cellules élémentaires ?",
     choix: ["En associant un filtre passe-bas actif et un filtre passe-haut actif en cascade", "En associant uniquement deux filtres passe-bas actifs identiques", "En utilisant une seule résistance sans condensateur", "En supprimant toute rétroaction de l'amplificateur opérationnel"],
     correct: 0,
@@ -8338,7 +8325,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-87", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Filtre actif", niveau: "confirme",
+    id: "f-87", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Filtre actif",
     question: "Dans la bande passante d'un filtre actif inverseur, Rf = 20 kΩ et Rin = 4 kΩ. Quel est le gain en tension dans cette bande (G = -Rf/Rin) ?",
     choix: ["-5", "-0,2", "5", "-80"],
     correct: 0,
@@ -8347,7 +8334,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-88", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Filtre actif", niveau: "confirme",
+    id: "f-88", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Filtre actif",
     question: "Quel est l'intérêt d'un filtre actif dans un crossover audio (répartition des fréquences entre haut-parleurs) ?",
     choix: ["Il permet un réglage précis des fréquences de coupure avec du gain, placé avant l'amplification de puissance", "Il doit obligatoirement être placé après les haut-parleurs", "Il ne peut fonctionner qu'à très forte puissance", "Il remplace entièrement les haut-parleurs"],
     correct: 0,
@@ -8356,7 +8343,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-89", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Filtre actif", niveau: "confirme",
+    id: "f-89", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Filtre actif",
     question: "Qu'est-ce qui limite la fréquence maximale utilisable d'un filtre actif basé sur un amplificateur opérationnel donné ?",
     choix: ["Le produit gain-bande passante (GBW) de l'amplificateur opérationnel utilisé", "La valeur de la résistance de polarisation de la cathode", "La tension de chauffage du filament", "La capacité de la batterie d'alimentation"],
     correct: 0,
@@ -8365,7 +8352,7 @@ export const questions = [
     verifie: false,
   },
   {
-    id: "f-90", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Filtre actif", niveau: "confirme",
+    id: "f-90", matiere: "electricite", chapitre: "Électronique", sousChapitre: "Filtre actif",
     question: "Un filtre passe-haut actif utilise R = 4,7 kΩ et C = 10 nF. Quelle est sa fréquence de coupure (fc = 1/(2πRC)) ?",
     choix: ["Environ 3387 Hz", "Environ 338,7 Hz", "Environ 33870 Hz", "Environ 677 Hz"],
     correct: 0,

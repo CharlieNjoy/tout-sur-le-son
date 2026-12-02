@@ -1,0 +1,117 @@
+---
+titre: "Généralités des signaux"
+ordre: 1
+pdf: "/cours-pdf/acoustique/2-1-generalites-des-signaux.pdf"
+references:
+  - titre: "Rapport signal sur bruit"
+    url: "https://fr.wikipedia.org/wiki/Rapport_signal_sur_bruit"
+    description: "Wikipedia — définition et calcul du rapport signal/bruit (S/B, SNR)"
+  - titre: "Waveform"
+    url: "https://en.wikipedia.org/wiki/Waveform"
+    description: "Wikipedia — définition et exemples de formes d'onde (sinusoïdale, carrée, triangulaire, dent de scie)"
+  - titre: "File:Sine one period.svg"
+    url: "https://commons.wikimedia.org/wiki/File:Sine_one_period.svg"
+    description: "Wikimedia Commons, domaine public (Geek3) — tracé de référence d'une sinusoïde sur une période"
+---
+import Definitions from "../../../../components/mdx/Definitions.astro";
+import Encadre from "../../../../components/mdx/Encadre.astro";
+import SignalBruit from "../../../../components/animations/SignalBruit.astro";
+import EntrainementLecon from "../../../../components/mdx/EntrainementLecon.astro";
+import LiensApplications from "../../../../components/mdx/LiensApplications.astro";
+import SchemaAxesTemporels from "../../../../components/mdx/SchemaAxesTemporels.astro";
+import GalerieFormesOnde from "../../../../components/mdx/GalerieFormesOnde.astro";
+
+Avant de représenter un son (temps, spectre) ou de le classer (périodique, aléatoire…), il faut distinguer deux choses qui se mélangent toujours dans ce qu'on capte : ce qu'on cherche à entendre, et ce qui s'y ajoute sans qu'on le veuille.
+
+<Definitions items={[
+  { mot: "Signal", description: "Grandeur physique (pression, tension électrique…) qui varie dans le temps et qui porte l'information utile qu'on veut capter, transmettre ou analyser." },
+  { mot: "Bruit", description: "Toute perturbation indésirable qui s'ajoute au signal utile, sans porter d'information utile : souffle électronique, bruit de fond ambiant, parasites…" },
+  { mot: "Rapport signal/bruit (S/B)", description: "Grandeur qui compare le niveau du signal utile à celui du bruit — plus il est élevé, plus le signal est net par rapport au bruit qui l'accompagne." },
+]} />
+
+## Deux signaux superposés, jamais un seul
+
+En pratique, ce qu'un micro capte ou qu'un appareil mesure n'est jamais un signal parfaitement pur : c'est toujours la **somme** du signal utile et d'un bruit qui s'y ajoute. Le rapport signal/bruit décrit à quel point le premier domine le second.
+
+<SignalBruit />
+
+Quand le bruit est faible devant le signal, celui-ci reste clairement identifiable. Quand le bruit devient comparable au signal, il devient difficile — voire impossible — de distinguer l'information utile du reste.
+
+## Le calculer en décibels
+
+Comme beaucoup de comparaisons de niveaux en acoustique et en électronique, le rapport signal/bruit s'exprime généralement en décibels :
+
+<Encadre>S/B (dB) = 20 · log₁₀ (A<sub>signal</sub> / A<sub>bruit</sub>)<br />ou, en puissance : S/B (dB) = 10 · log₁₀ (P<sub>signal</sub> / P<sub>bruit</sub>)</Encadre>
+
+Quelques repères utiles :
+
+- **S/B = 0 dB** : le signal et le bruit ont la même amplitude — le signal est noyé dans le bruit.
+- **S/B ≈ 20 à 40 dB** : un son de mauvaise à moyenne qualité, où le bruit de fond reste audible.
+- **S/B ≈ 60 dB et plus** : un signal propre, typique d'un bon enregistrement ou d'une chaîne de mesure de qualité.
+
+<Encadre>Plus le rapport S/B est élevé, plus le signal utile est net. C'est un critère central pour choisir un micro, une carte son, ou un capteur de mesure en EINS : au-delà d'un certain niveau, c'est le bruit propre de l'appareil qui limite la précision, pas le phénomène qu'on cherche à mesurer.</Encadre>
+
+## Deux façons de regarder le même signal
+
+Un son peut se représenter de deux façons complémentaires. Dans le **domaine temporel**, on trace l'amplitude (la pression) en fonction du temps : c'est la forme d'onde, celle qu'on voit dans n'importe quel logiciel audio. Dans le **domaine fréquentiel**, on trace l'énergie du signal en fonction de la fréquence : c'est le spectre (voir plus bas).
+
+Les deux représentations contiennent exactement la même information, simplement organisée différemment — la transformée de Fourier permet de passer de l'une à l'autre.
+
+### La représentation temporelle
+
+C'est la façon la plus intuitive de voir un signal : on trace littéralement **comment la pression varie seconde après seconde**. C'est ce que montre l'écran d'un oscilloscope, ou la forme d'onde affichée sous une piste dans un logiciel audio (DAW).
+
+<SchemaAxesTemporels legende="Représentation temporelle : amplitude en ordonnée, temps en abscisse." />
+
+Deux axes, et rien d'autre :
+
+- **L'axe horizontal (t)** : le temps qui passe, de gauche à droite.
+- **L'axe vertical (amplitude)** : la valeur du signal à cet instant — une pression acoustique en Pascal, ou une tension électrique en Volt côté électroacoustique.
+
+Deux grandeurs se lisent directement sur ce tracé :
+
+- **L'amplitude (A)** : l'écart entre le niveau zéro (repos) et le sommet de l'onde. Plus elle est grande, plus le son est fort.
+- **La période (T)** : la durée d'un cycle complet avant que le motif ne se répète. Son inverse donne la fréquence (f = 1/T), exprimée en Hertz.
+
+<Encadre>Ce que la représentation temporelle montre bien : l'intensité au fil du temps (une attaque, un silence, un fondu). Ce qu'elle cache : la composition en fréquences du signal — pour ça, il faut passer au spectre.</Encadre>
+
+### Toutes les ondes ne se ressemblent pas
+
+La sinusoïde est la forme la plus simple — un seul ton pur, une seule fréquence. Mais la plupart des formes d'onde qu'on croise en acoustique et en électronique sont différentes, chacune avec son propre contenu en harmoniques :
+
+<GalerieFormesOnde />
+
+Un son réel (une voix, un instrument, de la musique) n'est presque jamais aussi régulier qu'un carré ou un triangle : c'est une somme complexe de nombreuses fréquences, dont la forme temporelle semble irrégulière à l'œil — et c'est justement l'analyse spectrale qui permet de la décomposer proprement.
+
+## Le spectre
+
+Le spectre d'un signal montre comment son énergie se répartit entre les différentes fréquences. Un son pur (un sinus) a un spectre réduit à une seule raie ; un son complexe (voix, instrument) a un spectre riche, avec une fondamentale et des harmoniques.
+
+Le spectre est généralement affiché avec un axe des fréquences en échelle logarithmique (plus proche de la façon dont l'oreille perçoit les écarts de hauteur) et un axe des niveaux en dB.
+
+## Classement et propriétés
+
+On classe les signaux selon plusieurs critères : **périodique** (il se répète identiquement à intervalles réguliers) ou **non périodique** ; **déterministe** (prévisible, comme un sinus) ou **aléatoire** (un bruit) ; **continu** ou **transitoire** (de durée limitée, comme une percussion).
+
+La période T (en secondes) et la fréquence f (en Hz) d'un signal périodique sont liées par f = 1/T — voir la fiche d'équations du chapitre.
+
+## À retenir
+
+- Le **signal** porte l'information utile ; le **bruit** est ce qui s'y ajoute sans en porter. Le **rapport signal/bruit (S/B)**, en décibels, compare leurs niveaux.
+- La représentation **temporelle** trace l'amplitude en fonction du temps (amplitude A, période T) ; la représentation **fréquentielle** (le spectre) trace l'énergie en fonction de la fréquence — la transformée de Fourier relie les deux.
+- Un signal peut être classé **périodique/non périodique**, **déterministe/aléatoire**, **continu/transitoire**.
+
+<EntrainementLecon matiere="acoustique" chapitre="Signaux" sousChapitre="Généralités des signaux" n={10} />
+
+<LiensApplications items={[
+  {
+    titre: "Oscilloscope",
+    href: "/applications/oscilloscope",
+    texte: "observe en direct la forme temporelle d'un son capté par ton micro, bruit de fond compris.",
+  },
+  {
+    titre: "Générateur",
+    href: "/applications/generateur",
+    texte: "écoute différentes formes d'onde et compare leur timbre.",
+  },
+]} />

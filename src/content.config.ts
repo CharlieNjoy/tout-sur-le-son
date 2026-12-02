@@ -15,6 +15,17 @@ const lecons = defineCollection({
     titre: z.string(),
     // Ordre d'affichage dans le chapitre (1, 2, 3…) → sert aux flèches précédent/suivant.
     ordre: z.number(),
+    // Chemin (dans /public) du PDF du support de cours associé à cette leçon.
+    // Affiché dans un lecteur PDF intégré en haut de page, avec bouton de téléchargement.
+    // Ex: "/cours-pdf/acoustique/2-1-generalites-des-signaux.pdf"
+    pdf: z.string().optional(),
+    // TD associé à la leçon : juste des liens de téléchargement (pas de lecteur intégré).
+    td: z
+      .object({
+        url: z.string(),
+        corrige: z.string().optional(),
+      })
+      .optional(),
     // Liens affichés dans l'encart "Références" en bas de page (facultatif).
     references: z
       .array(

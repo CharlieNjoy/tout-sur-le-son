@@ -162,6 +162,8 @@ export const categories = [
     titre: "Études et examens",
     intro: "Sujets d'examen et notes de cours.",
     items: [
+      { nom: "Sujets BTS (sujets et corrigés par année, sur ce site)", url: "/sujets-bts", type: "site", langue: "fr",
+        desc: "Sujets d'examen et corrigés du BTS Métiers de l'Audiovisuel, options Son, Image, Montage et Gestion de Production, classés par session.", mots: ["BTS", "sujets", "corrigés", "annales", "son", "image", "montage", "gestion de production"] },
       { nom: "Sujets de BTS (BNSEEP)", url: "https://bnseep.eduscol.education.fr/ressources/examens/consultation_ministere/diplomes3b6e.html?type=320", type: "site", langue: "fr",
         desc: "Banque nationale des sujets d'examen.", mots: ["BTS", "sujets", "annales"] },
       { nom: "BTS Métiers de l'audiovisuel (Eduscol)", url: "https://eduscol.education.fr/sti/formations/bts/bts-metiers-de-laudiovisuel-mav", type: "site", langue: "fr",

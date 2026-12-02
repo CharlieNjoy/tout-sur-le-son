@@ -6,6 +6,8 @@
 import { getCollection, render } from "astro:content";
 import Layout from "../../../../layouts/Layout.astro";
 import LeconHeader from "../../../../components/LeconHeader.astro";
+import LecteurPDF from "../../../../components/lecons/LecteurPDF.astro";
+import TDLecon from "../../../../components/lecons/TDLecon.astro";
 import ReferencesLecon from "../../../../components/lecons/ReferencesLecon.astro";
 import { matieres } from "../../../../data/cours.js";
 import { slugify } from "../../../../data/lecons.js";
@@ -55,6 +57,9 @@ const numero = `${numeroChapitre}.${entree.data.ordre}`;
     suivant={urlDe(suivant)}
     retour="/cours"
   />
+
+  <LecteurPDF url={entree.data.pdf} titre="Support de cours" />
+  <TDLecon td={entree.data.td} />
 
   <div class="prose corps-lecon">
     <Content />

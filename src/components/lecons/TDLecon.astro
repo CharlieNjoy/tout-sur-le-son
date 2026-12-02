@@ -1,0 +1,46 @@
+---
+// Encart "Travaux dirigés" : liens de téléchargement du TD et de son corrigé
+// (pas de lecteur intégré, juste des liens). N'affiche rien si td.url est absent.
+// td: { url, corrige? }
+const { td } = Astro.props;
+---
+{td?.url && (
+  <aside class="td-lecon">
+    <h2>Travaux dirigés</h2>
+    <ul>
+      <li>
+        <a href={td.url} download>⬇ Télécharger le TD</a>
+      </li>
+      {td.corrige && (
+        <li>
+          <a href={td.corrige} download>⬇ Télécharger le corrigé</a>
+        </li>
+      )}
+    </ul>
+  </aside>
+)}
+
+<style>
+  .td-lecon {
+    margin: 0 0 2rem;
+    padding: 1.4rem 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+  .td-lecon h2 {
+    margin: 0 0 .75rem;
+    font-size: .8rem;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .td-lecon ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: .4rem; }
+  .td-lecon li { padding: .3rem 0; line-height: 1.5; }
+  .td-lecon a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+  .td-lecon a:hover { border-bottom-color: var(--accent); }
+</style>

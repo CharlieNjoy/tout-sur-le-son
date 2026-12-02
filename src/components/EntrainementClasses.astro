@@ -1,35 +1,23 @@
 ---
 import "../styles/applis.css";
 import { matieres } from "../data/cours.js";
-import { questions, NIVEAUX } from "../data/entrainement-classes.js";
+import { questions } from "../data/entrainement-classes.js";
 
 // Plan matière → chapitre → sous-chapitres, calqué EXACTEMENT sur /cours
-// (src/data/cours.js), sous-chapitres dédoublonnés tous niveaux confondus.
-// niveauParSousChapitre retrouve le niveau (débutant/intermédiaire/confirmé)
-// auquel appartient chaque sous-chapitre précis dans le plan de cours, pour
-// fixer automatiquement le niveau du quiz quand on choisit un cours précis
-// (le choix du niveau ne reste utile que pour « Chapitre entier »).
+// (src/data/cours.js).
 const plan = matieres.map((m) => ({
   id: m.id,
   nom: m.nom,
-  chapitres: m.chapitres.map((ch) => {
-    const niveauParSousChapitre = {};
-    Object.entries(ch.niveaux).forEach(([niveauId, titres]) => {
-      titres.forEach((t) => { niveauParSousChapitre[t] = niveauId; });
-    });
-    return {
-      titre: ch.titre,
-      sousChapitres: [...new Set(Object.values(ch.niveaux).flat())],
-      niveauParSousChapitre,
-    };
-  }),
+  chapitres: m.chapitres.map((ch) => ({
+    titre: ch.titre,
+    sousChapitres: ch.lecons,
+  })),
 }));
 ---
 <div class="appli entrainement-classes">
   <!-- Données transmises au script -->
   <script type="application/json" id="donnees-entrainement-classes" set:html={JSON.stringify(questions)} />
   <script type="application/json" id="plan-cours" set:html={JSON.stringify(plan)} />
-  <script type="application/json" id="niveaux-cours" set:html={JSON.stringify(NIVEAUX)} />
 
   <!-- ===== ÉCRAN 1 : réglages ===== -->
   <div class="ecran-reglages">
@@ -46,11 +34,6 @@ const plan = matieres.map((m) => ({
     <div id="bloc-sous-chapitre" hidden>
       <p class="groupe-titre">Sous-chapitre</p>
       <div class="puces" data-groupe="sous-chapitre" id="puces-sous-chapitre"></div>
-    </div>
-
-    <div id="bloc-niveau" hidden>
-      <p class="groupe-titre">Niveau <span class="muted indice">(inclut les niveaux inférieurs)</span></p>
-      <div class="puces" data-groupe="niveau" id="puces-niveau"></div>
     </div>
 
     <div class="reglages-bas" id="bloc-demarrer" hidden>
@@ -109,7 +92,6 @@ const plan = matieres.map((m) => ({
 
   /* ----- Réglages ----- */
   .ecran-reglages { display: grid; gap: 1.5rem; }
-  .indice { font-weight: 400; text-transform: none; letter-spacing: normal; font-size: .85em; }
   .reglages-bas { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: end; }
   .nombre { display: grid; gap: .4rem; }
   .nombre input {
@@ -172,10 +154,7 @@ const plan = matieres.map((m) => ({
   const racine = document.querySelector(".entrainement-classes");
   const toutes = JSON.parse(document.getElementById("donnees-entrainement-classes").textContent);
   const plan = JSON.parse(document.getElementById("plan-cours").textContent);
-  const NIVEAUX = JSON.parse(document.getElementById("niveaux-cours").textContent); // [{id,nom}, ordre = ordre de progression]
-  const ORDRE_NIVEAU = NIVEAUX.map((n) => n.id);
 
-  const LABELS_NIVEAU = Object.fromEntries(NIVEAUX.map((n) => [n.id, n.nom]));
   const LABELS_MATIERE = Object.fromEntries(plan.map((m) => [m.id, m.nom]));
 
   // ----- Historique des tentatives (localStorage, best-effort) -----
@@ -204,7 +183,7 @@ const plan = matieres.map((m) => ({
       const div = document.createElement("div");
       div.className = "historique-ligne";
       const date = new Date(t.date).toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit", year: "2-digit" });
-      div.innerHTML = `<span>${date} · ${LABELS_MATIERE[t.matiere] ?? t.matiere} · ${t.chapitre}${t.sousChapitre !== "toutes" ? " · " + t.sousChapitre : ""} · ${LABELS_NIVEAU[t.niveau] ?? t.niveau}</span><span class="note">${t.bonnes}/${t.total} (${t.pct}%)</span>`;
+      div.innerHTML = `<span>${date} · ${LABELS_MATIERE[t.matiere] ?? t.matiere} · ${t.chapitre}${t.sousChapitre !== "toutes" ? " · " + t.sousChapitre : ""}</span><span class="note">${t.bonnes}/${t.total} (${t.pct}%)</span>`;
       lignes.appendChild(div);
     });
   }
@@ -213,7 +192,6 @@ const plan = matieres.map((m) => ({
   let matiereChoisie = null;
   let chapitreChoisi = null;
   let sousChapitreChoisi = "toutes";
-  let niveauChoisi = ORDRE_NIVEAU[0];
 
   const ecranReglages = racine.querySelector(".ecran-reglages");
   const ecranQuiz = racine.querySelector(".ecran-quiz");
@@ -222,7 +200,6 @@ const plan = matieres.map((m) => ({
   const nbInput = racine.querySelector("#nb-questions-classes");
   const blocChapitre = racine.querySelector("#bloc-chapitre");
   const blocSousChapitre = racine.querySelector("#bloc-sous-chapitre");
-  const blocNiveau = racine.querySelector("#bloc-niveau");
   const blocDemarrer = racine.querySelector("#bloc-demarrer");
 
   function melanger(arr) {
@@ -259,26 +236,6 @@ const plan = matieres.map((m) => ({
       afficherSousChapitres();
     } else if (groupe === "sous-chapitre") {
       sousChapitreChoisi = bouton.dataset.valeur;
-      if (sousChapitreChoisi === "toutes") {
-        // Chapitre entier : plusieurs niveaux possibles, on laisse le choix.
-        blocNiveau.hidden = false;
-      } else {
-        // Cours précis : le niveau est déjà fixé par le plan de cours (cours.js),
-        // on le choisit automatiquement et on cache le sélecteur, redondant ici.
-        const m = plan.find((x) => x.id === matiereChoisie);
-        const ch = m?.chapitres.find((c) => c.titre === chapitreChoisi);
-        const niveauCours = ch?.niveauParSousChapitre[sousChapitreChoisi];
-        if (niveauCours) {
-          niveauChoisi = niveauCours;
-          pucesNiveau.querySelectorAll(".puce").forEach((b) => {
-            b.classList.toggle("actif", b.dataset.valeur === niveauCours);
-          });
-        }
-        blocNiveau.hidden = true;
-      }
-      majCompte();
-    } else if (groupe === "niveau") {
-      niveauChoisi = bouton.dataset.valeur;
       majCompte();
     }
   }
@@ -294,7 +251,6 @@ const plan = matieres.map((m) => ({
     puces.innerHTML = "";
     const m = plan.find((x) => x.id === matiereChoisie);
     blocSousChapitre.hidden = true;
-    blocNiveau.hidden = true;
     blocDemarrer.hidden = true;
 
     if (!m || m.chapitres.length === 0) {
@@ -318,23 +274,16 @@ const plan = matieres.map((m) => ({
     (ch?.sousChapitres ?? []).forEach((sc) => puces.appendChild(creerPuce("sous-chapitre", sc, sc, false)));
     sousChapitreChoisi = "toutes";
     blocSousChapitre.hidden = false;
-    blocNiveau.hidden = false;
     blocDemarrer.hidden = false;
     majCompte();
   }
 
-  // Étape 4 : puces niveau (ordre = ordre de progression ; cumulatif)
-  const pucesNiveau = racine.querySelector("#puces-niveau");
-  NIVEAUX.forEach((n, i) => pucesNiveau.appendChild(creerPuce("niveau", n.id, n.nom, i === 0)));
-
   function dispo() {
     if (!matiereChoisie || !chapitreChoisi) return [];
-    const rangMax = ORDRE_NIVEAU.indexOf(niveauChoisi);
     return toutes.filter((q) =>
       q.matiere === matiereChoisie &&
       q.chapitre === chapitreChoisi &&
-      (sousChapitreChoisi === "toutes" || q.sousChapitre === sousChapitreChoisi) &&
-      ORDRE_NIVEAU.indexOf(q.niveau) <= rangMax
+      (sousChapitreChoisi === "toutes" || q.sousChapitre === sousChapitreChoisi)
     );
   }
 
@@ -384,7 +333,7 @@ const plan = matieres.map((m) => ({
     const correction = racine.querySelector("#quiz-correction-classes");
 
     position.textContent = `Question ${index + 1} / ${file.length}`;
-    tag.textContent = `${LABELS_NIVEAU[q.niveau]} · ${q.sousChapitre ?? q.chapitre}`;
+    tag.textContent = q.sousChapitre ?? q.chapitre;
     barre.style.width = `${(index / file.length) * 100}%`;
     titre.textContent = q.question;
     source.textContent = `Source : ${q.source}`;
@@ -454,7 +403,7 @@ const plan = matieres.map((m) => ({
 
     enregistrerTentative({
       date: Date.now(), matiere: matiereChoisie, chapitre: chapitreChoisi,
-      sousChapitre: sousChapitreChoisi, niveau: niveauChoisi, bonnes, total, pct,
+      sousChapitre: sousChapitreChoisi, bonnes, total, pct,
     });
 
     // Score par sous-chapitre (ou chapitre si pas de sous-chapitre précis)
@@ -480,7 +429,7 @@ const plan = matieres.map((m) => ({
       ratees.forEach(({ q }) => {
         const ligne = document.createElement("div");
         ligne.className = "score-ligne ko";
-        ligne.innerHTML = `<span>${q.question}</span><span>${LABELS_NIVEAU[q.niveau]}</span>`;
+        ligne.innerHTML = `<span>${q.question}</span><span>${q.sousChapitre ?? q.chapitre}</span>`;
         revue.appendChild(ligne);
       });
     }
@@ -494,7 +443,7 @@ const plan = matieres.map((m) => ({
   });
 
   // ----- Présélection via l'URL (lien direct depuis une leçon de /cours) -----
-  // Paramètres : matiere, chapitre, sousChapitre, niveau, n (nb questions),
+  // Paramètres : matiere, chapitre, sousChapitre, n (nb questions),
   // demarrer=1 pour lancer directement le quiz sans repasser par les réglages.
   function trouverPuce(conteneur, valeur) {
     return conteneur ? [...conteneur.querySelectorAll(".puce")].find((b) => b.dataset.valeur === valeur) : null;
@@ -505,7 +454,6 @@ const plan = matieres.map((m) => ({
     const matiereURL = params.get("matiere");
     const chapitreURL = params.get("chapitre");
     const sousChapitreURL = params.get("sousChapitre");
-    const niveauURL = params.get("niveau");
     const nURL = params.get("n");
     const demarrerURL = params.get("demarrer") === "1";
 
@@ -517,11 +465,6 @@ const plan = matieres.map((m) => ({
     }
     if (sousChapitreURL) {
       trouverPuce(racine.querySelector("#puces-sous-chapitre"), sousChapitreURL)?.click();
-    }
-    // Pour un cours précis, le clic ci-dessus a déjà fixé le niveau automatiquement
-    // (voir selectionner()) : on n'applique le paramètre niveau que pour « toutes ».
-    if (niveauURL && (!sousChapitreURL || sousChapitreURL === "toutes")) {
-      trouverPuce(pucesNiveau, niveauURL)?.click();
     }
     if (nURL) nbInput.value = nURL;
     if (demarrerURL) demarrer();

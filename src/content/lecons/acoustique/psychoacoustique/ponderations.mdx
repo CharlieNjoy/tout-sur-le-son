@@ -1,0 +1,8 @@
+---
+titre: "Pondérations"
+ordre: 4
+pdf: "/cours-pdf/acoustique/4-3-ponderation-et-isosonie.pdf"
+---
+Un sonomètre mesure physiquement toutes les fréquences de la même façon, mais l'oreille, elle, n'est pas aussi sensible aux graves et aux très aigus qu'au médium (voir les courbes isosoniques). Pour qu'une mesure en dB se rapproche de la gêne réellement perçue, on filtre le signal avant la mesure avec une **pondération fréquentielle** : la plus utilisée, la **pondération A** (dB(A)), atténue fortement les graves et un peu les très aigus, en suivant grossièrement l'inverse de la courbe isosonique à bas niveau. La **pondération C** (dB(C)), plus plate, est réservée aux niveaux élevés ou aux basses fréquences (crêtes, impact, basses amplifiées).
+
+À la pondération fréquentielle s'ajoute une **pondération temporelle**, qui fixe la vitesse de réponse du sonomètre : **Fast** (constante de temps 125 ms, pour suivre les variations rapides) ou **Slow** (1 s, pour une lecture plus stable). Pour caractériser un niveau sur une durée (une mesure de bruit sur plusieurs minutes, une soirée de concert), on utilise plutôt le **niveau équivalent continu Leq**, qui intègre l'énergie reçue sur toute la période T : Leq,T = 10·log[(1/T)·∫(p²(t)/p₀²)dt]. Noté avec sa pondération et sa durée, par exemple **LAeq,8h** (niveau équivalent pondéré A sur 8 heures), c'est l'indicateur de référence de la réglementation du bruit au travail comme pour les études d'impact des nuisances sonores.

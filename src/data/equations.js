@@ -2,10 +2,6 @@
 //  FICHES D'ÉQUATIONS — une liste de formules par matière, groupées par
 //  chapitre (mêmes chapitres que data/cours.js).
 //
-//  niveau: "intermediaire" (équations simples : produit en croix, règles
-//  de puissances, équations log au maximum) ou "confirme" (tout le
-//  reste : racines, trigonométrie, nombres complexes, Fourier...).
-//
 //  formule : HTML de confiance (rendu avec set:html par FicheEquation.astro).
 //  Utiliser <sup>/<sub> pour exposants/indices, et la classe .fraction
 //  (voir styles/global.css) pour une barre de fraction :
@@ -22,7 +18,7 @@ export const equations = {
       chapitre: "Signaux",
       formules: [
         {
-          nom: "Période et fréquence", niveau: "intermediaire",
+          nom: "Période et fréquence",
           formule: `T = ${frac("1", "f")}`,
           variables: [
             { symbole: "T", description: "période", unite: "s" },
@@ -30,7 +26,7 @@ export const equations = {
           ],
         },
         {
-          nom: "Niveau en décibels (pression)", niveau: "intermediaire",
+          nom: "Niveau en décibels (pression)",
           formule: `L<sub>p</sub> = 20 · log(${frac("p", "p<sub>0</sub>")})`,
           variables: [
             { symbole: "L<sub>p</sub>", description: "niveau de pression sonore", unite: "dB SPL" },
@@ -40,7 +36,7 @@ export const equations = {
           note: "Doubler la pression → +6 dB. Multiplier la pression par 10 → +20 dB.",
         },
         {
-          nom: "Déphasage ↔ retard temporel", niveau: "intermediaire",
+          nom: "Déphasage ↔ retard temporel",
           formule: `${frac("φ", "360°")} = ${frac("Δt", "T")}`,
           variables: [
             { symbole: "φ", description: "déphasage", unite: "°" },
@@ -50,7 +46,7 @@ export const equations = {
           note: "Produit en croix : φ = 360 · Δt / T.",
         },
         {
-          nom: "Taux de distorsion harmonique (THD)", niveau: "confirme",
+          nom: "Taux de distorsion harmonique (THD)",
           formule: `THD = ${frac("√(V<sub>2</sub>² + V<sub>3</sub>² + ...)", "V<sub>1</sub>")} × 100`,
           variables: [
             { symbole: "V<sub>1</sub>", description: "amplitude du fondamental" },
@@ -63,7 +59,7 @@ export const equations = {
       chapitre: "L'onde sonore",
       formules: [
         {
-          nom: "Vitesse du son dans l'air (approximation)", niveau: "intermediaire",
+          nom: "Vitesse du son dans l'air (approximation)",
           formule: "c ≈ 331 + 0,6 · θ",
           variables: [
             { symbole: "c", description: "célérité du son", unite: "m/s" },
@@ -71,12 +67,12 @@ export const equations = {
           ],
         },
         {
-          nom: "Vitesse du son (formule complète)", niveau: "confirme",
+          nom: "Vitesse du son (formule complète)",
           formule: "c = 20,05 · √(T)",
           variables: [{ symbole: "T", description: "température absolue", unite: "K" }],
         },
         {
-          nom: "Longueur d'onde", niveau: "intermediaire",
+          nom: "Longueur d'onde",
           formule: `λ = ${frac("c", "f")}`,
           variables: [
             { symbole: "λ", description: "longueur d'onde", unite: "m" },
@@ -85,7 +81,7 @@ export const equations = {
           ],
         },
         {
-          nom: "Loi de l'inverse carré (champ libre)", niveau: "confirme",
+          nom: "Loi de l'inverse carré (champ libre)",
           formule: `I = ${frac("P", "4π·r²")}`,
           variables: [
             { symbole: "I", description: "intensité acoustique", unite: "W/m²" },
@@ -94,13 +90,13 @@ export const equations = {
           ],
         },
         {
-          nom: "Atténuation avec la distance", niveau: "confirme",
+          nom: "Atténuation avec la distance",
           formule: `ΔL = 20 · log(${frac("r<sub>2</sub>", "r<sub>1</sub>")})`,
           variables: [{ symbole: "ΔL", description: "variation de niveau entre r₁ et r₂", unite: "dB" }],
           note: "En champ libre : −6 dB chaque fois que la distance double.",
         },
         {
-          nom: "Effet Doppler", niveau: "confirme",
+          nom: "Effet Doppler",
           formule: `f' = f · ${frac("c ± v<sub>récepteur</sub>", "c ± v<sub>source</sub>")}`,
           variables: [
             { symbole: "f'", description: "fréquence perçue" },
@@ -114,13 +110,13 @@ export const equations = {
       chapitre: "Psychoacoustique",
       formules: [
         {
-          nom: "Somme de niveaux (sources incohérentes)", niveau: "confirme",
+          nom: "Somme de niveaux (sources incohérentes)",
           formule: "L<sub>total</sub> = 10 · log(10^(L₁/10) + 10^(L₂/10) + ...)",
           variables: [{ symbole: "L<sub>n</sub>", description: "niveau de la source n", unite: "dB" }],
           note: "Deux sources de même niveau → +3 dB. Dix sources identiques → +10 dB.",
         },
         {
-          nom: "Bande critique", niveau: "intermediaire",
+          nom: "Bande critique",
           formule: `Δf = ${frac("f · n", "50")}`,
           variables: [
             { symbole: "f", description: "fréquence centrale", unite: "Hz" },
@@ -129,25 +125,25 @@ export const equations = {
           note: "f<sub>max</sub> = f·(1 + n/100), f<sub>min</sub> = f·(1 − n/100). Avec n ≈ 0,3 % en zone sensible (500 Hz - 2 kHz).",
         },
         {
-          nom: "ERB (Equivalent Rectangular Bandwidth)", niveau: "confirme",
+          nom: "ERB (Equivalent Rectangular Bandwidth)",
           formule: `ERB(f) = 24,7 · (1 + ${frac("4,37 · f", "1000")})`,
           variables: [{ symbole: "f", description: "fréquence centrale du filtre auditif", unite: "Hz" }],
           note: "Modèle de Glasberg & Moore : largeur du filtre auditif rectangulaire équivalent.",
         },
         {
-          nom: "Échelle des mels (hauteur perçue)", niveau: "confirme",
+          nom: "Échelle des mels (hauteur perçue)",
           formule: `mel = 2595 · log(1 + ${frac("f", "700")})`,
           variables: [{ symbole: "f", description: "fréquence du son pur", unite: "Hz" }],
           note: "Réciproque : f = 700 · (10^(mel/2595) − 1). Par convention, 1000 Hz = 1000 mel.",
         },
         {
-          nom: "Tempérament égal (rapport d'un demi-ton)", niveau: "intermediaire",
+          nom: "Tempérament égal (rapport d'un demi-ton)",
           formule: "r = 2^(1/12) ≈ 1,05946",
           variables: [{ symbole: "r", description: "rapport de fréquence entre deux demi-tons consécutifs" }],
           note: "f · r¹² = 2f : douze demi-tons successifs reconstituent l'octave (×2).",
         },
         {
-          nom: "Écart en cents", niveau: "intermediaire",
+          nom: "Écart en cents",
           formule: `cents = 1200 · log<sub>2</sub>(${frac("f<sub>2</sub>", "f<sub>1</sub>")})`,
           variables: [{ symbole: "f<sub>1</sub>, f<sub>2</sub>", description: "fréquences comparées", unite: "Hz" }],
           note: "100 cents = 1 demi-ton ; 1200 cents = 1 octave.",
@@ -158,7 +154,7 @@ export const equations = {
       chapitre: "Champ libre",
       formules: [
         {
-          nom: "Niveau de puissance acoustique", niveau: "confirme",
+          nom: "Niveau de puissance acoustique",
           formule: `L<sub>W</sub> = 10 · log(${frac("W", "W<sub>0</sub>")})`,
           variables: [
             { symbole: "L<sub>W</sub>", description: "niveau de puissance acoustique", unite: "dB" },
@@ -166,12 +162,12 @@ export const equations = {
           ],
         },
         {
-          nom: "Pression à partir de la puissance (source omnidirectionnelle)", niveau: "confirme",
+          nom: "Pression à partir de la puissance (source omnidirectionnelle)",
           formule: "L<sub>p</sub> = L<sub>W</sub> − 20 · log(r) − 11",
           variables: [{ symbole: "r", description: "distance à la source", unite: "m" }],
         },
         {
-          nom: "Indice de directivité", niveau: "confirme",
+          nom: "Indice de directivité",
           formule: "DI = 10 · log(Q)",
           variables: [{ symbole: "Q", description: "facteur de directivité (1 = omnidirectionnel)" }],
         },
@@ -181,7 +177,7 @@ export const equations = {
       chapitre: "Champ réverbéré",
       formules: [
         {
-          nom: "Loi de Sabine", niveau: "intermediaire",
+          nom: "Loi de Sabine",
           formule: `TR = 0,16 · ${frac("V", "A")}`,
           variables: [
             { symbole: "TR", description: "temps de réverbération (RT60)", unite: "s" },
@@ -190,12 +186,12 @@ export const equations = {
           ],
         },
         {
-          nom: "Niveau en champ réverbéré", niveau: "intermediaire",
+          nom: "Niveau en champ réverbéré",
           formule: `L<sub>p,rev</sub> = L<sub>W</sub> + 10 · log(${frac("4", "A")})`,
           variables: [{ symbole: "A", description: "surface d'absorption équivalente de la salle", unite: "m²" }],
         },
         {
-          nom: "Loi d'Eyring", niveau: "confirme",
+          nom: "Loi d'Eyring",
           formule: `TR = ${frac("0,16 · V", "−S · ln(1 − ᾱ)")}`,
           variables: [
             { symbole: "S", description: "surface totale des parois", unite: "m²" },
@@ -204,7 +200,7 @@ export const equations = {
           note: "Plus précise que Sabine quand ᾱ est élevé (salle très absorbante).",
         },
         {
-          nom: "Fréquences propres d'une salle (mode axial)", niveau: "confirme",
+          nom: "Fréquences propres d'une salle (mode axial)",
           formule: `f = ${frac("n · c", "2L")}`,
           variables: [
             { symbole: "n", description: "numéro du mode (1, 2, 3…)" },
@@ -217,7 +213,7 @@ export const equations = {
       chapitre: "Couplage",
       formules: [
         {
-          nom: "Indice d'affaiblissement acoustique", niveau: "intermediaire",
+          nom: "Indice d'affaiblissement acoustique",
           formule: `R = 10 · log(${frac("1", "τ")})`,
           variables: [
             { symbole: "R", description: "indice d'affaiblissement", unite: "dB" },
@@ -225,7 +221,7 @@ export const equations = {
           ],
         },
         {
-          nom: "Loi de masse", niveau: "intermediaire",
+          nom: "Loi de masse",
           formule: "R ≈ 20 · log(m · f) − 47",
           variables: [
             { symbole: "m", description: "masse surfacique de la paroi", unite: "kg/m²" },
@@ -239,12 +235,12 @@ export const equations = {
       chapitre: "Correction acoustique",
       formules: [
         {
-          nom: "Coefficient d'absorption moyen", niveau: "intermediaire",
+          nom: "Coefficient d'absorption moyen",
           formule: `ᾱ = ${frac("Σ Sᵢ · αᵢ", "Σ Sᵢ")}`,
           variables: [{ symbole: "α<sub>i</sub>", description: "coefficient d'absorption de la surface i" }],
         },
         {
-          nom: "Résonateur de Helmholtz", niveau: "confirme",
+          nom: "Résonateur de Helmholtz",
           formule: `f = ${frac("c", "2π")} · √(${frac("S", "V · L<sub>eff</sub>")})`,
           variables: [
             { symbole: "S", description: "section du col", unite: "m²" },
@@ -262,12 +258,12 @@ export const equations = {
       chapitre: "Chaîne du son",
       formules: [
         {
-          nom: "Gain en tension", niveau: "intermediaire",
+          nom: "Gain en tension",
           formule: `G = 20 · log(${frac("V<sub>sortie</sub>", "V<sub>entrée</sub>")})`,
           variables: [{ symbole: "G", description: "gain", unite: "dB" }],
         },
         {
-          nom: "dBu et dBV (références de tension)", niveau: "intermediaire",
+          nom: "dBu et dBV (références de tension)",
           formule: "dBu = 20 · log(V / 0,775) &nbsp;·&nbsp; dBV = 20 · log(V / 1)",
           variables: [{ symbole: "V", description: "tension efficace mesurée", unite: "V" }],
         },
@@ -277,7 +273,7 @@ export const equations = {
       chapitre: "Préamplis",
       formules: [
         {
-          nom: "Perte de charge (pont diviseur d'impédance)", niveau: "intermediaire",
+          nom: "Perte de charge (pont diviseur d'impédance)",
           formule: `${frac("V<sub>reçue</sub>", "V<sub>source</sub>")} = ${frac("Z<sub>entrée</sub>", "Z<sub>entrée</sub> + Z<sub>sortie</sub>")}`,
           variables: [
             { symbole: "Z<sub>sortie</sub>", description: "impédance de sortie de la source" },
@@ -291,7 +287,7 @@ export const equations = {
       chapitre: "Effets",
       formules: [
         {
-          nom: "Compresseur : niveau de sortie au-dessus du seuil", niveau: "confirme",
+          nom: "Compresseur : niveau de sortie au-dessus du seuil",
           formule: `S = T + ${frac("E − T", "ratio")}`,
           variables: [
             { symbole: "E", description: "niveau d'entrée", unite: "dB" },
@@ -300,7 +296,7 @@ export const equations = {
           ],
         },
         {
-          nom: "Fréquence de coupure d'un filtre RC", niveau: "confirme",
+          nom: "Fréquence de coupure d'un filtre RC",
           formule: `f<sub>c</sub> = ${frac("1", "2π · R · C")}`,
           variables: [
             { symbole: "R", description: "résistance", unite: "Ω" },
@@ -313,7 +309,7 @@ export const equations = {
       chapitre: "Amplification",
       formules: [
         {
-          nom: "Puissance électrique (loi d'Ohm)", niveau: "intermediaire",
+          nom: "Puissance électrique (loi d'Ohm)",
           formule: "P = U · I",
           variables: [
             { symbole: "P", description: "puissance", unite: "W" },
@@ -323,7 +319,7 @@ export const equations = {
           note: `Formes équivalentes : P = U²/R = R·I².`,
         },
         {
-          nom: "Marge de headroom (ampli / enceinte)", niveau: "intermediaire",
+          nom: "Marge de headroom (ampli / enceinte)",
           formule: `H = 10 · log(${frac("P<sub>ampli</sub>", "P<sub>enceinte</sub>")})`,
           variables: [{ symbole: "H", description: "headroom disponible", unite: "dB" }],
         },
@@ -333,7 +329,7 @@ export const equations = {
       chapitre: "Haut-parleurs",
       formules: [
         {
-          nom: "SPL à partir de la sensibilité", niveau: "intermediaire",
+          nom: "SPL à partir de la sensibilité",
           formule: "SPL = Sensibilité + 10 · log(P)",
           variables: [
             { symbole: "Sensibilité", description: "niveau produit par 1 W à 1 m", unite: "dB SPL" },
@@ -341,7 +337,7 @@ export const equations = {
           ],
         },
         {
-          nom: "Fréquence de résonance (Thiele & Small)", niveau: "confirme",
+          nom: "Fréquence de résonance (Thiele & Small)",
           formule: `F<sub>s</sub> = ${frac("1", "2π · √(C<sub>ms</sub> · M<sub>ms</sub>)")}`,
           variables: [
             { symbole: "C<sub>ms</sub>", description: "compliance mécanique de la suspension" },
@@ -349,7 +345,7 @@ export const equations = {
           ],
         },
         {
-          nom: "Accord d'un évent bass-reflex", niveau: "confirme",
+          nom: "Accord d'un évent bass-reflex",
           formule: `F<sub>b</sub> = ${frac("c", "2π")} · √(${frac("S", "V · L<sub>eff</sub>")})`,
           variables: [
             { symbole: "S", description: "section de l'évent", unite: "m²" },
@@ -363,7 +359,7 @@ export const equations = {
       chapitre: "Numérique",
       formules: [
         {
-          nom: "Théorème de Nyquist-Shannon", niveau: "intermediaire",
+          nom: "Théorème de Nyquist-Shannon",
           formule: "f<sub>e</sub> ≥ 2 · f<sub>max</sub>",
           variables: [
             { symbole: "f<sub>e</sub>", description: "fréquence d'échantillonnage", unite: "Hz" },
@@ -371,7 +367,7 @@ export const equations = {
           ],
         },
         {
-          nom: "Dynamique d'un convertisseur", niveau: "confirme",
+          nom: "Dynamique d'un convertisseur",
           formule: "D ≈ 6,02 · n + 1,76",
           variables: [
             { symbole: "D", description: "dynamique théorique", unite: "dB" },
@@ -388,7 +384,7 @@ export const equations = {
       chapitre: "L'électricité",
       formules: [
         {
-          nom: "Loi d'Ohm", niveau: "intermediaire",
+          nom: "Loi d'Ohm",
           formule: "U = R · I",
           variables: [
             { symbole: "U", description: "tension", unite: "V" },
@@ -397,18 +393,18 @@ export const equations = {
           ],
         },
         {
-          nom: "Puissance électrique", niveau: "intermediaire",
+          nom: "Puissance électrique",
           formule: `P = U · I = ${frac("U²", "R")} = R · I²`,
           variables: [{ symbole: "P", description: "puissance", unite: "W" }],
         },
         {
-          nom: "Résistances en série / en parallèle", niveau: "intermediaire",
+          nom: "Résistances en série / en parallèle",
           formule: `R<sub>série</sub> = ΣR<sub>i</sub> &nbsp;·&nbsp; ${frac("1", "R<sub>parallèle</sub>")} = Σ${frac("1", "R<sub>i</sub>")}`,
           variables: [],
           note: "Pour deux résistances en parallèle : R = R₁·R₂ / (R₁+R₂) (produit en croix).",
         },
         {
-          nom: "Transformateur (rapport de transformation)", niveau: "intermediaire",
+          nom: "Transformateur (rapport de transformation)",
           formule: `${frac("U<sub>1</sub>", "U<sub>2</sub>")} = ${frac("N<sub>1</sub>", "N<sub>2</sub>")} = ${frac("I<sub>2</sub>", "I<sub>1</sub>")}`,
           variables: [{ symbole: "N", description: "nombre de spires de chaque bobinage" }],
         },
@@ -418,7 +414,7 @@ export const equations = {
       chapitre: "Électrotechnique",
       formules: [
         {
-          nom: "Puissance complexe", niveau: "confirme",
+          nom: "Puissance complexe",
           formule: "S = P + j·Q &nbsp;·&nbsp; |S|² = P² + Q²",
           variables: [
             { symbole: "P", description: "puissance active", unite: "W" },
@@ -432,22 +428,22 @@ export const equations = {
       chapitre: "Électronique",
       formules: [
         {
-          nom: "Réactance d'un condensateur", niveau: "confirme",
+          nom: "Réactance d'un condensateur",
           formule: `X<sub>C</sub> = ${frac("1", "2π · f · C")}`,
           variables: [{ symbole: "C", description: "capacité", unite: "F" }],
         },
         {
-          nom: "Réactance d'une bobine", niveau: "confirme",
+          nom: "Réactance d'une bobine",
           formule: "X<sub>L</sub> = 2π · f · L",
           variables: [{ symbole: "L", description: "inductance", unite: "H" }],
         },
         {
-          nom: "Impédance complexe", niveau: "confirme",
+          nom: "Impédance complexe",
           formule: "Z = R + j·X &nbsp;·&nbsp; |Z| = √(R² + X²)",
           variables: [{ symbole: "X", description: "réactance (capacitive ou inductive)", unite: "Ω" }],
         },
         {
-          nom: "Fréquence de coupure d'un filtre RC", niveau: "confirme",
+          nom: "Fréquence de coupure d'un filtre RC",
           formule: `f<sub>c</sub> = ${frac("1", "2π · R · C")}`,
           variables: [],
         },
@@ -461,7 +457,7 @@ export const equations = {
       chapitre: "Mesures et unités",
       formules: [
         {
-          nom: "Conversion d'unités (produit en croix)", niveau: "intermediaire",
+          nom: "Conversion d'unités (produit en croix)",
           formule: `${frac("a", "b")} = ${frac("c", "d")} &nbsp;⟺&nbsp; a·d = b·c`,
           variables: [],
         },
@@ -471,27 +467,27 @@ export const equations = {
       chapitre: "Équations",
       formules: [
         {
-          nom: "Produit en croix", niveau: "intermediaire",
+          nom: "Produit en croix",
           formule: `${frac("a", "b")} = ${frac("c", "d")} &nbsp;⟺&nbsp; a·d = b·c`,
           variables: [],
         },
         {
-          nom: "Règles des logarithmes", niveau: "intermediaire",
+          nom: "Règles des logarithmes",
           formule: "log(a·b) = log(a) + log(b) &nbsp;·&nbsp; log(a/b) = log(a) − log(b) &nbsp;·&nbsp; log(aⁿ) = n·log(a)",
           variables: [],
         },
         {
-          nom: "Règles des puissances", niveau: "intermediaire",
+          nom: "Règles des puissances",
           formule: `aᵃ·a<sup>b</sup> = a<sup>a+b</sup> &nbsp;·&nbsp; (a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup> &nbsp;·&nbsp; a<sup>-n</sup> = ${frac("1", "aⁿ")}`,
           variables: [],
         },
         {
-          nom: "Équation du 2nd degré", niveau: "confirme",
+          nom: "Équation du 2nd degré",
           formule: `x = ${frac("−b ± √(b² − 4ac)", "2a")}`,
           variables: [{ symbole: "a, b, c", description: "coefficients de ax² + bx + c = 0" }],
         },
         {
-          nom: "Dérivée d'une puissance", niveau: "confirme",
+          nom: "Dérivée d'une puissance",
           formule: "f(x) = xⁿ &nbsp;⟹&nbsp; f'(x) = n·x<sup>n-1</sup>",
           variables: [],
         },
@@ -501,17 +497,17 @@ export const equations = {
       chapitre: "Géométrie",
       formules: [
         {
-          nom: "Théorème de Pythagore", niveau: "intermediaire",
+          nom: "Théorème de Pythagore",
           formule: "a² + b² = c²",
           variables: [{ symbole: "c", description: "hypoténuse d'un triangle rectangle" }],
         },
         {
-          nom: "Relation fondamentale de la trigonométrie", niveau: "confirme",
+          nom: "Relation fondamentale de la trigonométrie",
           formule: "sin²θ + cos²θ = 1",
           variables: [],
         },
         {
-          nom: "Nombre complexe (forme polaire)", niveau: "confirme",
+          nom: "Nombre complexe (forme polaire)",
           formule: "z = a + j·b = r·(cos θ + j·sin θ) &nbsp;·&nbsp; r = √(a² + b²)",
           variables: [],
         },
