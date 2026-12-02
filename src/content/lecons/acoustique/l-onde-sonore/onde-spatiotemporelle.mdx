@@ -2,7 +2,12 @@
 titre: "Equation des ondes"
 ordre: 4
 pdf: "/cours-pdf/acoustique/3-4-equation-des-ondes.pdf"
+td:
+  url: "/cours-pdf/acoustique/td/3-4-equation-des-ondes-exercices.pdf"
+  corrige: "/cours-pdf/acoustique/td/3-4-equation-des-ondes-corrige.pdf"
 ---
-Une onde sonore varie à la fois dans le temps (en un point donné) et dans l'espace (à un instant donné) : on la décrit par une fonction à deux variables, p(x, t). L'équation des ondes relie ces deux variations et impose la relation λ = c/f entre célérité, fréquence et longueur d'onde.
+Une onde sonore varie à la fois dans le temps (en un point donné) et dans l'espace (à un instant donné) : on la décrit par une fonction à deux variables, p(x, t). En appliquant les lois de la mécanique des fluides (équation d'Euler, conservation de la masse, loi de compressibilité) à une tranche d'air, on obtient l'**équation de propagation** ∂²p/∂x² = (1/c²)·∂²p/∂t² — un cas particulier à une dimension de l'équation générale de **d'Alembert**, ΔE = (1/c²)·∂²E/∂t².
+
+Sa solution générale est la somme d'une onde progressive et d'une onde régressive : E(x, t) = F(x − c·t) + G(x + c·t), où F et G sont fixées par les conditions initiales. La célérité se déduit de l'élasticité du milieu, c² = 1/(ρ·χₛ) = γ·P₀/ρ (γ·R·T/M pour un gaz parfait), ce qui donne c ≈ 343 m/s dans l'air à 20°C.
 
 Visualiser une onde dans l'espace (et non seulement dans le temps en un point) permet de comprendre des phénomènes comme les ondes stationnaires ou les modes propres d'une salle, abordés plus loin dans ce cours.

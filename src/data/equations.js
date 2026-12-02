@@ -104,6 +104,35 @@ export const equations = {
             { symbole: "c", description: "célérité du son", unite: "m/s" },
           ],
         },
+        {
+          nom: "Équation de propagation (d'Alembert)",
+          formule: `${frac("∂²p", "∂x²")} = ${frac("1", "c²")} · ${frac("∂²p", "∂t²")}`,
+          variables: [
+            { symbole: "p", description: "pression acoustique, fonction de x et t", unite: "Pa" },
+            { symbole: "c", description: "célérité du son dans le milieu", unite: "m/s" },
+          ],
+          note: "Solution générale : p(x,t) = F(x − c·t) + G(x + c·t) (onde progressive + onde régressive).",
+        },
+        {
+          nom: "OPPH (onde plane progressive harmonique)",
+          formule: "p(x, t) = P₀ · cos(ωt − kx)",
+          variables: [
+            { symbole: "P₀", description: "amplitude de pression", unite: "Pa" },
+            { symbole: "ω", description: "pulsation = 2πf", unite: "rad/s" },
+            { symbole: "k", description: "nombre d'onde = ω/c = 2π/λ", unite: "rad/m" },
+          ],
+          note: "Relation de dispersion : k = ω/c.",
+        },
+        {
+          nom: "Impédance et intensité acoustiques",
+          formule: `Z<sub>s</sub> = ρ·c &nbsp;·&nbsp; I = ${frac("p²", "Z<sub>s</sub>")} = p · v`,
+          variables: [
+            { symbole: "Z<sub>s</sub>", description: "impédance acoustique caractéristique du milieu", unite: "kg/m²/s (Rayl)" },
+            { symbole: "ρ", description: "masse volumique du milieu", unite: "kg/m³" },
+            { symbole: "v", description: "vitesse vibratoire des particules", unite: "m/s" },
+          ],
+          note: "Dans l'air à 20°C, Zs ≈ 415 Rayl. Équipartition de l'énergie : εc = εp.",
+        },
       ],
     },
     {
