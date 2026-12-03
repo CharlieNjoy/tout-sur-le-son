@@ -1,17 +1,19 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import EntrainementBTS from "../components/EntrainementBTS.astro";
+import EntrainementClasses from "../components/EntrainementClasses.astro";
 import { categories, TYPES } from "../data/ressources.js";
 
 // Catégories de ressources.js à mettre en avant ici comme compléments d'entraînement
-const idsEntrainement = ["oreille", "audition", "quiz"];
+// (tests auditifs volontairement exclus : hors sujet BTS, voir ressources.js > "audition")
+const idsEntrainement = ["oreille", "quiz"];
 const categoriesEntrainement = idsEntrainement
   .map((id) => categories.find((c) => c.id === id))
   .filter(Boolean);
 ---
-<Layout title="Entraînement" description="Entraînement BTS Son (annales) et exercices d'oreille, de reconnaissance et de culture audio">
+<Layout title="Entraînement" description="Entraînement BTS Son (annales), entraînement par chapitre, et exercices d'oreille et quiz externes">
   <h1>Entraînement</h1>
-  <p class="muted intro">S'entraîner à partir des vraies annales du BTS Métiers de l'Audiovisuel, et affûter son oreille avec des exercices et quiz externes.</p>
+  <p class="muted intro">S'entraîner à partir des vraies annales du BTS Métiers de l'Audiovisuel ou chapitre par chapitre, et affûter son oreille avec des exercices et quiz externes.</p>
 
   <!-- ===== QUIZ BTS ===== -->
   <section class="bloc">
@@ -20,10 +22,17 @@ const categoriesEntrainement = idsEntrainement
     <EntrainementBTS />
   </section>
 
-  <!-- ===== RESSOURCES D'ENTRAÎNEMENT ===== -->
+  <!-- ===== ENTRAÎNEMENT PAR CHAPITRE ===== -->
+  <section class="bloc">
+    <h2>Entraînement par chapitre</h2>
+    <p class="muted bloc-intro">Choisissez une matière, un chapitre, puis un sous-chapitre précis (ou tout le chapitre) pour réviser un cours en particulier.</p>
+    <EntrainementClasses />
+  </section>
+
+  <!-- ===== RESSOURCES D'ENTRAÎNEMENT (repliées par défaut) ===== -->
   {categoriesEntrainement.map((c) => (
-    <section class="bloc">
-      <h2>{c.titre}</h2>
+    <details class="bloc bloc-repliable">
+      <summary><h2>{c.titre}</h2></summary>
       <p class="muted bloc-intro">{c.intro}</p>
       <div class="grille">
         {c.items.map((r) => (
@@ -37,16 +46,43 @@ const categoriesEntrainement = idsEntrainement
           </a>
         ))}
       </div>
-    </section>
+    </details>
   ))}
+
+  <!-- ===== RESSOURCES : SUJETS BTS ===== -->
+  <details class="bloc bloc-repliable">
+    <summary><h2>Ressources — Sujets BTS</h2></summary>
+    <p class="muted bloc-intro">Les sujets et corrigés officiels complets, classés par option et par année, à consulter en parallèle de l'entraînement BTS ci-dessus.</p>
+    <div class="grille">
+      <a class="ressource" href="/sujets-bts">
+        <span class="ligne">
+          <span class="nom">Sujets BTS (toutes options, 2001-2026)</span>
+          <span class="langue fr">FR</span>
+        </span>
+        <span class="type appli">Annales</span>
+        <span class="desc">Sujets et corrigés officiels du BTS Métiers de l'Audiovisuel, session par session.</span>
+      </a>
+    </div>
+  </details>
 
   <p class="muted lien-ressources">Plus de ressources (logiciels de mesure, simulations, chaînes YouTube…) sur la page <a href="/ressources">Ressources</a>.</p>
 
   <style>
     .intro { margin: 0 0 2.5rem; }
     .bloc { margin-bottom: 3rem; }
-    .bloc h2 { margin: 0 0 .4rem; font-weight: 400; }
-    .bloc-intro { margin: 0 0 1.25rem; font-size: .9rem; }
+    .bloc > h2 { margin: 0 0 .4rem; font-weight: 400; }
+    .bloc-intro { margin: .4rem 0 1.25rem; font-size: .9rem; }
+
+    .bloc-repliable summary {
+      cursor: pointer; list-style: none; margin: 0 0 .4rem;
+      display: flex; align-items: center; gap: .5rem;
+    }
+    .bloc-repliable summary::-webkit-details-marker { display: none; }
+    .bloc-repliable summary::before {
+      content: "▸"; color: var(--muted); font-size: .8em; transition: transform .2s;
+    }
+    .bloc-repliable[open] summary::before { transform: rotate(90deg); }
+    .bloc-repliable summary h2 { display: inline; margin: 0; }
 
     .grille { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
     .ressource {

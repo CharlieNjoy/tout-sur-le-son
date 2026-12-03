@@ -166,6 +166,12 @@ export const equations = {
           note: "Réciproque : f = 700 · (10^(mel/2595) − 1). Par convention, 1000 Hz = 1000 mel.",
         },
         {
+          nom: "Effet de masque — règle pratique",
+          formule: "Δf < ERB(f) → fort risque de masquage",
+          variables: [{ symbole: "ERB(f)", description: "largeur du filtre auditif à la fréquence f (voir ERB ci-dessus)", unite: "Hz" }],
+          note: "Deux sons séparés de moins d'un ERB tombent dans le même filtre auditif : un son fort y masque plus facilement un son faible. Le masquage fréquentiel est asymétrique (plus efficace vers les fréquences supérieures que vers les inférieures) ; il existe aussi un masquage temporel (pré-stimulus : quelques ms ; post-stimulus : jusqu'à 100-200 ms).",
+        },
+        {
           nom: "Tempérament égal (rapport d'un demi-ton)",
           formule: "r = 2^(1/12) ≈ 1,05946",
           variables: [{ symbole: "r", description: "rapport de fréquence entre deux demi-tons consécutifs" }],
