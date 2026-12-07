@@ -3,15 +3,16 @@ import Layout from "../../layouts/Layout.astro";
 import FicheEquation from "../../components/FicheEquation.astro";
 import { matieres } from "../../data/cours.js";
 import { equations } from "../../data/equations.js";
+import { slugify } from "../../data/lecons.js";
 
-// Uniquement les matières qui ont des fiches d'équations (pas "culture")
+// Uniquement les matières qui ont des fiches bilan (pas "culture")
 const matieresAvecEquations = matieres.filter((m) => equations[m.id]?.length);
 ---
-<Layout title="Fiches d'équations">
+<Layout title="Fiche bilan">
   <p class="muted etape">Cours</p>
-  <h1>Fiches d'équations</h1>
+  <h1>Fiche bilan</h1>
   <p class="intro">
-    Les formules essentielles, classées par matière puis par chapitre.
+    Les formules essentielles de chaque cours, classées par matière puis par chapitre.
   </p>
 
   <div class="choix-matiere">
@@ -22,16 +23,83 @@ const matieresAvecEquations = matieres.filter((m) => equations[m.id]?.length);
 
   {matieresAvecEquations.map((m, i) => (
     <section class="bloc-matiere" data-matiere={m.id} hidden={i !== 0}>
-      {equations[m.id].map((ch) => (
-        <div class="chapitre">
-          <h2>{ch.chapitre}</h2>
-          <div class="grille-fiches">
-            {ch.formules.map((f) => <FicheEquation {...f} />)}
+      <div class="choix-chapitre">
+        {equations[m.id].map((ch, j) => (
+          <button
+            class="pill pill-chapitre"
+            data-chapitre={slugify(ch.chapitre)}
+            aria-pressed={j === 0 ? "true" : "false"}
+          >
+            {ch.chapitre}
+          </button>
+        ))}
+      </div>
+
+      {equations[m.id].map((ch, j) => (
+        <div class="panneau-chapitre" data-chapitre={slugify(ch.chapitre)} id={slugify(ch.chapitre)} hidden={j !== 0}>
+          <div class="barre-outils">
+            <h2>{ch.chapitre}</h2>
+            <div class="actions">
+              <button class="action tout-basculer" data-ouvert="false">Tout déplier</button>
+              <button class="action imprimer">🖨️ Télécharger le PDF</button>
+            </div>
+          </div>
+
+          <div class="accordeon">
+            {ch.formules.map((f) => {
+              // Nouveau format : { nom, phrase, equations: [...] }.
+              // Ancien format (pas encore migré) : { nom, formule, variables, note }.
+              const equationsItem = f.equations ?? [{ formule: f.formule, variables: f.variables, note: f.note }];
+              const masquerNomEquation = !f.equations;
+              return (
+                <details class="item-accordeon">
+                  <summary>{f.nom}</summary>
+                  <div class="contenu-item">
+                    {f.phrase && <p class="phrase">{f.phrase}</p>}
+                    <div class="grille-encarts">
+                      {equationsItem.map((eq) => (
+                        <FicheEquation
+                          nom={eq.nom ?? f.nom}
+                          formule={eq.formule}
+                          variables={eq.variables}
+                          note={eq.note}
+                          masquerNom={masquerNomEquation}
+                          calc={eq.calc}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                </details>
+              );
+            })}
           </div>
         </div>
       ))}
     </section>
   ))}
+
+  <!-- ===== CALCULATRICE (pop-up pour les fiches cliquables) ===== -->
+  <dialog id="dialogue-calcul" class="dialogue-calcul">
+    <form method="dialog" class="calc-form">
+      <div class="calc-entete">
+        <h3 id="calc-titre"></h3>
+        <button type="submit" class="calc-fermer" aria-label="Fermer">✕</button>
+      </div>
+
+      <div class="calc-formule" id="calc-formule"></div>
+
+      <div class="calc-champ">
+        <label for="calc-cible">Je veux calculer :</label>
+        <select id="calc-cible"></select>
+      </div>
+
+      <div id="calc-entrees" class="calc-entrees"></div>
+
+      <button type="button" id="calc-go" class="action calc-go">Calculer →</button>
+
+      <p id="calc-resultat" class="calc-resultat" hidden></p>
+    </form>
+  </dialog>
 
   <style>
     .etape { margin: 2.5rem 0 .5rem; text-transform: uppercase; letter-spacing: .1em; font-size: .8rem; }
@@ -39,35 +107,432 @@ const matieresAvecEquations = matieres.filter((m) => equations[m.id]?.length);
 
     .choix-matiere {
       display: flex; flex-wrap: wrap; gap: .6rem;
-      margin: 2rem 0 2.5rem;
+      margin: 2rem 0 1.5rem;
+    }
+    .choix-chapitre {
+      display: flex; flex-wrap: wrap; gap: .5rem;
+      margin: 0 0 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--line);
     }
     .pill {
       font: inherit; font-size: .9rem; color: var(--muted); background: none; cursor: pointer;
       border: 1px solid var(--line); border-radius: 999px; padding: .5rem 1.1rem;
-      transition: color .2s, border-color .2s;
+      transition: color .2s, border-color .2s, background .2s;
     }
     .pill:hover { color: var(--fg); }
     .pill[aria-pressed="true"] { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+    .pill-chapitre { font-size: .82rem; padding: .4rem .9rem; }
 
-    .chapitre { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
-    .chapitre:first-child { margin-top: 0; padding-top: 0; border-top: none; }
-    .chapitre h2 { margin: 0 0 1.25rem; font-size: 1.3rem; font-weight: 400; }
+    .barre-outils {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 1rem; margin-bottom: 1.5rem;
+    }
+    .barre-outils h2 { margin: 0; font-size: 1.3rem; font-weight: 400; }
+    .actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .action {
+      font: inherit; font-size: .85rem; color: var(--fg); background: none; cursor: pointer;
+      border: 1px solid var(--line); border-radius: 8px; padding: .45rem .9rem;
+      transition: border-color .2s, color .2s;
+    }
+    .action:hover { border-color: var(--accent); color: var(--accent); }
 
-    .grille-fiches {
+    /* ----- Accordéon ----- */
+    .accordeon { display: grid; gap: .75rem; }
+    .item-accordeon {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .item-accordeon summary {
+      list-style: none;
+      cursor: pointer;
+      padding: .9rem 1.25rem;
+      font-size: 1rem;
+      font-weight: 500;
+      display: flex; align-items: center; gap: .6rem;
+      transition: color .2s;
+    }
+    .item-accordeon summary::-webkit-details-marker { display: none; }
+    .item-accordeon summary::before {
+      content: "▸";
+      color: var(--accent);
+      transition: transform .2s;
+      flex-shrink: 0;
+    }
+    .item-accordeon[open] summary::before { transform: rotate(90deg); }
+    .item-accordeon summary:hover { color: var(--accent); }
+
+    .contenu-item { padding: 0 1.25rem 1.25rem; display: grid; gap: 1.1rem; }
+    .phrase { margin: 0; color: var(--muted); line-height: 1.6; }
+
+    .grille-encarts {
       display: grid; gap: 1rem;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+    .grille-encarts :global(.fiche-equation) { height: 100%; }
+
+    /* ----- Calculatrice (pop-up) ----- */
+    .dialogue-calcul {
+      width: min(380px, 92vw);
+      padding: 1.5rem;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--bg);
+      color: var(--fg);
+    }
+    .dialogue-calcul::backdrop { background: rgba(0, 0, 0, .6); }
+
+    .calc-form { display: grid; gap: 1.1rem; }
+    .calc-entete { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .calc-entete h3 { margin: 0; font-size: 1.1rem; font-weight: 500; }
+    .calc-fermer {
+      font: inherit; background: none; border: none; color: var(--muted); cursor: pointer;
+      font-size: 1.1rem; line-height: 1; padding: .2rem;
+    }
+    .calc-fermer:hover { color: var(--fg); }
+
+    .calc-formule {
+      font-family: "Cambria Math", Cambria, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      text-align: center;
+      color: var(--accent);
+      padding: .4rem 0;
+    }
+
+    .calc-champ { display: grid; gap: .4rem; }
+    .calc-champ label { font-size: .85rem; color: var(--muted); }
+    .calc-champ select, .calc-champ input {
+      font: inherit; font-size: .95rem; color: var(--fg); background: var(--bg);
+      border: 1px solid var(--line); border-radius: 8px; padding: .55rem .7rem;
+    }
+    .calc-input-unite { display: flex; align-items: center; gap: .6rem; }
+    .calc-input-unite input { flex: 1; }
+    .calc-input-unite span { font-size: .85rem; white-space: nowrap; }
+
+    .calc-entrees { display: grid; gap: .9rem; }
+
+    .calc-toggle { display: flex; gap: .5rem; margin-top: .35rem; }
+    .calc-toggle-btn {
+      flex: 1;
+      font: inherit; font-size: .82rem; color: var(--muted); background: none; cursor: pointer;
+      border: 1px solid var(--line); border-radius: 8px; padding: .4rem .6rem;
+      transition: border-color .2s, color .2s, background .2s;
+    }
+    .calc-toggle-btn.actif { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+
+    .calc-go { justify-self: start; }
+
+    .calc-resultat {
+      margin: 0; padding: .8rem 1rem; border-radius: 10px;
+      background: rgba(110, 231, 255, .08); border: 1px solid var(--accent);
+      font-size: .95rem;
+    }
+
+    /* ----- Impression : uniquement le chapitre affiché, tout déplié ----- */
+    @media print {
+      :global(header), :global(footer),
+      .etape, .intro, .choix-matiere, .choix-chapitre, .actions {
+        display: none !important;
+      }
+      .bloc-matiere[hidden] { display: none !important; }
+      .panneau-chapitre[hidden] { display: none !important; }
+      .item-accordeon { break-inside: avoid; border-color: #ccc; }
+      .item-accordeon summary::before { display: none; }
     }
   </style>
 
   <script>
     const $ = (s) => document.querySelectorAll(s);
 
-    $(".pill").forEach((b) =>
+    function afficherMatiere(id) {
+      $(".pill[data-matiere]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.matiere === id)));
+      $(".bloc-matiere").forEach((x) => (x.hidden = x.dataset.matiere !== id));
+    }
+
+    function afficherChapitre(blocMatiere, slug) {
+      blocMatiere.querySelectorAll(".pill-chapitre").forEach((x) =>
+        x.setAttribute("aria-pressed", String(x.dataset.chapitre === slug))
+      );
+      blocMatiere.querySelectorAll(".panneau-chapitre").forEach((x) => (x.hidden = x.dataset.chapitre !== slug));
+    }
+
+    // Choix de la matière
+    $(".pill[data-matiere]").forEach((b) =>
       b.addEventListener("click", () => {
-        $(".pill").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-        $(".bloc-matiere").forEach((x) => (x.hidden = x.dataset.matiere !== b.dataset.matiere));
+        afficherMatiere(b.dataset.matiere);
         window.scrollTo({ top: 0, behavior: "smooth" });
       })
     );
+
+    // Choix du chapitre (à l'intérieur de chaque matière)
+    $(".bloc-matiere").forEach((bloc) => {
+      bloc.querySelectorAll(".pill-chapitre").forEach((b) =>
+        b.addEventListener("click", () => {
+          afficherChapitre(bloc, b.dataset.chapitre);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        })
+      );
+    });
+
+    // Tout déplier / tout replier
+    $(".tout-basculer").forEach((bouton) => {
+      bouton.addEventListener("click", () => {
+        const panneau = bouton.closest(".panneau-chapitre");
+        const ouvrir = bouton.dataset.ouvert !== "true";
+        panneau.querySelectorAll("details").forEach((d) => (d.open = ouvrir));
+        bouton.dataset.ouvert = String(ouvrir);
+        bouton.textContent = ouvrir ? "Tout replier" : "Tout déplier";
+      });
+    });
+
+    // Télécharger en PDF : ouvre tous les cours du chapitre affiché puis
+    // lance l'impression du navigateur (choisir "Enregistrer en PDF").
+    $(".imprimer").forEach((bouton) => {
+      bouton.addEventListener("click", () => {
+        const panneau = bouton.closest(".panneau-chapitre");
+        const detailsFermes = [...panneau.querySelectorAll("details:not([open])")];
+        detailsFermes.forEach((d) => (d.open = true));
+
+        const reouvrirApres = () => {
+          detailsFermes.forEach((d) => (d.open = false));
+          window.removeEventListener("afterprint", reouvrirApres);
+        };
+        window.addEventListener("afterprint", reouvrirApres);
+
+        setTimeout(() => window.print(), 50);
+      });
+    });
+
+    // ----- Calculatrice (pop-up sur les fiches marquées "calculable") -----
+    // On choisit la variable à calculer (champ "cible"), on remplit les
+    // autres variables de la formule, "Calculer" applique la fonction du
+    // formulaire correspondant à calc.id (déclarée ci-dessous).
+    // Pour ajouter une formule calculable : lui donner un calc.id dans
+    // data/equations.js (avec sa liste de variables), puis déclarer ici
+    // comment calculer chaque variable à partir des autres.
+    const calculateurs = {
+      "vitesse-son-air": (cible, k) => {
+        if (cible === "c") return 331 + 0.6 * k.theta;
+        if (cible === "theta") return (k.c - 331) / 0.6;
+      },
+      "longueur-onde": (cible, k) => {
+        if (cible === "lambda") return k.c / k.f;
+        if (cible === "c") return k.lambda * k.f;
+        if (cible === "f") return k.c / k.lambda;
+      },
+      doppler: (cible, k) => {
+        const { fprime, f, c, vobs, vsource } = k;
+        if (cible === "fprime") return (f * (c + vobs)) / (c - vsource);
+        if (cible === "f") return (fprime * (c - vsource)) / (c + vobs);
+        if (cible === "c") {
+          const denom = f - fprime;
+          return denom === 0 ? null : (-fprime * vsource - f * vobs) / denom;
+        }
+        if (cible === "vobs") return (fprime * (c - vsource)) / f - c;
+        if (cible === "vsource") return c - (f * (c + vobs)) / fprime;
+      },
+      "celerite-air": (cible, k) => {
+        const { c, gamma, r, T } = k;
+        if (cible === "c") return Math.sqrt(gamma * r * T);
+        if (cible === "gamma") return (c * c) / (r * T);
+        if (cible === "r") return (c * c) / (gamma * T);
+        if (cible === "T") return (c * c) / (gamma * r);
+      },
+      "nombre-onde": (cible, k) => {
+        if (cible === "k") return (2 * Math.PI) / k.lambda;
+        if (cible === "lambda") return (2 * Math.PI) / k.k;
+      },
+      "intensite-acoustique": (cible, k) => {
+        const { I, p, Zs } = k;
+        if (cible === "I") return (p * p) / Zs;
+        if (cible === "p") return Math.sqrt(I * Zs);
+        if (cible === "Zs") return (p * p) / I;
+      },
+      "puissance-acoustique": (cible, k) => {
+        const { P, S, I } = k;
+        if (cible === "P") return S * I;
+        if (cible === "S") return P / I;
+        if (cible === "I") return P / S;
+      },
+      "densite-energie": (cible, k) => {
+        const { epsilon, p, Zs, c } = k;
+        if (cible === "epsilon") return (p * p) / (Zs * c);
+        if (cible === "p") return Math.sqrt(epsilon * Zs * c);
+        if (cible === "Zs") return (p * p) / (epsilon * c);
+        if (cible === "c") return (p * p) / (epsilon * Zs);
+      },
+      "coeff-reflexion-pression": (cible, k) => {
+        const { Rp, Z1, Z2 } = k;
+        if (cible === "Rp") return (Z2 - Z1) / (Z1 + Z2);
+        if (cible === "Z2") return (Z1 * (1 + Rp)) / (1 - Rp);
+        if (cible === "Z1") return (Z2 * (1 - Rp)) / (1 + Rp);
+      },
+      "coeff-energetique": (cible, k) => {
+        if (cible === "r") return k.Rp * k.Rp;
+        if (cible === "Rp") return Math.sqrt(k.r);
+      },
+      "niveau-reflechi": (cible, k) => {
+        const { Lr, Li, r } = k;
+        if (cible === "Lr") return Li + 10 * Math.log10(r);
+        if (cible === "Li") return Lr - 10 * Math.log10(r);
+        if (cible === "r") return Math.pow(10, (Lr - Li) / 10);
+      },
+      "freq-propre-rr-ss": (cible, k) => {
+        const { f0, n, c, L } = k;
+        if (cible === "f0") return (n * c) / (2 * L);
+        if (cible === "n") return (f0 * 2 * L) / c;
+        if (cible === "c") return (f0 * 2 * L) / n;
+        if (cible === "L") return (n * c) / (2 * f0);
+      },
+      "freq-propre-sr": (cible, k) => {
+        const { f0, n, c, L } = k;
+        if (cible === "f0") return ((2 * n + 1) * c) / (4 * L);
+        if (cible === "n") return (f0 * 4 * L) / c / 2 - 0.5;
+        if (cible === "c") return (f0 * 4 * L) / (2 * n + 1);
+        if (cible === "L") return ((2 * n + 1) * c) / (4 * f0);
+      },
+      "freq-resonance-corde": (cible, k) => {
+        const { fN, N, c, L } = k;
+        if (cible === "fN") return (N * c) / (2 * L);
+        if (cible === "N") return (fN * 2 * L) / c;
+        if (cible === "c") return (fN * 2 * L) / N;
+        if (cible === "L") return (N * c) / (2 * fN);
+      },
+      "celerite-corde": (cible, k) => {
+        const { c, T, mu } = k;
+        if (cible === "c") return Math.sqrt(T / mu);
+        if (cible === "T") return c * c * mu;
+        if (cible === "mu") return T / (c * c);
+      },
+    };
+
+    const dialogue = document.getElementById("dialogue-calcul");
+    const champCible = document.getElementById("calc-cible");
+    const conteneurEntrees = document.getElementById("calc-entrees");
+    const resultat = document.getElementById("calc-resultat");
+    const titre = document.getElementById("calc-titre");
+    const formuleAffichee = document.getElementById("calc-formule");
+
+    let calcActuel = null;
+
+    function majEntrees() {
+      const cible = champCible.value;
+      conteneurEntrees.innerHTML = "";
+      calcActuel.variables
+        .filter((v) => v.id !== cible)
+        .forEach((v) => {
+          const champ = document.createElement("div");
+          champ.className = "calc-champ";
+          if (v.signe) {
+            // Variable "signée" (ex. une vitesse) : on fait saisir une
+            // grandeur positive + un sens, plutôt qu'un nombre signé dont
+            // la convention (+/−) serait facile à mal interpréter.
+            champ.innerHTML = `
+              <label for="calc-entree-${v.id}">${v.label}${v.unite ? ` (${v.unite})` : ""} :</label>
+              <input type="number" min="0" step="any" inputmode="decimal" id="calc-entree-${v.id}" data-var="${v.id}" data-signe="true" />
+              <div class="calc-toggle" data-pour="${v.id}">
+                <button type="button" class="calc-toggle-btn actif" data-sens="1">↘ Se rapproche</button>
+                <button type="button" class="calc-toggle-btn" data-sens="-1">↗ S'éloigne</button>
+              </div>
+            `;
+          } else {
+            champ.innerHTML = `
+              <label for="calc-entree-${v.id}">${v.label}${v.unite ? ` (${v.unite})` : ""} :</label>
+              <input type="number" step="any" inputmode="decimal" id="calc-entree-${v.id}" data-var="${v.id}" value="${v.defaut ?? ""}" />
+            `;
+          }
+          conteneurEntrees.appendChild(champ);
+        });
+
+      // Bascule le sens (rapprochement/éloignement) d'un champ signé.
+      conteneurEntrees.querySelectorAll(".calc-toggle").forEach((groupe) => {
+        groupe.querySelectorAll("button").forEach((bouton) =>
+          bouton.addEventListener("click", () => {
+            groupe.querySelectorAll("button").forEach((b) => b.classList.toggle("actif", b === bouton));
+          })
+        );
+      });
+
+      resultat.hidden = true;
+    }
+
+    champCible.addEventListener("change", majEntrees);
+
+    document.getElementById("calc-go").addEventListener("click", () => {
+      const cible = champCible.value;
+      const connues = {};
+      let invalide = false;
+      conteneurEntrees.querySelectorAll("input").forEach((input) => {
+        const brut = parseFloat(input.value.replace(",", "."));
+        if (Number.isNaN(brut) || brut < 0) {
+          invalide = true;
+          return;
+        }
+        if (input.dataset.signe === "true") {
+          const groupe = conteneurEntrees.querySelector(`.calc-toggle[data-pour="${input.dataset.var}"]`);
+          const sens = Number(groupe.querySelector(".actif").dataset.sens);
+          connues[input.dataset.var] = brut * sens;
+        } else {
+          connues[input.dataset.var] = brut;
+        }
+      });
+
+      resultat.hidden = false;
+      if (invalide) {
+        resultat.textContent = "Remplis toutes les valeurs (positives).";
+        return;
+      }
+
+      const valeurCible = calculateurs[calcActuel.id](cible, connues);
+      if (valeurCible === null || valeurCible === undefined || Number.isNaN(valeurCible)) {
+        resultat.textContent = "Calcul impossible avec ces valeurs.";
+        return;
+      }
+      const vCible = calcActuel.variables.find((v) => v.id === cible);
+      const arrondi = Math.round(valeurCible * 1000) / 1000;
+      if (vCible.signe) {
+        const sensTexte = arrondi >= 0 ? "se rapproche" : "s'éloigne";
+        resultat.innerHTML = `${vCible.label} = <strong>${Math.abs(arrondi)}</strong> ${vCible.unite ?? ""} (${sensTexte})`;
+      } else {
+        resultat.innerHTML = `${vCible.label} = <strong>${arrondi}</strong> ${vCible.unite ?? ""}`;
+      }
+    });
+
+    $(".fiche-equation.calculable").forEach((carte) => {
+      const ouvrir = () => {
+        calcActuel = JSON.parse(carte.dataset.calc);
+        titre.textContent = carte.dataset.nom;
+        formuleAffichee.innerHTML = carte.dataset.formuleHtml;
+        champCible.innerHTML = calcActuel.variables
+          .map((v) => `<option value="${v.id}">${v.label}${v.unite ? ` (${v.unite})` : ""}</option>`)
+          .join("");
+        champCible.selectedIndex = 0;
+        majEntrees();
+        dialogue.showModal();
+      };
+      carte.addEventListener("click", ouvrir);
+      carte.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          ouvrir();
+        }
+      });
+    });
+
+    // Arrivée depuis un lien "fiche bilan" (#chapitre) : affiche la bonne
+    // matière, le bon chapitre, puis scrolle en haut du panneau.
+    if (location.hash) {
+      const cible = document.querySelector(location.hash);
+      if (cible) {
+        const bloc = cible.closest(".bloc-matiere");
+        if (bloc) {
+          afficherMatiere(bloc.dataset.matiere);
+          afficherChapitre(bloc, cible.dataset.chapitre);
+        }
+        requestAnimationFrame(() => cible.scrollIntoView({ block: "start" }));
+      }
+    }
   </script>
 </Layout>

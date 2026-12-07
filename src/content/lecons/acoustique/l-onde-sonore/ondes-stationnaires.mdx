@@ -2,11 +2,12 @@
 titre: "Ondes stationnaires"
 ordre: 8
 pdf: "/cours-pdf/acoustique/3-5-ondes-stationnaires.pdf"
+td:
+  url: "/cours-pdf/acoustique/td/3-8-ondes-stationnaires-exercices.pdf"
+  corrige: "/cours-pdf/acoustique/td/3-8-ondes-stationnaires-corrige.pdf"
 ---
-Quand une onde se réfléchit entre deux surfaces parallèles, l'onde incidente et l'onde réfléchie se superposent et peuvent former une **onde stationnaire** : un motif fixe dans l'espace, avec des points où la pression est toujours maximale (ventres) et d'autres où elle est toujours nulle (nœuds), au lieu de se propager.
+import Encadre from "../../../../components/mdx/Encadre.astro";
 
-Ce phénomène n'apparaît que pour certaines fréquences précises, liées à la distance entre les surfaces : ce sont les **modes propres** du local (voir le chapitre Champ réverbéré), mais aussi des instruments de musique.
+La superposition d'une onde incidente et de son onde réfléchie crée une onde stationnaire, avec des nœuds et des ventres fixes dans l'espace.
 
-Une **corde** tendue entre deux points fixes résonne à des fréquences précises, liées à sa longueur L, sa tension T et sa masse linéique μ : f₁ = (1/2L)·√(T/μ) pour le mode fondamental, puis ses multiples entiers (harmoniques). C'est ce qui permet d'accorder un instrument à cordes en jouant sur la tension, et explique pourquoi une corde plus longue ou plus lourde sonne plus grave.
-
-Un **tube** (ouvert ou fermé à une extrémité) résonne lui aussi à des fréquences précises, fixées par sa longueur L et ses conditions aux extrémités. Un tube ouvert aux deux bouts résonne pour f = n·c/(2L) ; un tube fermé à une extrémité (comme une clarinette), seulement pour les harmoniques impaires, f = n·c/(4L) (n impair). C'est le principe des instruments à vent, mais aussi des résonateurs de Helmholtz utilisés en correction acoustique (voir plus loin dans ce cours).
+<Encadre><strong>Fréquences propres (modes) :</strong><br />Rigide-rigide (pression maximale aux deux interfaces) ou souple-souple (pression nulle aux deux interfaces) :<br /><span class="formule-encadree">f₀ = n·<span class="fraction"><span class="num">c</span><span class="den">2L</span></span></span><br /><br />Souple-rigide (pression nulle côté souple, maximale côté rigide) :<br /><span class="formule-encadree">f₀ = (2n+1)·<span class="fraction"><span class="num">c</span><span class="den">4L</span></span></span><br /><br /><strong>Déphasage pression/vitesse :</strong><br /><span class="formule-encadree">λ/4</span> (un quart de période) — valable pour une réflexion parfaite (coefficient de réflexion réel, |R<sub>p</sub>| = 1) ; avec une impédance finie/complexe, ce déphasage n'est plus exactement λ/4.</Encadre>

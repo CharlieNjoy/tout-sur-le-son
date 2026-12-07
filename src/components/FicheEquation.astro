@@ -9,14 +9,29 @@
 //                composant Fraction pour une barre de fraction, et les
 //                balises <sup>/<sub> pour exposants/indices.
 //    variables : [{ symbole, description, unite? }]
-//    note      : texte optionnel (condition de validité, remarque)
+//    note      : HTML de confiance, optionnel (condition de validité,
+//                remarque). Mêmes balises que pour formule (<sub>/<sup>).
+//    masquerNom : true pour ne pas répéter le nom (déjà affiché ailleurs,
+//                 ex. dans le <summary> d'un accordéon)
+//    calc      : optionnel — { id, variables: [{ id, label, unite? }] }.
+//                Si présent, la fiche devient cliquable et ouvre la
+//                calculatrice de la page (voir data-calc).
 // =====================================================================
-const { nom, formule, variables = [], note } = Astro.props;
+const { nom, formule, variables = [], note, masquerNom = false, calc } = Astro.props;
 ---
-<div class="fiche-equation">
-  <div class="entete">
-    <p class="nom">{nom}</p>
-  </div>
+<div
+  class={`fiche-equation${calc ? " calculable" : ""}`}
+  data-calc={calc ? JSON.stringify(calc) : undefined}
+  data-nom={nom}
+  data-formule-html={formule}
+  tabindex={calc ? "0" : undefined}
+  role={calc ? "button" : undefined}
+>
+  {!masquerNom && (
+    <div class="entete">
+      <p class="nom">{nom}</p>
+    </div>
+  )}
 
   <div class="expression" set:html={formule} />
 
@@ -31,7 +46,9 @@ const { nom, formule, variables = [], note } = Astro.props;
     </dl>
   )}
 
-  {note && <p class="note muted">{note}</p>}
+  {note && <p class="note muted" set:html={note} />}
+
+  {calc && <p class="calc-indice">🧮 Cliquer pour calculer</p>}
 </div>
 
 <style>
@@ -44,6 +61,14 @@ const { nom, formule, variables = [], note } = Astro.props;
     transition: border-color .2s;
   }
   .fiche-equation:hover { border-color: var(--accent); }
+
+  .fiche-equation.calculable { cursor: pointer; }
+  .fiche-equation.calculable:hover, .fiche-equation.calculable:focus-visible {
+    border-color: var(--accent);
+    background: rgba(110, 231, 255, .06);
+    outline: none;
+  }
+  .calc-indice { margin: 0; font-size: .78rem; color: var(--accent); text-align: center; }
 
   .entete { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; }
   .nom { margin: 0; font-size: 1rem; font-weight: 500; }
@@ -68,7 +93,7 @@ const { nom, formule, variables = [], note } = Astro.props;
     color: var(--accent); text-align: right;
   }
   .variables dd { margin: 0; color: var(--muted); }
-  .variables .unite { color: var(--line); }
+  .variables .unite { color: var(--accent); opacity: .75; }
 
   .note { margin: 0; font-size: .82rem; line-height: 1.5; }
 </style>

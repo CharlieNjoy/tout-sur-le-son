@@ -1,7 +1,13 @@
 ---
 titre: "Résonances des cordes"
-ordre: 11
+ordre: 9
+pdf: "/cours-pdf/acoustique/3-9-resonances-des-cordes.pdf"
+td:
+  url: "/cours-pdf/acoustique/td/3-9-resonances-des-cordes-exercices.pdf"
+  corrige: "/cours-pdf/acoustique/td/3-9-resonances-des-cordes-corrige.pdf"
 ---
-Une corde tendue entre deux points fixes résonne elle aussi à des fréquences précises, liées à sa longueur L, sa tension T et sa masse linéique μ : f₁ = (1/2L)·√(T/μ) pour le mode fondamental, puis ses multiples entiers (harmoniques).
+import Encadre from "../../../../components/mdx/Encadre.astro";
 
-C'est ce qui permet d'accorder un instrument à cordes en jouant sur la tension, et explique pourquoi une corde plus longue ou plus lourde (plus de masse par unité de longueur) sonne plus grave.
+Une corde tendue résonne selon ses modes propres, des ondes stationnaires qui dépendent de sa longueur, de la tension et de sa masse linéique.
+
+<Encadre><strong>Fréquence de résonance d'une corde tendue :</strong><br /><span class="formule-encadree">f<sub>N</sub> = N · <span class="fraction"><span class="num">c</span><span class="den">2L</span></span></span><br />une corde tendue (fixe aux deux bouts) résonne sur tous les harmoniques, pairs et impairs (N = 1, 2, 3…), contrairement à un tube semi-ouvert qui ne garde que les impairs.<br /><br /><strong>Célérité de l'onde transversale dans la corde :</strong><br /><span class="formule-encadree">c = √(<span class="fraction"><span class="num">T</span><span class="den">μ</span></span>)</span><br />elle augmente avec la tension T et diminue avec la masse linéique μ.</Encadre>

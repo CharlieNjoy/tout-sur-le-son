@@ -59,79 +59,344 @@ export const equations = {
       chapitre: "L'onde sonore",
       formules: [
         {
-          nom: "Vitesse du son dans l'air (approximation)",
-          formule: "c ≈ 331 + 0,6 · θ",
-          variables: [
-            { symbole: "c", description: "célérité du son", unite: "m/s" },
-            { symbole: "θ", description: "température de l'air", unite: "°C" },
+          nom: "Onde sonore",
+          phrase: "Dans l'air, l'onde sonore est une onde de pression longitudinale qui transporte de l'énergie sans déplacer la matière en moyenne.",
+          equations: [
+            {
+              nom: "Vitesse du son dans l'air",
+              formule: "c ≈ 331 + 0,6 · θ",
+              variables: [
+                { symbole: "c", description: "célérité du son dans l'air", unite: "m/s" },
+                { symbole: "θ", description: "température de l'air", unite: "°C" },
+              ],
+              calc: {
+                id: "vitesse-son-air",
+                variables: [
+                  { id: "c", label: "Vitesse du son", unite: "m/s" },
+                  { id: "theta", label: "Température", unite: "°C" },
+                ],
+              },
+            },
+            {
+              nom: "Longueur d'onde",
+              formule: `λ = ${frac("c", "f")}`,
+              variables: [
+                { symbole: "λ", description: "longueur d'onde", unite: "m" },
+                { symbole: "c", description: "célérité du son", unite: "m/s" },
+                { symbole: "f", description: "fréquence", unite: "Hz" },
+              ],
+              note: "Relie la fréquence (temporelle) à une dimension spatiale.",
+              calc: {
+                id: "longueur-onde",
+                variables: [
+                  { id: "lambda", label: "Longueur d'onde", unite: "m" },
+                  { id: "c", label: "Célérité du son", unite: "m/s" },
+                  { id: "f", label: "Fréquence", unite: "Hz" },
+                ],
+              },
+            },
           ],
-        },
-        {
-          nom: "Vitesse du son (formule complète)",
-          formule: "c = 20,05 · √(T)",
-          variables: [{ symbole: "T", description: "température absolue", unite: "K" }],
-        },
-        {
-          nom: "Longueur d'onde",
-          formule: `λ = ${frac("c", "f")}`,
-          variables: [
-            { symbole: "λ", description: "longueur d'onde", unite: "m" },
-            { symbole: "c", description: "célérité du son", unite: "m/s" },
-            { symbole: "f", description: "fréquence", unite: "Hz" },
-          ],
-        },
-        {
-          nom: "Loi de l'inverse carré (champ libre)",
-          formule: `I = ${frac("P", "4π·r²")}`,
-          variables: [
-            { symbole: "I", description: "intensité acoustique", unite: "W/m²" },
-            { symbole: "P", description: "puissance de la source", unite: "W" },
-            { symbole: "r", description: "distance à la source", unite: "m" },
-          ],
-        },
-        {
-          nom: "Atténuation avec la distance",
-          formule: `ΔL = 20 · log(${frac("r<sub>2</sub>", "r<sub>1</sub>")})`,
-          variables: [{ symbole: "ΔL", description: "variation de niveau entre r₁ et r₂", unite: "dB" }],
-          note: "En champ libre : −6 dB chaque fois que la distance double.",
         },
         {
           nom: "Effet Doppler",
-          formule: `f' = f · ${frac("c ± v<sub>récepteur</sub>", "c ± v<sub>source</sub>")}`,
-          variables: [
-            { symbole: "f'", description: "fréquence perçue" },
-            { symbole: "f", description: "fréquence émise" },
-            { symbole: "c", description: "célérité du son", unite: "m/s" },
+          phrase: "Le mouvement relatif entre source et observateur modifie la fréquence perçue.",
+          equations: [
+            {
+              nom: "Fréquence perçue",
+              formule: `f' = f · ${frac("c + v<sub>obs</sub>", "c − v<sub>source</sub>")}`,
+              variables: [
+                { symbole: "f'", description: "fréquence perçue par l'observateur", unite: "Hz" },
+                { symbole: "f", description: "fréquence émise par la source", unite: "Hz" },
+                { symbole: "c", description: "célérité du son", unite: "m/s" },
+                { symbole: "v<sub>obs</sub>", description: "vitesse de l'observateur — valeur signée : + en rapprochement, − en éloignement", unite: "m/s" },
+                { symbole: "v<sub>source</sub>", description: "vitesse de la source — valeur signée : + en rapprochement, − en éloignement", unite: "m/s" },
+              ],
+              note: "v<sub>obs</sub> et v<sub>source</sub> se substituent directement, avec leur propre signe (indépendant l'un de l'autre) : on ne change pas les signes + et − déjà écrits dans la formule.",
+              calc: {
+                id: "doppler",
+                variables: [
+                  { id: "fprime", label: "Fréquence perçue (f′)", unite: "Hz" },
+                  { id: "f", label: "Fréquence émise (f)", unite: "Hz" },
+                  { id: "c", label: "Célérité du son (c)", unite: "m/s", defaut: 340 },
+                  { id: "vobs", label: "Vitesse de l'observateur", unite: "m/s", signe: true },
+                  { id: "vsource", label: "Vitesse de la source", unite: "m/s", signe: true },
+                ],
+              },
+            },
           ],
         },
         {
-          nom: "Équation de propagation (d'Alembert)",
-          formule: `${frac("∂²p", "∂x²")} = ${frac("1", "c²")} · ${frac("∂²p", "∂t²")}`,
-          variables: [
-            { symbole: "p", description: "pression acoustique, fonction de x et t", unite: "Pa" },
-            { symbole: "c", description: "célérité du son dans le milieu", unite: "m/s" },
+          nom: "Equation des ondes",
+          phrase: "Pour être solution de l'équation d'onde, une grandeur doit s'écrire comme une fonction de la seule variable (x − ct) pour une propagation dans le sens des x croissants, ou (x + ct) pour le sens des x décroissants. Pour une onde progressive, la pression acoustique et la vitesse particulaire sont alors en phase.",
+          equations: [
+            {
+              nom: "Célérité de l'onde dans l'air",
+              formule: "c = √(γ · r · T)",
+              variables: [
+                { symbole: "c", description: "célérité du son dans l'air", unite: "m/s" },
+                { symbole: "γ", description: "indice adiabatique de l'air (≈ 1,4)" },
+                { symbole: "r", description: "constante spécifique des gaz parfaits pour l'air (R/M ≈ 287)", unite: "J·kg⁻¹·K⁻¹" },
+                { symbole: "T", description: "température absolue", unite: "K" },
+              ],
+              calc: {
+                id: "celerite-air",
+                variables: [
+                  { id: "c", label: "Célérité du son", unite: "m/s" },
+                  { id: "gamma", label: "Indice adiabatique (γ)", defaut: 1.4 },
+                  { id: "r", label: "Constante des gaz parfaits (r)", unite: "J·kg⁻¹·K⁻¹", defaut: 287 },
+                  { id: "T", label: "Température absolue", unite: "K" },
+                ],
+              },
+            },
           ],
-          note: "Solution générale : p(x,t) = F(x − c·t) + G(x + c·t) (onde progressive + onde régressive).",
         },
         {
-          nom: "OPPH (onde plane progressive harmonique)",
-          formule: "p(x, t) = P₀ · cos(ωt − kx)",
-          variables: [
-            { symbole: "P₀", description: "amplitude de pression", unite: "Pa" },
-            { symbole: "ω", description: "pulsation = 2πf", unite: "rad/s" },
-            { symbole: "k", description: "nombre d'onde = ω/c = 2π/λ", unite: "rad/m" },
+          nom: "OPPH",
+          phrase: "L'onde plane progressive harmonique (OPPH) est le modèle de base d'un son pur se propageant dans une direction.",
+          equations: [
+            {
+              nom: "Pression d'une OPPH",
+              formule: "p(x,t) = P₀ · cos(ωt − kx + φ)",
+              variables: [
+                { symbole: "p(x,t)", description: "pression acoustique instantanée", unite: "Pa" },
+                { symbole: "P₀", description: "amplitude de pression", unite: "Pa" },
+                { symbole: "ω", description: "pulsation (ω = 2π·f)", unite: "rad/s" },
+                { symbole: "k", description: "nombre d'onde", unite: "rad/m" },
+                { symbole: "φ", description: "phase à l'origine", unite: "rad" },
+              ],
+            },
+            {
+              nom: "Nombre d'onde",
+              formule: `k = ${frac("ω", "c")} = ${frac("2π", "λ")}`,
+              variables: [
+                { symbole: "k", description: "nombre d'onde", unite: "rad/m" },
+                { symbole: "ω", description: "pulsation", unite: "rad/s" },
+                { symbole: "c", description: "célérité du son", unite: "m/s" },
+                { symbole: "λ", description: "longueur d'onde", unite: "m" },
+              ],
+              calc: {
+                id: "nombre-onde",
+                variables: [
+                  { id: "k", label: "Nombre d'onde", unite: "rad/m" },
+                  { id: "lambda", label: "Longueur d'onde", unite: "m" },
+                ],
+              },
+            },
           ],
-          note: "Relation de dispersion : k = ω/c.",
         },
         {
-          nom: "Impédance et intensité acoustiques",
-          formule: `Z<sub>s</sub> = ρ·c &nbsp;·&nbsp; I = ${frac("p²", "Z<sub>s</sub>")} = p · v`,
-          variables: [
-            { symbole: "Z<sub>s</sub>", description: "impédance acoustique caractéristique du milieu", unite: "kg/m²/s (Rayl)" },
-            { symbole: "ρ", description: "masse volumique du milieu", unite: "kg/m³" },
-            { symbole: "v", description: "vitesse vibratoire des particules", unite: "m/s" },
+          nom: "Energie de l'onde",
+          phrase: "Une onde transporte de l'énergie qui provient de la pression et de la vitesse des particules.",
+          equations: [
+            {
+              nom: "Intensité acoustique",
+              formule: `I = p·v = ${frac("p²", "Z<sub>S</sub>")}`,
+              variables: [
+                { symbole: "I", description: "intensité acoustique", unite: "W/m²" },
+                { symbole: "p", description: "pression acoustique", unite: "Pa" },
+                { symbole: "v", description: "vitesse particulaire", unite: "m/s" },
+                { symbole: "Z<sub>S</sub>", description: "impédance acoustique spécifique (Z<sub>S</sub> = ρ·c)", unite: "Pa·s/m" },
+              ],
+              note: "Pour une OPP, p et v sont en phase (p = Z<sub>S</sub>·v).",
+              calc: {
+                id: "intensite-acoustique",
+                variables: [
+                  { id: "I", label: "Intensité acoustique", unite: "W/m²" },
+                  { id: "p", label: "Pression acoustique", unite: "Pa" },
+                  { id: "Zs", label: "Impédance acoustique spécifique", unite: "Pa·s/m", defaut: 413 },
+                ],
+              },
+            },
+            {
+              nom: "Puissance acoustique",
+              formule: "P = S·p·v = S·I",
+              variables: [
+                { symbole: "P", description: "puissance acoustique", unite: "W" },
+                { symbole: "S", description: "surface traversée", unite: "m²" },
+              ],
+              calc: {
+                id: "puissance-acoustique",
+                variables: [
+                  { id: "P", label: "Puissance acoustique", unite: "W" },
+                  { id: "S", label: "Surface traversée", unite: "m²" },
+                  { id: "I", label: "Intensité acoustique", unite: "W/m²" },
+                ],
+              },
+            },
+            {
+              nom: "Densités d'énergie",
+              formule: `ε<sub>p</sub> = ${frac("p²", "2ρc²")} &nbsp;·&nbsp; ε<sub>c</sub> = ½·ρ₀·v² &nbsp;·&nbsp; ε<sub>totale</sub> = ε<sub>p</sub> + ε<sub>c</sub> = ${frac("p²", "Z<sub>S</sub>·c")}`,
+              variables: [
+                { symbole: "ε<sub>p</sub>", description: "densité d'énergie potentielle (liée à la pression)", unite: "J/m³" },
+                { symbole: "ε<sub>c</sub>", description: "densité d'énergie cinétique (liée à la vitesse)", unite: "J/m³" },
+                { symbole: "ε<sub>totale</sub>", description: "densité d'énergie totale", unite: "J/m³" },
+                { symbole: "ρ", description: "masse volumique de l'air", unite: "kg/m³" },
+              ],
+              note: "Pour une OPP, ε<sub>p</sub> = ε<sub>c</sub>.",
+              calc: {
+                id: "densite-energie",
+                variables: [
+                  { id: "epsilon", label: "Densité d'énergie totale", unite: "J/m³" },
+                  { id: "p", label: "Pression acoustique", unite: "Pa" },
+                  { id: "Zs", label: "Impédance acoustique spécifique", unite: "Pa·s/m", defaut: 413 },
+                  { id: "c", label: "Célérité du son", unite: "m/s", defaut: 340 },
+                ],
+              },
+            },
+            {
+              nom: "Analogies électriques",
+              formule: "inductance = masse acoustique &nbsp;·&nbsp; capacitance = compliance acoustique &nbsp;·&nbsp; résistance = frottement / dissipation",
+              variables: [],
+            },
           ],
-          note: "Dans l'air à 20°C, Zs ≈ 415 Rayl. Équipartition de l'énergie : εc = εp.",
+        },
+        {
+          nom: "Interfaces et réflexions",
+          phrase: "Au passage d'une interface entre deux milieux d'impédances différentes, une partie de l'onde est réfléchie, une partie transmise.",
+          equations: [
+            {
+              nom: "Coefficient de réflexion en pression",
+              formule: `R<sub>p</sub> = ${frac("Z<sub>2</sub> − Z<sub>1</sub>", "Z<sub>1</sub> + Z<sub>2</sub>")}`,
+              variables: [
+                { symbole: "R<sub>p</sub>", description: "coefficient de réflexion en pression" },
+                { symbole: "Z₁", description: "impédance acoustique du milieu 1", unite: "Pa·s/m" },
+                { symbole: "Z₂", description: "impédance acoustique du milieu 2", unite: "Pa·s/m" },
+              ],
+              calc: {
+                id: "coeff-reflexion-pression",
+                variables: [
+                  { id: "Rp", label: "Coefficient de réflexion (R_p)" },
+                  { id: "Z1", label: "Impédance du milieu 1 (Z₁)", unite: "Pa·s/m" },
+                  { id: "Z2", label: "Impédance du milieu 2 (Z₂)", unite: "Pa·s/m" },
+                ],
+              },
+            },
+            {
+              nom: "Coefficients énergétiques",
+              formule: "r = R<sub>p</sub>² &nbsp;·&nbsp; t = 1 − r",
+              variables: [
+                { symbole: "r", description: "coefficient de réflexion énergétique" },
+                { symbole: "t", description: "coefficient de transmission énergétique" },
+              ],
+              calc: {
+                id: "coeff-energetique",
+                variables: [
+                  { id: "r", label: "Coefficient de réflexion énergétique" },
+                  { id: "Rp", label: "Coefficient de réflexion en pression (R_p)" },
+                ],
+              },
+            },
+            {
+              nom: "Niveaux sonores réfléchi et transmis",
+              formule: "L<sub>r</sub> = L<sub>i</sub> + 10·log(r) &nbsp;·&nbsp; L<sub>t</sub> = L<sub>i</sub> + 10·log(t)",
+              variables: [
+                { symbole: "L<sub>i</sub>", description: "niveau sonore incident", unite: "dB" },
+                { symbole: "L<sub>r</sub>", description: "niveau sonore réfléchi", unite: "dB" },
+                { symbole: "L<sub>t</sub>", description: "niveau sonore transmis", unite: "dB" },
+              ],
+              calc: {
+                id: "niveau-reflechi",
+                variables: [
+                  { id: "Lr", label: "Niveau sonore réfléchi", unite: "dB" },
+                  { id: "Li", label: "Niveau sonore incident", unite: "dB" },
+                  { id: "r", label: "Coefficient de réflexion énergétique" },
+                ],
+              },
+            },
+          ],
+        },
+        {
+          nom: "Ondes stationnaires",
+          phrase: "La superposition d'une onde incidente et de son onde réfléchie crée une onde stationnaire, avec des nœuds et des ventres fixes dans l'espace.",
+          equations: [
+            {
+              nom: "Fréquences propres — rigide-rigide / souple-souple",
+              formule: `f₀ = n · ${frac("c", "2L")}`,
+              variables: [
+                { symbole: "f₀", description: "fréquence propre (mode n)", unite: "Hz" },
+                { symbole: "n", description: "numéro du mode (1, 2, 3…)" },
+                { symbole: "c", description: "célérité du son", unite: "m/s" },
+                { symbole: "L", description: "longueur du tube / de la cavité", unite: "m" },
+              ],
+              note: "Rigide-rigide : pression maximale aux deux interfaces. Souple-souple : pression nulle aux deux interfaces.",
+              calc: {
+                id: "freq-propre-rr-ss",
+                variables: [
+                  { id: "f0", label: "Fréquence propre (f₀)", unite: "Hz" },
+                  { id: "n", label: "Numéro du mode (n)", defaut: 1 },
+                  { id: "c", label: "Célérité du son", unite: "m/s", defaut: 340 },
+                  { id: "L", label: "Longueur du tube / de la cavité", unite: "m" },
+                ],
+              },
+            },
+            {
+              nom: "Fréquences propres — souple-rigide",
+              formule: `f₀ = (2n+1) · ${frac("c", "4L")}`,
+              variables: [
+                { symbole: "f₀", description: "fréquence propre (mode n)", unite: "Hz" },
+                { symbole: "n", description: "numéro du mode (0, 1, 2…)" },
+              ],
+              note: "Pression nulle côté souple, maximale côté rigide.",
+              calc: {
+                id: "freq-propre-sr",
+                variables: [
+                  { id: "f0", label: "Fréquence propre (f₀)", unite: "Hz" },
+                  { id: "n", label: "Numéro du mode (n)", defaut: 0 },
+                  { id: "c", label: "Célérité du son", unite: "m/s", defaut: 340 },
+                  { id: "L", label: "Longueur du tube / de la cavité", unite: "m" },
+                ],
+              },
+            },
+            {
+              nom: "Déphasage pression/vitesse",
+              formule: "λ/4",
+              variables: [],
+              note: "Un quart de période, valable pour une réflexion parfaite (|R<sub>p</sub>| = 1) ; avec une impédance finie/complexe, ce déphasage n'est plus exactement λ/4.",
+            },
+          ],
+        },
+        {
+          nom: "Résonances des cordes",
+          phrase: "Une corde tendue résonne selon ses modes propres, des ondes stationnaires qui dépendent de sa longueur, de la tension et de sa masse linéique.",
+          equations: [
+            {
+              nom: "Fréquence de résonance d'une corde tendue",
+              formule: `f<sub>N</sub> = N · ${frac("c", "2L")}`,
+              variables: [
+                { symbole: "f<sub>N</sub>", description: "fréquence de résonance (harmonique N)", unite: "Hz" },
+                { symbole: "N", description: "numéro de l'harmonique (1, 2, 3…)" },
+                { symbole: "c", description: "célérité de l'onde dans la corde", unite: "m/s" },
+                { symbole: "L", description: "longueur de la corde", unite: "m" },
+              ],
+              note: "Une corde tendue (fixe aux deux bouts) résonne sur tous les harmoniques, pairs et impairs, contrairement à un tube semi-ouvert qui ne garde que les impairs.",
+              calc: {
+                id: "freq-resonance-corde",
+                variables: [
+                  { id: "fN", label: "Fréquence de résonance (f_N)", unite: "Hz" },
+                  { id: "N", label: "Numéro de l'harmonique (N)", defaut: 1 },
+                  { id: "c", label: "Célérité de l'onde dans la corde", unite: "m/s" },
+                  { id: "L", label: "Longueur de la corde", unite: "m" },
+                ],
+              },
+            },
+            {
+              nom: "Célérité de l'onde transversale dans la corde",
+              formule: `c = √(${frac("T", "μ")})`,
+              variables: [
+                { symbole: "c", description: "célérité de l'onde dans la corde", unite: "m/s" },
+                { symbole: "T", description: "tension de la corde", unite: "N" },
+                { symbole: "μ", description: "masse linéique de la corde", unite: "kg/m" },
+              ],
+              calc: {
+                id: "celerite-corde",
+                variables: [
+                  { id: "c", label: "Célérité de l'onde dans la corde", unite: "m/s" },
+                  { id: "T", label: "Tension de la corde", unite: "N" },
+                  { id: "mu", label: "Masse linéique (μ)", unite: "kg/m" },
+                ],
+              },
+            },
+          ],
         },
       ],
     },

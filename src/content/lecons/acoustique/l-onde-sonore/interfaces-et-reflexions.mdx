@@ -1,7 +1,13 @@
 ---
-titre: "Impédance et interface"
+titre: "Interfaces et réflexions"
 ordre: 7
+pdf: "/cours-pdf/acoustique/3-7-interface-et-reflexion.pdf"
+td:
+  url: "/cours-pdf/acoustique/td/3-7-interface-et-reflexion-exercices.pdf"
+  corrige: "/cours-pdf/acoustique/td/3-7-interface-et-reflexion-corrige.pdf"
 ---
-Quand une onde sonore rencontre un changement de milieu (un mur, une vitre, une autre densité d'air), une partie de l'énergie est **réfléchie** et une partie est **transmise**. La proportion dépend de la différence d'impédance acoustique entre les deux milieux — plus elle est grande, plus la réflexion est importante.
+import Encadre from "../../../../components/mdx/Encadre.astro";
 
-Un son direct et son reflet se recombinent chez l'auditeur avec un léger retard : c'est la source du filtrage en peigne (voir Phase et déphasage) quand le délai est très court, ou d'un écho perceptible quand il dépasse ~50 ms.
+Au passage d'une interface entre deux milieux d'impédances différentes, une partie de l'onde est réfléchie, une partie transmise.
+
+<Encadre><strong>Coefficient de réflexion en pression :</strong><br /><span class="formule-encadree">R<sub>p</sub> = <span class="fraction"><span class="num">Z₂ − Z₁</span><span class="den">Z₁ + Z₂</span></span></span><br /><br /><strong>Coefficient de réflexion énergétique :</strong><br /><span class="formule-encadree">r = R<sub>p</sub>² = <span class="fraction"><span class="num">(Z₂ − Z₁)²</span><span class="den">(Z₁ + Z₂)²</span></span></span><br /><br /><strong>Coefficient de transmission énergétique :</strong><br /><span class="formule-encadree">t = 1 − r</span><br /><br /><strong>Niveaux sonores réfléchi et transmis :</strong><br /><span class="formule-encadree">L<sub>r</sub> = L<sub>i</sub> + 10·log(r)</span><br /><span class="formule-encadree">L<sub>t</sub> = L<sub>i</sub> + 10·log(t)</span></Encadre>

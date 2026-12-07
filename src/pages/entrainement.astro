@@ -1,7 +1,5 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import EntrainementBTS from "../components/EntrainementBTS.astro";
-import EntrainementClasses from "../components/EntrainementClasses.astro";
 import { categories, TYPES } from "../data/ressources.js";
 
 // Catégories de ressources.js à mettre en avant ici comme compléments d'entraînement
@@ -15,18 +13,21 @@ const categoriesEntrainement = idsEntrainement
   <h1>Entraînement</h1>
   <p class="muted intro">S'entraîner à partir des vraies annales du BTS Métiers de l'Audiovisuel ou chapitre par chapitre, et affûter son oreille avec des exercices et quiz externes.</p>
 
-  <!-- ===== QUIZ BTS ===== -->
+  <!-- ===== CHOIX DU TYPE D'ENTRAÎNEMENT ===== -->
   <section class="bloc">
-    <h2>Entraînement BTS</h2>
-    <p class="muted bloc-intro">Questions reprises des sujets et corrigés officiels (2001-2026 et sujet zéro) : physique acoustique, technologie du son, électricité. Choisissez une matière et une année, ou lancez une série aléatoire. Pour consulter les sujets et corrigés complets, voir la page <a href="/sujets-bts">Sujets BTS</a>.</p>
-    <EntrainementBTS />
-  </section>
-
-  <!-- ===== ENTRAÎNEMENT PAR CHAPITRE ===== -->
-  <section class="bloc">
-    <h2>Entraînement par chapitre</h2>
-    <p class="muted bloc-intro">Choisissez une matière, un chapitre, puis un sous-chapitre précis (ou tout le chapitre) pour réviser un cours en particulier.</p>
-    <EntrainementClasses />
+    <div class="cartes-entrainement">
+      <a class="carte-entrainement" href="/entrainement/examen-bts">
+        <h2>Entraînement BTS</h2>
+        <p class="muted">Questions reprises des sujets et corrigés officiels (2001-2026 et sujet zéro) : physique acoustique, technologie du son, électricité.</p>
+        <span class="acces">Accéder à l'entraînement →</span>
+      </a>
+      <a class="carte-entrainement" href="/entrainement/classes">
+        <h2>Entraînement par chapitre</h2>
+        <p class="muted">Choisissez une matière, un chapitre, puis un sous-chapitre précis pour réviser un cours en particulier.</p>
+        <span class="acces">Accéder à l'entraînement →</span>
+      </a>
+    </div>
+    <p class="muted bloc-intro">Pour consulter les sujets et corrigés complets du BTS, voir la page <a href="/sujets-bts">Sujets BTS</a>.</p>
   </section>
 
   <!-- ===== RESSOURCES D'ENTRAÎNEMENT (repliées par défaut) ===== -->
@@ -72,6 +73,22 @@ const categoriesEntrainement = idsEntrainement
     .bloc { margin-bottom: 3rem; }
     .bloc > h2 { margin: 0 0 .4rem; font-weight: 400; }
     .bloc-intro { margin: .4rem 0 1.25rem; font-size: .9rem; }
+
+    .cartes-entrainement {
+      display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      margin-bottom: 1.25rem;
+    }
+    .carte-entrainement {
+      display: flex; flex-direction: column; gap: .75rem;
+      padding: 1.5rem 1.6rem; border: 1px solid var(--line); border-radius: 14px;
+      text-decoration: none; color: var(--fg); transition: border-color .2s, box-shadow .2s, transform .2s;
+    }
+    .carte-entrainement:hover {
+      border-color: var(--accent); box-shadow: 0 6px 20px rgba(0, 0, 0, .3); transform: translateY(-2px);
+    }
+    .carte-entrainement h2 { margin: 0; font-weight: 400; }
+    .carte-entrainement p { margin: 0; font-size: .9rem; line-height: 1.5; }
+    .carte-entrainement .acces { font-size: .85rem; color: var(--accent); }
 
     .bloc-repliable summary {
       cursor: pointer; list-style: none; margin: 0 0 .4rem;

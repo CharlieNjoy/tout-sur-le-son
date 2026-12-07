@@ -2,7 +2,8 @@
 import Layout from "../layouts/Layout.astro";
 import { getCollection } from "astro:content";
 import { matieres } from "../data/cours.js";
-import { infosLecon } from "../data/lecons.js";
+import { infosLecon, slugify } from "../data/lecons.js";
+import { equations } from "../data/equations.js";
 
 // Permet au sommaire de créer automatiquement un lien vers la page de leçon
 // (src/content/lecons/<matiere>/<chapitreSlug>/<slug>.mdx) quand elle existe.
@@ -38,6 +39,7 @@ const entrees = await getCollection("lecons");
         ) : (
           m.chapitres.map((ch, i) => {
             const niveauxPresents = m.niveaux.filter((n) => ch.niveaux[n.id]?.length);
+            const aFicheRecap = equations[m.id]?.some((c) => c.chapitre === ch.titre);
             return (
               <section class="chapitre">
                 <span class="chapitre-num">Chapitre {i + 1}</span>
@@ -64,6 +66,12 @@ const entrees = await getCollection("lecons");
                     </div>
                   ))}
                 </div>
+
+                {aFicheRecap && (
+                  <a class="fiche-recap" href={`/cours/equations#${slugify(ch.titre)}`}>
+                    📋 Fiche bilan du chapitre →
+                  </a>
+                )}
               </section>
             );
           })
@@ -117,6 +125,16 @@ const entrees = await getCollection("lecons");
     .lecons a { color: var(--fg); text-decoration: none; transition: color .2s; }
     .lecons a:hover { color: var(--accent); text-decoration: underline; }
     .lecon-num { color: var(--accent); font-size: .85em; }
+
+    .fiche-recap {
+      display: inline-block;
+      margin-top: 1.25rem;
+      font-size: .9rem;
+      color: var(--accent);
+      text-decoration: none;
+      transition: opacity .2s;
+    }
+    .fiche-recap:hover { opacity: .75; text-decoration: underline; }
 
     @media (max-width: 640px) {
       .niveaux-grille { grid-template-columns: 1fr; }

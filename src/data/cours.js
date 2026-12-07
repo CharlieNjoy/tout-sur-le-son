@@ -41,7 +41,8 @@ export const matieres = [
         niveaux: {
           programme: [
             "Onde sonore", "Propagation dans l'air", "Effet Doppler", "Equation des ondes",
-            "OPPH", "Energie de l'onde", "Impédance et interface", "Ondes stationnaires",
+            "OPPH", "Energie de l'onde", "Interfaces et réflexions", "Ondes stationnaires",
+            "Résonances des cordes",
           ],
         },
       },

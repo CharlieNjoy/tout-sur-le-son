@@ -6,8 +6,8 @@ td:
   url: "/cours-pdf/acoustique/td/3-6-energie-de-l-onde-exercices.pdf"
   corrige: "/cours-pdf/acoustique/td/3-6-energie-de-l-onde-corrige.pdf"
 ---
-La **pression acoustique** p (en Pa) est la grandeur physique directement mesurée par un micro, mais elle ne dit rien seule sur l'énergie transportée par l'onde. C'est l'**intensité acoustique** I (en W/m²), une puissance par unité de surface, qui caractérise ce flux d'énergie ; en champ libre, I = p²/(ρc) = p·v, où Zs = ρc est l'**impédance acoustique caractéristique** de l'air (~415 kg/m²/s à 20°C).
+import Encadre from "../../../../components/mdx/Encadre.astro";
 
-L'énergie d'une onde se répartit à parts égales entre deux formes : l'énergie cinétique (liée à la vitesse vibratoire des particules d'air, v) et l'énergie potentielle (liée à la compression du milieu, donc à p). Cette **équipartition de l'énergie**, εc = εp, est une propriété générale de l'OPPH et permet de relier simplement la densité d'énergie totale à la pression efficace.
+Une onde transporte de l'énergie qui provient de la pression et de la vitesse des particules.
 
-C'est l'intensité, proportionnelle au carré de la pression, qui est reliée à la puissance de la source par l'aire traversée (I = P/S) — base de la loi de l'inverse carré du chapitre Champ libre.
+<Encadre><strong>Intensité acoustique :</strong><br /><span class="formule-encadree">I = p·v</span><br />pour une OPP, p et v sont en phase (p = Z<sub>S</sub>·v) → <span class="formule-encadree">I = p²/Z<sub>S</sub></span>, avec l'impédance spécifique <span class="formule-encadree">Z<sub>S</sub> = ρ·c</span><br /><br /><strong>Puissance acoustique :</strong><br /><span class="formule-encadree">P = S·p·v = S·I</span><br /><br /><strong>Densité d'énergie :</strong><br />potentielle (liée à la pression) : <span class="formule-encadree">ε<sub>p</sub> = p²/(2ρc²)</span><br />cinétique (liée à la vitesse) : <span class="formule-encadree">ε<sub>c</sub> = ½·ρ₀·v²</span><br />totale : <span class="formule-encadree">ε<sub>totale</sub> = ε<sub>p</sub> + ε<sub>c</sub></span><br />pour une OPP, ε<sub>p</sub> = ε<sub>c</sub> → <span class="formule-encadree">ε<sub>totale</sub> = p²/(Z<sub>S</sub>·c)</span><br /><br /><strong>Analogies électriques :</strong><br />inductance = masse acoustique · capacitance = compliance acoustique · résistance = frottement/dissipation</Encadre>

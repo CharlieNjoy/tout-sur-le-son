@@ -61,3 +61,14 @@ h2 { font-weight: 400; }
 }
 .fraction .num { padding: 0 .2em .1em; }
 .fraction .den { padding: .1em .2em 0; border-top: 1.5px solid currentColor; }
+
+/* Formule mise en valeur (encadrée, en gras) dans un texte de leçon */
+.formule-encadree {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 1.05em;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: .5rem 1rem;
+  margin: .5rem 0;
+}
