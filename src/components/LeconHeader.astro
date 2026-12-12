@@ -2,7 +2,7 @@
 // En-tête collante d'une page de leçon : nom du chapitre + du sous-chapitre,
 // avec des flèches gauche/droite pour naviguer entre sous-chapitres.
 // Reste visible en haut pendant le défilement du contenu (position: sticky).
-const { chapitreTitre, titre, precedent = null, suivant = null, retour } = Astro.props;
+const { chapitreTitre, titre, precedent = null, suivant = null, retour, maj = null } = Astro.props;
 ---
 <header class="entete-lecon">
   <a href={retour} class="retour-sommaire">← Sommaire</a>
@@ -17,6 +17,7 @@ const { chapitreTitre, titre, precedent = null, suivant = null, retour } = Astro
     <div class="titres">
       <p class="chapitre-nom">{chapitreTitre}</p>
       <h1 class="sous-chapitre-nom">{titre}</h1>
+      {maj && <p class="date-maj">Mise à jour du {maj}</p>}
     </div>
 
     {suivant ? (
@@ -71,6 +72,12 @@ const { chapitreTitre, titre, precedent = null, suivant = null, retour } = Astro
     font-size: clamp(1.05rem, 3.2vw, 1.5rem);
     font-weight: 400;
     line-height: 1.25;
+  }
+  .date-maj {
+    margin: .2rem 0 0;
+    font-size: .68rem;
+    color: var(--muted);
+    font-style: italic;
   }
 
   .fleche {

@@ -11,6 +11,7 @@ import TDLecon from "../../../../components/lecons/TDLecon.astro";
 import ReferencesLecon from "../../../../components/lecons/ReferencesLecon.astro";
 import { matieres } from "../../../../data/cours.js";
 import { slugify } from "../../../../data/lecons.js";
+import { datePdf } from "../../../../lib/date-pdf.js";
 
 export async function getStaticPaths() {
   const toutes = await getCollection("lecons");
@@ -48,6 +49,9 @@ const chapitreTitre = matiere.chapitres[numeroChapitre - 1]?.titre ?? "";
 const base = `/cours/${matiereId}/${chapitreSlug}`;
 const urlDe = (e) => (e ? `${base}/${e.id.split("/").pop()}` : null);
 const numero = `${numeroChapitre}.${entree.data.ordre}`;
+// Date affichée au-dessus du titre : date de création du PDF du cours (métadonnées),
+// ou à défaut la date "maj" écrite dans le .mdx.
+const dateMaj = datePdf(entree.data.pdf) ?? entree.data.maj ?? null;
 ---
 <Layout title={`${numero} ${entree.data.titre} — ${chapitreTitre}`}>
   <LeconHeader
@@ -56,6 +60,7 @@ const numero = `${numeroChapitre}.${entree.data.ordre}`;
     precedent={urlDe(precedent)}
     suivant={urlDe(suivant)}
     retour="/cours"
+    maj={dateMaj}
   />
 
   <LecteurPDF url={entree.data.pdf} titre="Support de cours" />

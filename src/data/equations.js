@@ -69,13 +69,6 @@ export const equations = {
                 { symbole: "c", description: "célérité du son dans l'air", unite: "m/s" },
                 { symbole: "θ", description: "température de l'air", unite: "°C" },
               ],
-              calc: {
-                id: "vitesse-son-air",
-                variables: [
-                  { id: "c", label: "Vitesse du son", unite: "m/s" },
-                  { id: "theta", label: "Température", unite: "°C" },
-                ],
-              },
             },
             {
               nom: "Longueur d'onde",
@@ -86,14 +79,6 @@ export const equations = {
                 { symbole: "f", description: "fréquence", unite: "Hz" },
               ],
               note: "Relie la fréquence (temporelle) à une dimension spatiale.",
-              calc: {
-                id: "longueur-onde",
-                variables: [
-                  { id: "lambda", label: "Longueur d'onde", unite: "m" },
-                  { id: "c", label: "Célérité du son", unite: "m/s" },
-                  { id: "f", label: "Fréquence", unite: "Hz" },
-                ],
-              },
             },
           ],
         },
@@ -112,16 +97,6 @@ export const equations = {
                 { symbole: "v<sub>source</sub>", description: "vitesse de la source — valeur signée : + en rapprochement, − en éloignement", unite: "m/s" },
               ],
               note: "v<sub>obs</sub> et v<sub>source</sub> se substituent directement, avec leur propre signe (indépendant l'un de l'autre) : on ne change pas les signes + et − déjà écrits dans la formule.",
-              calc: {
-                id: "doppler",
-                variables: [
-                  { id: "fprime", label: "Fréquence perçue (f′)", unite: "Hz" },
-                  { id: "f", label: "Fréquence émise (f)", unite: "Hz" },
-                  { id: "c", label: "Célérité du son (c)", unite: "m/s", defaut: 340 },
-                  { id: "vobs", label: "Vitesse de l'observateur", unite: "m/s", signe: true },
-                  { id: "vsource", label: "Vitesse de la source", unite: "m/s", signe: true },
-                ],
-              },
             },
           ],
         },
@@ -138,15 +113,6 @@ export const equations = {
                 { symbole: "r", description: "constante spécifique des gaz parfaits pour l'air (R/M ≈ 287)", unite: "J·kg⁻¹·K⁻¹" },
                 { symbole: "T", description: "température absolue", unite: "K" },
               ],
-              calc: {
-                id: "celerite-air",
-                variables: [
-                  { id: "c", label: "Célérité du son", unite: "m/s" },
-                  { id: "gamma", label: "Indice adiabatique (γ)", defaut: 1.4 },
-                  { id: "r", label: "Constante des gaz parfaits (r)", unite: "J·kg⁻¹·K⁻¹", defaut: 287 },
-                  { id: "T", label: "Température absolue", unite: "K" },
-                ],
-              },
             },
           ],
         },
@@ -174,13 +140,6 @@ export const equations = {
                 { symbole: "c", description: "célérité du son", unite: "m/s" },
                 { symbole: "λ", description: "longueur d'onde", unite: "m" },
               ],
-              calc: {
-                id: "nombre-onde",
-                variables: [
-                  { id: "k", label: "Nombre d'onde", unite: "rad/m" },
-                  { id: "lambda", label: "Longueur d'onde", unite: "m" },
-                ],
-              },
             },
           ],
         },
@@ -198,14 +157,6 @@ export const equations = {
                 { symbole: "Z<sub>S</sub>", description: "impédance acoustique spécifique (Z<sub>S</sub> = ρ·c)", unite: "Pa·s/m" },
               ],
               note: "Pour une OPP, p et v sont en phase (p = Z<sub>S</sub>·v).",
-              calc: {
-                id: "intensite-acoustique",
-                variables: [
-                  { id: "I", label: "Intensité acoustique", unite: "W/m²" },
-                  { id: "p", label: "Pression acoustique", unite: "Pa" },
-                  { id: "Zs", label: "Impédance acoustique spécifique", unite: "Pa·s/m", defaut: 413 },
-                ],
-              },
             },
             {
               nom: "Puissance acoustique",
@@ -214,14 +165,6 @@ export const equations = {
                 { symbole: "P", description: "puissance acoustique", unite: "W" },
                 { symbole: "S", description: "surface traversée", unite: "m²" },
               ],
-              calc: {
-                id: "puissance-acoustique",
-                variables: [
-                  { id: "P", label: "Puissance acoustique", unite: "W" },
-                  { id: "S", label: "Surface traversée", unite: "m²" },
-                  { id: "I", label: "Intensité acoustique", unite: "W/m²" },
-                ],
-              },
             },
             {
               nom: "Densités d'énergie",
@@ -233,15 +176,6 @@ export const equations = {
                 { symbole: "ρ", description: "masse volumique de l'air", unite: "kg/m³" },
               ],
               note: "Pour une OPP, ε<sub>p</sub> = ε<sub>c</sub>.",
-              calc: {
-                id: "densite-energie",
-                variables: [
-                  { id: "epsilon", label: "Densité d'énergie totale", unite: "J/m³" },
-                  { id: "p", label: "Pression acoustique", unite: "Pa" },
-                  { id: "Zs", label: "Impédance acoustique spécifique", unite: "Pa·s/m", defaut: 413 },
-                  { id: "c", label: "Célérité du son", unite: "m/s", defaut: 340 },
-                ],
-              },
             },
             {
               nom: "Analogies électriques",
@@ -262,14 +196,6 @@ export const equations = {
                 { symbole: "Z₁", description: "impédance acoustique du milieu 1", unite: "Pa·s/m" },
                 { symbole: "Z₂", description: "impédance acoustique du milieu 2", unite: "Pa·s/m" },
               ],
-              calc: {
-                id: "coeff-reflexion-pression",
-                variables: [
-                  { id: "Rp", label: "Coefficient de réflexion (R_p)" },
-                  { id: "Z1", label: "Impédance du milieu 1 (Z₁)", unite: "Pa·s/m" },
-                  { id: "Z2", label: "Impédance du milieu 2 (Z₂)", unite: "Pa·s/m" },
-                ],
-              },
             },
             {
               nom: "Coefficients énergétiques",
@@ -278,13 +204,6 @@ export const equations = {
                 { symbole: "r", description: "coefficient de réflexion énergétique" },
                 { symbole: "t", description: "coefficient de transmission énergétique" },
               ],
-              calc: {
-                id: "coeff-energetique",
-                variables: [
-                  { id: "r", label: "Coefficient de réflexion énergétique" },
-                  { id: "Rp", label: "Coefficient de réflexion en pression (R_p)" },
-                ],
-              },
             },
             {
               nom: "Niveaux sonores réfléchi et transmis",
@@ -294,14 +213,6 @@ export const equations = {
                 { symbole: "L<sub>r</sub>", description: "niveau sonore réfléchi", unite: "dB" },
                 { symbole: "L<sub>t</sub>", description: "niveau sonore transmis", unite: "dB" },
               ],
-              calc: {
-                id: "niveau-reflechi",
-                variables: [
-                  { id: "Lr", label: "Niveau sonore réfléchi", unite: "dB" },
-                  { id: "Li", label: "Niveau sonore incident", unite: "dB" },
-                  { id: "r", label: "Coefficient de réflexion énergétique" },
-                ],
-              },
             },
           ],
         },
@@ -319,15 +230,6 @@ export const equations = {
                 { symbole: "L", description: "longueur du tube / de la cavité", unite: "m" },
               ],
               note: "Rigide-rigide : pression maximale aux deux interfaces. Souple-souple : pression nulle aux deux interfaces.",
-              calc: {
-                id: "freq-propre-rr-ss",
-                variables: [
-                  { id: "f0", label: "Fréquence propre (f₀)", unite: "Hz" },
-                  { id: "n", label: "Numéro du mode (n)", defaut: 1 },
-                  { id: "c", label: "Célérité du son", unite: "m/s", defaut: 340 },
-                  { id: "L", label: "Longueur du tube / de la cavité", unite: "m" },
-                ],
-              },
             },
             {
               nom: "Fréquences propres — souple-rigide",
@@ -337,15 +239,6 @@ export const equations = {
                 { symbole: "n", description: "numéro du mode (0, 1, 2…)" },
               ],
               note: "Pression nulle côté souple, maximale côté rigide.",
-              calc: {
-                id: "freq-propre-sr",
-                variables: [
-                  { id: "f0", label: "Fréquence propre (f₀)", unite: "Hz" },
-                  { id: "n", label: "Numéro du mode (n)", defaut: 0 },
-                  { id: "c", label: "Célérité du son", unite: "m/s", defaut: 340 },
-                  { id: "L", label: "Longueur du tube / de la cavité", unite: "m" },
-                ],
-              },
             },
             {
               nom: "Déphasage pression/vitesse",
@@ -369,15 +262,6 @@ export const equations = {
                 { symbole: "L", description: "longueur de la corde", unite: "m" },
               ],
               note: "Une corde tendue (fixe aux deux bouts) résonne sur tous les harmoniques, pairs et impairs, contrairement à un tube semi-ouvert qui ne garde que les impairs.",
-              calc: {
-                id: "freq-resonance-corde",
-                variables: [
-                  { id: "fN", label: "Fréquence de résonance (f_N)", unite: "Hz" },
-                  { id: "N", label: "Numéro de l'harmonique (N)", defaut: 1 },
-                  { id: "c", label: "Célérité de l'onde dans la corde", unite: "m/s" },
-                  { id: "L", label: "Longueur de la corde", unite: "m" },
-                ],
-              },
             },
             {
               nom: "Célérité de l'onde transversale dans la corde",
@@ -387,14 +271,6 @@ export const equations = {
                 { symbole: "T", description: "tension de la corde", unite: "N" },
                 { symbole: "μ", description: "masse linéique de la corde", unite: "kg/m" },
               ],
-              calc: {
-                id: "celerite-corde",
-                variables: [
-                  { id: "c", label: "Célérité de l'onde dans la corde", unite: "m/s" },
-                  { id: "T", label: "Tension de la corde", unite: "N" },
-                  { id: "mu", label: "Masse linéique (μ)", unite: "kg/m" },
-                ],
-              },
             },
           ],
         },
@@ -513,21 +389,57 @@ export const equations = {
       chapitre: "Couplage",
       formules: [
         {
-          nom: "Indice d'affaiblissement acoustique",
-          formule: `R = 10 · log(${frac("1", "τ")})`,
-          variables: [
-            { symbole: "R", description: "indice d'affaiblissement", unite: "dB" },
-            { symbole: "τ", description: "facteur de transmission (puissance transmise / incidente)" },
+          nom: "Paroi et affaiblissement",
+          phrase: "Une paroi transmet une partie de l'énergie incidente. Son indice d'affaiblissement R dépend de sa masse surfacique (loi des masses) et chute autour de la fréquence critique (coïncidence) ; une double paroi ajoute une résonance masse-ressort-masse.",
+          equations: [
+            {
+              nom: "Indice d'affaiblissement acoustique",
+              formule: `R = 10 · log(${frac("1", "τ")})`,
+              variables: [
+                { symbole: "R", description: "indice d'affaiblissement", unite: "dB" },
+                { symbole: "τ", description: "coefficient de transmission (intensité transmise / incidente)" },
+              ],
+            },
+            {
+              nom: "Niveau transmis dans la seconde pièce",
+              formule: `L<sub>2</sub> = L<sub>1</sub> − R + 10 · log(${frac("S", "A")})`,
+              variables: [
+                { symbole: "L<sub>1</sub>", description: "niveau dans le local émetteur", unite: "dB" },
+                { symbole: "L<sub>2</sub>", description: "niveau dans le local récepteur", unite: "dB" },
+                { symbole: "R", description: "indice d'affaiblissement de la paroi", unite: "dB" },
+                { symbole: "S", description: "surface de l'élément séparateur", unite: "m²" },
+                { symbole: "A", description: "aire d'absorption équivalente du local récepteur", unite: "m²" },
+              ],
+            },
+            {
+              nom: "Loi des masses (incidence normale)",
+              formule: "R(f) = 20 · log(f · M<sub>s</sub>) − 47",
+              variables: [
+                { symbole: "M<sub>s</sub>", description: "masse surfacique de la paroi", unite: "kg/m²" },
+                { symbole: "f", description: "fréquence", unite: "Hz" },
+              ],
+              note: "+6 dB par doublement de la masse ou de la fréquence (en pratique +3 à +6 dB). En champ diffus : −52 au lieu de −47.",
+            },
+            {
+              nom: "Fréquence critique",
+              formule: `F<sub>c</sub> = ${frac("c²", "1,85 · e · c<sub>L</sub>")}`,
+              variables: [
+                { symbole: "c", description: "célérité du son dans l'air", unite: "m/s" },
+                { symbole: "e", description: "épaisseur de la paroi", unite: "m" },
+                { symbole: "c<sub>L</sub>", description: "célérité longitudinale du son dans le matériau de la paroi", unite: "m/s" },
+              ],
+              note: "Autour de F<sub>c</sub>, l'effet de coïncidence fait fortement chuter l'affaiblissement.",
+            },
+            {
+              nom: "Fréquence de résonance (double paroi, air à 20 °C)",
+              formule: `F<sub>res</sub> = 60 · √(${frac("1", "d")} · (${frac("1", "m<sub>1</sub>")} + ${frac("1", "m<sub>2</sub>")}))`,
+              variables: [
+                { symbole: "d", description: "épaisseur de la lame d'air", unite: "m" },
+                { symbole: "m<sub>1</sub>, m<sub>2</sub>", description: "masses surfaciques des deux parois", unite: "kg/m²" },
+              ],
+              note: "Si m₁ = m₂ = m : F<sub>res</sub> = 85 / √(d · m).",
+            },
           ],
-        },
-        {
-          nom: "Loi de masse",
-          formule: "R ≈ 20 · log(m · f) − 47",
-          variables: [
-            { symbole: "m", description: "masse surfacique de la paroi", unite: "kg/m²" },
-            { symbole: "f", description: "fréquence", unite: "Hz" },
-          ],
-          note: "+6 dB d'affaiblissement chaque fois que la masse (ou la fréquence) double.",
         },
       ],
     },

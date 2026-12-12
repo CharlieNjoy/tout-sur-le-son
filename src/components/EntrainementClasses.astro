@@ -10,7 +10,9 @@ const plan = matieres.map((m) => ({
   nom: m.nom,
   chapitres: m.chapitres.map((ch) => ({
     titre: ch.titre,
-    sousChapitres: ch.lecons,
+    // ch.niveaux regroupe les leçons par niveau (souvent juste "programme") :
+    // on les met à plat et on déduplique pour obtenir la liste des sous-chapitres.
+    sousChapitres: [...new Set(Object.values(ch.niveaux).flat())],
   })),
 }));
 ---

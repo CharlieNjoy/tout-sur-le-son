@@ -15,6 +15,10 @@ const lecons = defineCollection({
     titre: z.string(),
     // Ordre d'affichage dans le chapitre (1, 2, 3…) → sert aux flèches précédent/suivant.
     ordre: z.number(),
+    // Date de mise à jour (format JJ/MM/AAAA) — SECOURS uniquement : la date affichée
+    // (« Mise à jour du … ») est lue automatiquement dans le PDF du cours (date de
+    // création, voir src/lib/date-pdf.js). Ce champ ne sert que si le PDF n'en a pas.
+    maj: z.string().optional(),
     // Chemin (dans /public) du PDF du support de cours associé à cette leçon.
     // Affiché dans un lecteur PDF intégré en haut de page, avec bouton de téléchargement.
     // Ex: "/cours-pdf/acoustique/2-1-generalites-des-signaux.pdf"

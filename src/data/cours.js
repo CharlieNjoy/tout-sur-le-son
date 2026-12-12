@@ -92,7 +92,7 @@ export const matieres = [
         titre: "Couplage",
         niveaux: {
           programme: [
-            "Reflexion et transmission", "Paroi et affaiblissement", "Isolation phonique",
+            "Paroi et affaiblissement", "Isolation phonique", "Reflexion et transmission",
             "Couplage stationnaire", "Couplage transitoire",
           ],
         },
