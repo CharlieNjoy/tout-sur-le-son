@@ -9227,10 +9227,10 @@ export const questions = [
   },
   {
     id: "k-8", matiere: "acoustique", chapitre: "Couplage", sousChapitre: "Paroi et affaiblissement",
-    question: "Local émetteur à L₁ = 95 dB, paroi R = 45 dB, surface S = 12 m², local récepteur A = 24 m². Que vaut L₂ = L₁ − R + 10·log(S/A) ?",
-    choix: ["≈47 dB", "≈53 dB", "≈50 dB", "≈43 dB"],
+    question: "Une paroi a un indice d'affaiblissement R = 40 dB. Quelle fraction de l'énergie incidente la traverse (τ, avec R = 10·log(1/τ)) ?",
+    choix: ["τ = 0,0001 (un dix-millième)", "τ = 0,01 (un centième)", "τ = 0,4", "τ = 0,001 (un millième)"],
     correct: 0,
-    explication: "10·log(12/24) = 10·log(0,5) ≈ −3 dB ; L₂ ≈ 95 − 45 − 3 = 47 dB.",
+    explication: "R = 10·log(1/τ) ⇒ τ = 10^(−R/10) = 10^(−40/10) = 10⁻⁴ = 0,0001 : seul un dix-millième de l'énergie incidente est transmis.",
     source: "Cours Acoustique, chapitre Couplage — Paroi et affaiblissement",
     verifie: true,
   },

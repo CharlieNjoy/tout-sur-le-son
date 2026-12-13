@@ -7,6 +7,31 @@ import { slugify } from "../../data/lecons.js";
 
 // Uniquement les matières qui ont des fiches bilan (pas "culture")
 const matieresAvecEquations = matieres.filter((m) => equations[m.id]?.length);
+
+// Numérotation et ordre, calqués sur le plan de cours (data/cours.js) :
+// chapitre n° = sa position dans la matière ; cours n° = sa position dans le
+// chapitre (élément relié par `lecon`, ou par `nom` s'il porte le titre du cours).
+const normaliser = (s) => s.replace(/\s/g, " ").trim();
+const chapitresNumerotes = Object.fromEntries(
+  matieresAvecEquations.map((m) => {
+    const liste = equations[m.id].map((ch) => {
+      const indexCh = m.chapitres.findIndex((c) => c.titre === ch.chapitre);
+      const num = indexCh + 1; // 0 = chapitre absent du plan
+      const lecons = indexCh >= 0 ? [...new Set(Object.values(m.chapitres[indexCh].niveaux).flat())].map(normaliser) : [];
+      const formules = ch.formules
+        .map((f, rang) => {
+          const indexLecon = lecons.indexOf(normaliser(f.lecon ?? f.nom));
+          const numLecon = indexLecon + 1;
+          const numero = num && numLecon ? `${num}.${numLecon}` : null;
+          return { ...f, numLecon, numero, rang };
+        })
+        .sort((a, b) => (a.numLecon || 999) - (b.numLecon || 999) || a.rang - b.rang);
+      return { ...ch, num, formules };
+    });
+    liste.sort((a, b) => (a.num || 999) - (b.num || 999));
+    return [m.id, liste];
+  })
+);
 ---
 <Layout title="Fiche bilan">
   <p class="muted etape">Cours</p>
@@ -24,21 +49,21 @@ const matieresAvecEquations = matieres.filter((m) => equations[m.id]?.length);
   {matieresAvecEquations.map((m, i) => (
     <section class="bloc-matiere" data-matiere={m.id} hidden={i !== 0}>
       <div class="choix-chapitre">
-        {equations[m.id].map((ch, j) => (
+        {chapitresNumerotes[m.id].map((ch, j) => (
           <button
             class="pill pill-chapitre"
             data-chapitre={slugify(ch.chapitre)}
             aria-pressed={j === 0 ? "true" : "false"}
           >
-            {ch.chapitre}
+            {ch.num ? `${ch.num}. ${ch.chapitre}` : ch.chapitre}
           </button>
         ))}
       </div>
 
-      {equations[m.id].map((ch, j) => (
+      {chapitresNumerotes[m.id].map((ch, j) => (
         <div class="panneau-chapitre" data-chapitre={slugify(ch.chapitre)} id={slugify(ch.chapitre)} hidden={j !== 0}>
           <div class="barre-outils">
-            <h2>{ch.chapitre}</h2>
+            <h2>{ch.num ? `${ch.num}. ${ch.chapitre}` : ch.chapitre}</h2>
             <div class="actions">
               <button class="action tout-basculer" data-ouvert="false">Tout déplier</button>
               <button class="action imprimer">🖨️ Télécharger le PDF</button>
@@ -53,7 +78,7 @@ const matieresAvecEquations = matieres.filter((m) => equations[m.id]?.length);
               const masquerNomEquation = !f.equations;
               return (
                 <details class="item-accordeon">
-                  <summary>{f.nom}</summary>
+                  <summary>{f.numero && <span class="num-cours">{f.numero}</span>}{f.nom}</summary>
                   <div class="contenu-item">
                     {f.phrase && <p class="phrase">{f.phrase}</p>}
                     <div class="grille-encarts">
@@ -162,6 +187,7 @@ const matieresAvecEquations = matieres.filter((m) => equations[m.id]?.length);
     }
     .item-accordeon[open] summary::before { transform: rotate(90deg); }
     .item-accordeon summary:hover { color: var(--accent); }
+    .num-cours { color: var(--accent); font-size: .85em; font-variant-numeric: tabular-nums; }
 
     .contenu-item { padding: 0 1.25rem 1.25rem; display: grid; gap: 1.1rem; }
     .phrase { margin: 0; color: var(--muted); line-height: 1.6; }

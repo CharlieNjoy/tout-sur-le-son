@@ -1,8 +1,154 @@
 ---
 import Layout from "../layouts/Layout.astro";
+
+// Envoi via FormSubmit (service gratuit, sans compte) : le site est statique,
+// il n'y a pas de serveur pour envoyer le mail nous-mêmes.
+// 1er envoi = FormSubmit envoie un mail d'activation à cette adresse : cliquer le lien.
+// Ensuite on peut remplacer l'adresse par l'alias aléatoire fourni par FormSubmit
+// (pour ne plus afficher l'adresse dans le code de la page).
+const destinataire = "charliefevrier.pro@gmail.com";
+const endpoint = `https://formsubmit.co/ajax/${destinataire}`;
 ---
-<Layout title="Contact">
+<Layout title="Contact" description="Contacter Tout sur le son">
   <h1>Contact</h1>
-  <p class="muted">Un projet, une question ? Écrivez-moi.</p>
-  <p><a href="mailto:contact@exemple.fr">contact@exemple.fr</a></p>
+  <p class="muted">Un projet, une question, une erreur dans un cours ? Écrivez-moi.</p>
+
+  <form id="form-contact" class="formulaire" data-endpoint={endpoint} novalidate>
+    <div class="ligne">
+      <label>
+        <span>Nom</span>
+        <input type="text" name="nom" autocomplete="name" required maxlength="100" />
+      </label>
+      <label>
+        <span>E-mail</span>
+        <input type="email" name="email" autocomplete="email" required maxlength="150" />
+      </label>
+    </div>
+
+    <label>
+      <span>Sujet</span>
+      <select name="sujet">
+        <option>Question sur un cours</option>
+        <option>Signaler une erreur</option>
+        <option>Autre</option>
+      </select>
+    </label>
+
+    <label>
+      <span>Message</span>
+      <textarea name="message" rows="7" required maxlength="5000"></textarea>
+    </label>
+
+    <!-- Piège anti-robots : invisible pour les humains, rempli par les robots -->
+    <input type="text" name="_honey" class="piege" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+    <button type="submit">Envoyer <span class="fleche">→</span></button>
+    <p class="statut" role="status" aria-live="polite"></p>
+  </form>
+
+
+  <style>
+    .formulaire {
+      display: grid; gap: 1.25rem; margin-top: 2.5rem; max-width: 680px;
+    }
+    .ligne { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    label { display: grid; gap: .4rem; }
+    label span { color: var(--muted); font-size: .9rem; }
+    input, select, textarea {
+      font: inherit; color: var(--fg); background: transparent;
+      border: 1px solid var(--line); border-radius: 10px;
+      padding: .75rem 1rem; transition: border-color .2s;
+    }
+    select option { background: var(--bg); }
+    textarea { resize: vertical; min-height: 9rem; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    input.invalide, textarea.invalide { border-color: #ff6e8a; }
+    .piege { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+    button {
+      justify-self: start; font: inherit; cursor: pointer;
+      color: var(--fg); background: transparent;
+      border: 1px solid var(--accent); border-radius: 10px;
+      padding: .7rem 1.5rem; transition: background .2s, color .2s;
+    }
+    button:hover:not(:disabled) { background: var(--accent); color: var(--bg); }
+    button:disabled { opacity: .5; cursor: wait; }
+    .fleche { display: inline-block; transition: transform .2s; }
+    button:hover .fleche { transform: translateX(4px); }
+
+    .statut { margin: 0; min-height: 1.6em; }
+    .statut.ok { color: var(--accent); }
+    .statut.erreur { color: #ff6e8a; }
+  </style>
+
+  <script>
+    const form = document.getElementById("form-contact") as HTMLFormElement;
+    const statut = form.querySelector(".statut") as HTMLElement;
+    const bouton = form.querySelector("button") as HTMLButtonElement;
+
+    function afficher(texte: string, type: "ok" | "erreur" | "") {
+      statut.textContent = texte;
+      statut.className = "statut " + type;
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      // Vérification des champs obligatoires
+      let valide = true;
+      form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("[required]").forEach((champ) => {
+        const ok = champ.checkValidity() && champ.value.trim() !== "";
+        champ.classList.toggle("invalide", !ok);
+        if (!ok) valide = false;
+      });
+      if (!valide) {
+        afficher("Merci de remplir correctement les champs encadrés en rouge.", "erreur");
+        return;
+      }
+
+      const d = new FormData(form);
+      const donnees = {
+        nom: d.get("nom"),
+        email: d.get("email"),          // FormSubmit s'en sert comme adresse de réponse
+        sujet: d.get("sujet"),
+        message: d.get("message"),
+        _subject: `[Tout sur le son] ${d.get("sujet")} — ${d.get("nom")}`,
+        _template: "table",
+        _captcha: "false",
+        _honey: d.get("_honey"),
+      };
+
+      bouton.disabled = true;
+      afficher("Envoi en cours…", "");
+
+      try {
+        const rep = await fetch(form.dataset.endpoint!, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(donnees),
+        });
+        const json = await rep.json().catch(() => ({}));
+        if (!rep.ok || json.success === "false" || json.success === false) {
+          throw new Error(json.message || `Erreur ${rep.status}`);
+        }
+        form.reset();
+        afficher("Merci, votre message a bien été envoyé. Je vous réponds rapidement.", "ok");
+      } catch (err) {
+        console.error(err);
+        afficher("L'envoi a échoué. Merci de réessayer dans quelques instants.", "erreur");
+      } finally {
+        bouton.disabled = false;
+      }
+    });
+
+    // Retire le cadre rouge dès que l'utilisateur corrige
+    form.addEventListener("input", (e) => (e.target as HTMLElement).classList?.remove("invalide"));
+  </script>
+
+  <script>
+    import gsap from "gsap";
+    gsap.fromTo(".formulaire > :not(.piege)",
+      { y: 16, opacity: 0 },
+      { y: 0, opacity: 1, duration: .5, stagger: .06, ease: "power2.out" });
+  </script>
 </Layout>

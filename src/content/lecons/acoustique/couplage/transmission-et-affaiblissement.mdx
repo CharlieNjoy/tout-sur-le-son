@@ -1,7 +1,7 @@
 ---
 titre: "Paroi et affaiblissement"
 ordre: 1
-maj: "11/12/2026"
+maj: "13/12/2026"
 pdf: "/cours-pdf/acoustique/9-1-paroi-et-affaiblissement.pdf"
 td:
   url: "/cours-pdf/acoustique/td/9-1-paroi-et-affaiblissement-exercices.pdf"
@@ -11,7 +11,7 @@ import Encadre from "../../../../components/mdx/Encadre.astro";
 
 Une paroi soumise à une onde sonore transmet une partie de l'énergie incidente de l'autre côté. L'indice d'affaiblissement R caractérise cette isolation : il dépend de la masse surfacique de la paroi (loi de masse) et, aux hautes fréquences, d'un phénomène de coïncidence qui dégrade fortement la performance autour de la fréquence critique. Pour une double paroi (masse‑ressort‑masse), une fréquence de résonance propre au système vient s'ajouter.
 
-<Encadre><strong>Niveau transmis dans la seconde pièce :</strong><br /><span class="formule-encadree">L<sub>2</sub> = L<sub>1</sub> − R + 10 · log(<span class="fraction"><span class="num">S</span><span class="den">A</span></span>)</span><br />L₁ : niveau dans le local émetteur (dB) ; R : indice d'affaiblissement de la paroi (dB) ; S : surface de l'élément séparateur (m²) ; A : aire d'absorption équivalente du local récepteur (m²).</Encadre>
+<Encadre><strong>Indice d'affaiblissement et coefficient de transmission :</strong><br /><span class="formule-encadree">R = 10 · log(<span class="fraction"><span class="num">1</span><span class="den">τ</span></span>) = −10 · log(τ)</span><br />R : indice d'affaiblissement de la paroi (dB) ; τ = I<sub>t</sub> / I<sub>i</sub> : coefficient de transmission en énergie (intensité transmise / intensité incidente, sans unité). Exemple : τ = 0,001 (un millième de l'énergie traverse) → R = 30 dB.</Encadre>
 
 <Encadre><strong>Loi des masses (incidence normale) :</strong><br /><span class="formule-encadree">R(f) = 20 · log(f · M<sub>s</sub>) − 47 dB</span><br />M<sub>s</sub> : masse surfacique de la paroi (kg/m²) ; f : fréquence (Hz). Chaque doublement de la masse ou de la fréquence apporte environ +6 dB d'affaiblissement.</Encadre>
 

@@ -2,6 +2,11 @@
 //  FICHES D'ÉQUATIONS — une liste de formules par matière, groupées par
 //  chapitre (mêmes chapitres que data/cours.js).
 //
+//  Numérotation de la fiche bilan (page /cours/equations) : le chapitre prend
+//  son numéro dans data/cours.js ; chaque élément prend le numéro du cours
+//  dont le titre est `lecon` (ou, à défaut, `nom`) dans la liste du chapitre.
+//  Les éléments sont triés dans l'ordre des cours.
+//
 //  formule : HTML de confiance (rendu avec set:html par FicheEquation.astro).
 //  Utiliser <sup>/<sub> pour exposants/indices, et la classe .fraction
 //  (voir styles/global.css) pour une barre de fraction :
@@ -19,6 +24,7 @@ export const equations = {
       formules: [
         {
           nom: "Période et fréquence",
+          lecon: "Signaux périodiques",
           formule: `T = ${frac("1", "f")}`,
           variables: [
             { symbole: "T", description: "période", unite: "s" },
@@ -27,6 +33,7 @@ export const equations = {
         },
         {
           nom: "Niveau en décibels (pression)",
+          lecon: "Le décibel",
           formule: `L<sub>p</sub> = 20 · log(${frac("p", "p<sub>0</sub>")})`,
           variables: [
             { symbole: "L<sub>p</sub>", description: "niveau de pression sonore", unite: "dB SPL" },
@@ -37,6 +44,7 @@ export const equations = {
         },
         {
           nom: "Déphasage ↔ retard temporel",
+          lecon: "La phase",
           formule: `${frac("φ", "360°")} = ${frac("Δt", "T")}`,
           variables: [
             { symbole: "φ", description: "déphasage", unite: "°" },
@@ -47,6 +55,7 @@ export const equations = {
         },
         {
           nom: "Taux de distorsion harmonique (THD)",
+          lecon: "Distorsion",
           formule: `THD = ${frac("√(V<sub>2</sub>² + V<sub>3</sub>² + ...)", "V<sub>1</sub>")} × 100`,
           variables: [
             { symbole: "V<sub>1</sub>", description: "amplitude du fondamental" },
@@ -281,12 +290,14 @@ export const equations = {
       formules: [
         {
           nom: "Somme de niveaux (sources incohérentes)",
+          lecon: "Pondérations",
           formule: "L<sub>total</sub> = 10 · log(10^(L₁/10) + 10^(L₂/10) + ...)",
           variables: [{ symbole: "L<sub>n</sub>", description: "niveau de la source n", unite: "dB" }],
           note: "Deux sources de même niveau → +3 dB. Dix sources identiques → +10 dB.",
         },
         {
           nom: "Bande critique",
+          lecon: "Effet de masque",
           formule: `Δf = ${frac("f · n", "50")}`,
           variables: [
             { symbole: "f", description: "fréquence centrale", unite: "Hz" },
@@ -296,30 +307,35 @@ export const equations = {
         },
         {
           nom: "ERB (Equivalent Rectangular Bandwidth)",
+          lecon: "Effet de masque",
           formule: `ERB(f) = 24,7 · (1 + ${frac("4,37 · f", "1000")})`,
           variables: [{ symbole: "f", description: "fréquence centrale du filtre auditif", unite: "Hz" }],
           note: "Modèle de Glasberg & Moore : largeur du filtre auditif rectangulaire équivalent.",
         },
         {
           nom: "Échelle des mels (hauteur perçue)",
+          lecon: "Perception de la hauteur",
           formule: `mel = 2595 · log(1 + ${frac("f", "700")})`,
           variables: [{ symbole: "f", description: "fréquence du son pur", unite: "Hz" }],
           note: "Réciproque : f = 700 · (10^(mel/2595) − 1). Par convention, 1000 Hz = 1000 mel.",
         },
         {
           nom: "Effet de masque — règle pratique",
+          lecon: "Effet de masque",
           formule: "Δf < ERB(f) → fort risque de masquage",
           variables: [{ symbole: "ERB(f)", description: "largeur du filtre auditif à la fréquence f (voir ERB ci-dessus)", unite: "Hz" }],
           note: "Deux sons séparés de moins d'un ERB tombent dans le même filtre auditif : un son fort y masque plus facilement un son faible. Le masquage fréquentiel est asymétrique (plus efficace vers les fréquences supérieures que vers les inférieures) ; il existe aussi un masquage temporel (pré-stimulus : quelques ms ; post-stimulus : jusqu'à 100-200 ms).",
         },
         {
           nom: "Tempérament égal (rapport d'un demi-ton)",
+          lecon: "Perception de la hauteur",
           formule: "r = 2^(1/12) ≈ 1,05946",
           variables: [{ symbole: "r", description: "rapport de fréquence entre deux demi-tons consécutifs" }],
           note: "f · r¹² = 2f : douze demi-tons successifs reconstituent l'octave (×2).",
         },
         {
           nom: "Écart en cents",
+          lecon: "Perception de la hauteur",
           formule: `cents = 1200 · log<sub>2</sub>(${frac("f<sub>2</sub>", "f<sub>1</sub>")})`,
           variables: [{ symbole: "f<sub>1</sub>, f<sub>2</sub>", description: "fréquences comparées", unite: "Hz" }],
           note: "100 cents = 1 demi-ton ; 1200 cents = 1 octave.",
@@ -331,6 +347,7 @@ export const equations = {
       formules: [
         {
           nom: "Niveau de puissance acoustique",
+          lecon: "Puissance et niveau de source",
           formule: `L<sub>W</sub> = 10 · log(${frac("W", "W<sub>0</sub>")})`,
           variables: [
             { symbole: "L<sub>W</sub>", description: "niveau de puissance acoustique", unite: "dB" },
@@ -339,11 +356,13 @@ export const equations = {
         },
         {
           nom: "Pression à partir de la puissance (source omnidirectionnelle)",
+          lecon: "Propagation source ponctuelle",
           formule: "L<sub>p</sub> = L<sub>W</sub> − 20 · log(r) − 11",
           variables: [{ symbole: "r", description: "distance à la source", unite: "m" }],
         },
         {
           nom: "Indice de directivité",
+          lecon: "Directivité",
           formule: "DI = 10 · log(Q)",
           variables: [{ symbole: "Q", description: "facteur de directivité (1 = omnidirectionnel)" }],
         },
@@ -354,6 +373,7 @@ export const equations = {
       formules: [
         {
           nom: "Loi de Sabine",
+          lecon: "Modèle de Sabine",
           formule: `TR = 0,16 · ${frac("V", "A")}`,
           variables: [
             { symbole: "TR", description: "temps de réverbération (RT60)", unite: "s" },
@@ -363,11 +383,13 @@ export const equations = {
         },
         {
           nom: "Niveau en champ réverbéré",
+          lecon: "Niveau réverbéré",
           formule: `L<sub>p,rev</sub> = L<sub>W</sub> + 10 · log(${frac("4", "A")})`,
           variables: [{ symbole: "A", description: "surface d'absorption équivalente de la salle", unite: "m²" }],
         },
         {
           nom: "Loi d'Eyring",
+          lecon: "Modèle de Eyring",
           formule: `TR = ${frac("0,16 · V", "−S · ln(1 − ᾱ)")}`,
           variables: [
             { symbole: "S", description: "surface totale des parois", unite: "m²" },
@@ -377,6 +399,7 @@ export const equations = {
         },
         {
           nom: "Fréquences propres d'une salle (mode axial)",
+          lecon: "Modes",
           formule: `f = ${frac("n · c", "2L")}`,
           variables: [
             { symbole: "n", description: "numéro du mode (1, 2, 3…)" },
@@ -398,17 +421,6 @@ export const equations = {
               variables: [
                 { symbole: "R", description: "indice d'affaiblissement", unite: "dB" },
                 { symbole: "τ", description: "coefficient de transmission (intensité transmise / incidente)" },
-              ],
-            },
-            {
-              nom: "Niveau transmis dans la seconde pièce",
-              formule: `L<sub>2</sub> = L<sub>1</sub> − R + 10 · log(${frac("S", "A")})`,
-              variables: [
-                { symbole: "L<sub>1</sub>", description: "niveau dans le local émetteur", unite: "dB" },
-                { symbole: "L<sub>2</sub>", description: "niveau dans le local récepteur", unite: "dB" },
-                { symbole: "R", description: "indice d'affaiblissement de la paroi", unite: "dB" },
-                { symbole: "S", description: "surface de l'élément séparateur", unite: "m²" },
-                { symbole: "A", description: "aire d'absorption équivalente du local récepteur", unite: "m²" },
               ],
             },
             {
@@ -448,11 +460,13 @@ export const equations = {
       formules: [
         {
           nom: "Coefficient d'absorption moyen",
+          lecon: "Absorbeurs",
           formule: `ᾱ = ${frac("Σ Sᵢ · αᵢ", "Σ Sᵢ")}`,
           variables: [{ symbole: "α<sub>i</sub>", description: "coefficient d'absorption de la surface i" }],
         },
         {
           nom: "Résonateur de Helmholtz",
+          lecon: "Helmotz",
           formule: `f = ${frac("c", "2π")} · √(${frac("S", "V · L<sub>eff</sub>")})`,
           variables: [
             { symbole: "S", description: "section du col", unite: "m²" },
@@ -471,11 +485,13 @@ export const equations = {
       formules: [
         {
           nom: "Gain en tension",
+          lecon: "Niveau électrique",
           formule: `G = 20 · log(${frac("V<sub>sortie</sub>", "V<sub>entrée</sub>")})`,
           variables: [{ symbole: "G", description: "gain", unite: "dB" }],
         },
         {
           nom: "dBu et dBV (références de tension)",
+          lecon: "Niveau électrique",
           formule: "dBu = 20 · log(V / 0,775) &nbsp;·&nbsp; dBV = 20 · log(V / 1)",
           variables: [{ symbole: "V", description: "tension efficace mesurée", unite: "V" }],
         },
@@ -486,6 +502,7 @@ export const equations = {
       formules: [
         {
           nom: "Perte de charge (pont diviseur d'impédance)",
+          lecon: "Impédance et perte de charge",
           formule: `${frac("V<sub>reçue</sub>", "V<sub>source</sub>")} = ${frac("Z<sub>entrée</sub>", "Z<sub>entrée</sub> + Z<sub>sortie</sub>")}`,
           variables: [
             { symbole: "Z<sub>sortie</sub>", description: "impédance de sortie de la source" },
@@ -500,6 +517,7 @@ export const equations = {
       formules: [
         {
           nom: "Compresseur : niveau de sortie au-dessus du seuil",
+          lecon: "Compresseur",
           formule: `S = T + ${frac("E − T", "ratio")}`,
           variables: [
             { symbole: "E", description: "niveau d'entrée", unite: "dB" },
@@ -509,6 +527,7 @@ export const equations = {
         },
         {
           nom: "Fréquence de coupure d'un filtre RC",
+          lecon: "Filtres, ordre et phase",
           formule: `f<sub>c</sub> = ${frac("1", "2π · R · C")}`,
           variables: [
             { symbole: "R", description: "résistance", unite: "Ω" },
@@ -522,6 +541,7 @@ export const equations = {
       formules: [
         {
           nom: "Puissance électrique (loi d'Ohm)",
+          lecon: "Fonction et choix",
           formule: "P = U · I",
           variables: [
             { symbole: "P", description: "puissance", unite: "W" },
@@ -532,6 +552,7 @@ export const equations = {
         },
         {
           nom: "Marge de headroom (ampli / enceinte)",
+          lecon: "Fonction et choix",
           formule: `H = 10 · log(${frac("P<sub>ampli</sub>", "P<sub>enceinte</sub>")})`,
           variables: [{ symbole: "H", description: "headroom disponible", unite: "dB" }],
         },
@@ -542,6 +563,7 @@ export const equations = {
       formules: [
         {
           nom: "SPL à partir de la sensibilité",
+          lecon: "Propriétés et spécifications",
           formule: "SPL = Sensibilité + 10 · log(P)",
           variables: [
             { symbole: "Sensibilité", description: "niveau produit par 1 W à 1 m", unite: "dB SPL" },
@@ -550,6 +572,7 @@ export const equations = {
         },
         {
           nom: "Fréquence de résonance (Thiele & Small)",
+          lecon: "Thiele et Small",
           formule: `F<sub>s</sub> = ${frac("1", "2π · √(C<sub>ms</sub> · M<sub>ms</sub>)")}`,
           variables: [
             { symbole: "C<sub>ms</sub>", description: "compliance mécanique de la suspension" },
@@ -558,6 +581,7 @@ export const equations = {
         },
         {
           nom: "Accord d'un évent bass-reflex",
+          lecon: "Bass-reflex",
           formule: `F<sub>b</sub> = ${frac("c", "2π")} · √(${frac("S", "V · L<sub>eff</sub>")})`,
           variables: [
             { symbole: "S", description: "section de l'évent", unite: "m²" },
@@ -572,6 +596,7 @@ export const equations = {
       formules: [
         {
           nom: "Théorème de Nyquist-Shannon",
+          lecon: "Échantillonnage et quantification",
           formule: "f<sub>e</sub> ≥ 2 · f<sub>max</sub>",
           variables: [
             { symbole: "f<sub>e</sub>", description: "fréquence d'échantillonnage", unite: "Hz" },
@@ -580,6 +605,7 @@ export const equations = {
         },
         {
           nom: "Dynamique d'un convertisseur",
+          lecon: "Échantillonnage et quantification",
           formule: "D ≈ 6,02 · n + 1,76",
           variables: [
             { symbole: "D", description: "dynamique théorique", unite: "dB" },
@@ -606,19 +632,16 @@ export const equations = {
         },
         {
           nom: "Puissance électrique",
+          lecon: "Loi d'Ohm",
           formule: `P = U · I = ${frac("U²", "R")} = R · I²`,
           variables: [{ symbole: "P", description: "puissance", unite: "W" }],
         },
         {
           nom: "Résistances en série / en parallèle",
+          lecon: "Circuits",
           formule: `R<sub>série</sub> = ΣR<sub>i</sub> &nbsp;·&nbsp; ${frac("1", "R<sub>parallèle</sub>")} = Σ${frac("1", "R<sub>i</sub>")}`,
           variables: [],
           note: "Pour deux résistances en parallèle : R = R₁·R₂ / (R₁+R₂) (produit en croix).",
-        },
-        {
-          nom: "Transformateur (rapport de transformation)",
-          formule: `${frac("U<sub>1</sub>", "U<sub>2</sub>")} = ${frac("N<sub>1</sub>", "N<sub>2</sub>")} = ${frac("I<sub>2</sub>", "I<sub>1</sub>")}`,
-          variables: [{ symbole: "N", description: "nombre de spires de chaque bobinage" }],
         },
       ],
     },
@@ -634,6 +657,12 @@ export const equations = {
             { symbole: "S", description: "puissance apparente", unite: "VA" },
           ],
         },
+        {
+          nom: "Transformateur (rapport de transformation)",
+          lecon: "Transformateurs",
+          formule: `${frac("U<sub>1</sub>", "U<sub>2</sub>")} = ${frac("N<sub>1</sub>", "N<sub>2</sub>")} = ${frac("I<sub>2</sub>", "I<sub>1</sub>")}`,
+          variables: [{ symbole: "N", description: "nombre de spires de chaque bobinage" }],
+        },
       ],
     },
     {
@@ -641,11 +670,13 @@ export const equations = {
       formules: [
         {
           nom: "Réactance d'un condensateur",
+          lecon: "Condensateur",
           formule: `X<sub>C</sub> = ${frac("1", "2π · f · C")}`,
           variables: [{ symbole: "C", description: "capacité", unite: "F" }],
         },
         {
           nom: "Réactance d'une bobine",
+          lecon: "Bobine",
           formule: "X<sub>L</sub> = 2π · f · L",
           variables: [{ symbole: "L", description: "inductance", unite: "H" }],
         },
@@ -656,6 +687,7 @@ export const equations = {
         },
         {
           nom: "Fréquence de coupure d'un filtre RC",
+          lecon: "Filtrage analogique passif",
           formule: `f<sub>c</sub> = ${frac("1", "2π · R · C")}`,
           variables: [],
         },
@@ -670,6 +702,7 @@ export const equations = {
       formules: [
         {
           nom: "Conversion d'unités (produit en croix)",
+          lecon: "Conversions",
           formule: `${frac("a", "b")} = ${frac("c", "d")} &nbsp;⟺&nbsp; a·d = b·c`,
           variables: [],
         },
@@ -680,26 +713,31 @@ export const equations = {
       formules: [
         {
           nom: "Produit en croix",
+          lecon: "Équations du 1er ordre",
           formule: `${frac("a", "b")} = ${frac("c", "d")} &nbsp;⟺&nbsp; a·d = b·c`,
           variables: [],
         },
         {
           nom: "Règles des logarithmes",
+          lecon: "Logarithmes",
           formule: "log(a·b) = log(a) + log(b) &nbsp;·&nbsp; log(a/b) = log(a) − log(b) &nbsp;·&nbsp; log(aⁿ) = n·log(a)",
           variables: [],
         },
         {
           nom: "Règles des puissances",
+          lecon: "Puissances",
           formule: `aᵃ·a<sup>b</sup> = a<sup>a+b</sup> &nbsp;·&nbsp; (a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup> &nbsp;·&nbsp; a<sup>-n</sup> = ${frac("1", "aⁿ")}`,
           variables: [],
         },
         {
           nom: "Équation du 2nd degré",
+          lecon: "Équations du 2nd ordre",
           formule: `x = ${frac("−b ± √(b² − 4ac)", "2a")}`,
           variables: [{ symbole: "a, b, c", description: "coefficients de ax² + bx + c = 0" }],
         },
         {
           nom: "Dérivée d'une puissance",
+          lecon: "Dérivée et primitive",
           formule: "f(x) = xⁿ &nbsp;⟹&nbsp; f'(x) = n·x<sup>n-1</sup>",
           variables: [],
         },
@@ -710,16 +748,19 @@ export const equations = {
       formules: [
         {
           nom: "Théorème de Pythagore",
+          lecon: "Bases géométriques",
           formule: "a² + b² = c²",
           variables: [{ symbole: "c", description: "hypoténuse d'un triangle rectangle" }],
         },
         {
           nom: "Relation fondamentale de la trigonométrie",
+          lecon: "Trigonométrie",
           formule: "sin²θ + cos²θ = 1",
           variables: [],
         },
         {
           nom: "Nombre complexe (forme polaire)",
+          lecon: "Plan complexe",
           formule: "z = a + j·b = r·(cos θ + j·sin θ) &nbsp;·&nbsp; r = √(a² + b²)",
           variables: [],
         },
