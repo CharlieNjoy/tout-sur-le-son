@@ -1,8 +1,18 @@
 ---
 titre: "Couplage stationnaire"
 ordre: 3
-maj: "02/12/2026"
+maj: "17/12/2026"
+pdf: "/cours-pdf/acoustique/9-3-couplage-stationnaire.pdf"
+td:
+  url: "/cours-pdf/acoustique/td/9-3-couplage-stationnaire-exercices.pdf"
+  corrige: "/cours-pdf/acoustique/td/9-3-couplage-stationnaire-corrige.pdf"
 ---
-En régime stationnaire (une source qui émet en continu), le niveau sonore de part et d'autre d'une paroi se stabilise : la différence de niveau entre les deux locaux dépend de l'indice d'affaiblissement R de la paroi, mais aussi de l'absorption du local récepteur (plus il est absorbant, plus le niveau y reste bas pour une même puissance transmise).
+import Encadre from "../../../../components/mdx/Encadre.astro";
 
-C'est pourquoi l'isolation « ressentie » entre deux pièces dépend non seulement du mur, mais aussi de l'ameublement et du traitement acoustique de la pièce qui reçoit le bruit.
+Deux salles qui communiquent (par une ouverture ou une paroi) échangent de l'énergie dans les deux sens. En régime établi, le bilan des puissances de chaque salle en champ diffus donne l'écart de niveau entre elles : il dépend du coefficient de couplage k<sub>2</sub>, la part de la surface de couplage dans l'absorption totale de la salle réceptrice. Une paroi se traite comme une ouverture de surface S<sub>c</sub> = τ·S.
+
+<Encadre><strong>Niveau dans la salle 2 (couplage par une ouverture) :</strong><br /><span class="formule-encadree">L<sub>p2</sub> = L<sub>p1</sub> + 10 · log(k<sub>2</sub>) &nbsp;avec&nbsp; k<sub>2</sub> = <span class="fraction"><span class="num">S<sub>c</sub></span><span class="den">A<sub>2</sub> + S<sub>c</sub></span></span></span><br />L<sub>p1</sub>, L<sub>p2</sub> : niveaux de pression diffus dans la salle source et la salle réceptrice (dB) ; S<sub>c</sub> : surface de couplage (m²) ; A<sub>2</sub> : aire d'absorption de la salle 2 (m²). 0 &lt; k<sub>2</sub> &lt; 1 : plus la salle 2 est absorbante devant l'ouverture, plus l'écart est grand.</Encadre>
+
+<Encadre><strong>Niveau dans la salle 2 (couplage par une paroi, S<sub>c</sub> = τ·S) :</strong><br /><span class="formule-encadree">L<sub>2</sub> = L<sub>1</sub> − R + 10 · log(<span class="fraction"><span class="num">S</span><span class="den">A<sub>2</sub></span></span>)</span><br />R : indice d'affaiblissement de la paroi (dB) ; S : surface de la paroi (m²) ; A<sub>2</sub> : aire d'absorption du local de réception (m²). Soit un isolement D = L<sub>1</sub> − L<sub>2</sub> = R + 10 · log(A<sub>2</sub>/S) : S doublée → L<sub>2</sub> +3 dB ; A<sub>2</sub> doublée → L<sub>2</sub> −3 dB.</Encadre>
+
+<Encadre><strong>Parois en série :</strong><br /><span class="formule-encadree">τ<sub>total</sub> = τ<sub>1</sub> · τ<sub>2</sub> · … · τ<sub>N</sub></span><br />soit R<sub>total</sub> = R<sub>1</sub> + R<sub>2</sub> + … pour des parois parfaitement découplées — résultat optimiste : en pratique l'isolement dépend du couplage entre parois et de la fréquence.<br /><br /><strong>Parois en parallèle (paroi composée) :</strong><br /><span class="formule-encadree">τ<sub>total</sub> = <span class="fraction"><span class="num">τ<sub>1</sub>·S<sub>1</sub> + τ<sub>2</sub>·S<sub>2</sub> + … + τ<sub>N</sub>·S<sub>N</sub></span><span class="den">S<sub>1</sub> + S<sub>2</sub> + … + S<sub>N</sub></span></span></span><br />τ<sub>i</sub> = 10<sup>−R<sub>i</sub>/10</sup> ; puis R<sub>total</sub> = 10 · log(1/τ<sub>total</sub>). L'élément le plus faible (porte, fuite : τ = 1) fixe l'isolement global.</Encadre>

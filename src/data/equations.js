@@ -453,6 +453,49 @@ export const equations = {
             },
           ],
         },
+        {
+          nom: "Couplage stationnaire",
+          phrase: "Deux salles couplées échangent de l'énergie en champ diffus établi. L'écart de niveau dépend du coefficient de couplage k₂ ; une paroi se traite comme une ouverture de surface S<sub>c</sub> = τ·S.",
+          equations: [
+            {
+              nom: "Niveau dans la salle 2 (couplage par une ouverture)",
+              formule: `L<sub>p2</sub> = L<sub>p1</sub> + 10 · log(k<sub>2</sub>) &nbsp;·&nbsp; k<sub>2</sub> = ${frac("S<sub>c</sub>", "A<sub>2</sub> + S<sub>c</sub>")}`,
+              variables: [
+                { symbole: "L<sub>p1</sub>, L<sub>p2</sub>", description: "niveaux de pression diffus (salle source, salle réceptrice)", unite: "dB" },
+                { symbole: "S<sub>c</sub>", description: "surface de couplage", unite: "m²" },
+                { symbole: "A<sub>2</sub>", description: "aire d'absorption de la salle 2", unite: "m²" },
+              ],
+              note: "0 < k₂ < 1 ; modèle « salle unique » acceptable pour k₂ > 0,8.",
+            },
+            {
+              nom: "Niveau dans la salle 2 (couplage par une paroi)",
+              formule: `L<sub>2</sub> = L<sub>1</sub> − R + 10 · log(${frac("S", "A<sub>2</sub>")})`,
+              variables: [
+                { symbole: "R", description: "indice d'affaiblissement de la paroi", unite: "dB" },
+                { symbole: "S", description: "surface de la paroi", unite: "m²" },
+                { symbole: "A<sub>2</sub>", description: "aire d'absorption du local de réception", unite: "m²" },
+              ],
+              note: "Isolement D = L₁ − L₂ = R + 10 · log(A₂/S).",
+            },
+            {
+              nom: "Parois en série",
+              formule: "τ<sub>total</sub> = τ<sub>1</sub> · τ<sub>2</sub> · … · τ<sub>N</sub>",
+              variables: [
+                { symbole: "τ<sub>i</sub>", description: "coefficient de transmission de chaque paroi (τ = 10<sup>−R/10</sup>)" },
+              ],
+              note: "Soit R<sub>total</sub> = R₁ + R₂ + … pour des parois parfaitement découplées (résultat optimiste).",
+            },
+            {
+              nom: "Parois en parallèle (paroi composée)",
+              formule: `τ<sub>total</sub> = ${frac("τ<sub>1</sub>·S<sub>1</sub> + τ<sub>2</sub>·S<sub>2</sub> + … + τ<sub>N</sub>·S<sub>N</sub>", "S<sub>1</sub> + S<sub>2</sub> + … + S<sub>N</sub>")}`,
+              variables: [
+                { symbole: "τ<sub>i</sub>", description: "coefficient de transmission de l'élément i" },
+                { symbole: "S<sub>i</sub>", description: "surface de l'élément i", unite: "m²" },
+              ],
+              note: "R<sub>total</sub> = 10 · log(1/τ<sub>total</sub>) ; l'élément le plus faible (porte, fuite τ = 1) fixe l'isolement.",
+            },
+          ],
+        },
       ],
     },
     {
